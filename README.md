@@ -1,0 +1,119 @@
+# VoluntaCAAD
+
+Plataforma web para la gestión del voluntariado de una protectora de animales.
+
+## Stack tecnológico
+
+- **Frontend:** React + TypeScript + Vite
+- **Backend:** Cloudflare Workers + Wrangler
+- **Base de datos (local configurado):** Cloudflare D1 (`voluntacaad-dev`, binding `DB`)
+- **Autenticación (pendiente):** Google OAuth
+- **Almacenamiento multimedia (futuro):** Cloudflare R2 y Google Drive
+
+## Estructura del monorepositorio
+
+- `frontend/` — Aplicación web (React, TypeScript, Vite)
+- `backend/` — API y lógica de servidor (Cloudflare Workers + Wrangler)
+- `shared/` — Tipos y utilidades compartidas (pendiente)
+- `tests/` — Pruebas unitarias nativas con Node.js (`node:test`)
+- `docs/` — Documentación del proyecto ([arquitectura](docs/architecture.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
+
+## Requisitos previos
+
+- Node.js 24 (definido en `.nvmrc`)
+- npm
+
+Si tu terminal está utilizando otra versión de Node.js (por ejemplo Node.js 18), activa la versión del proyecto desde la raíz antes de instalar o ejecutar comandos:
+
+```bash
+nvm use
+```
+
+## Instalación y ejecución
+
+Instalar dependencias desde la raíz del monorepositorio:
+
+```bash
+npm install
+```
+
+Iniciar frontend y backend simultáneamente en local:
+
+```bash
+npm run dev:all
+```
+
+- Frontend disponible en `http://localhost:5173` (si el puerto está ocupado, Vite fallará explícitamente sin cambiar de puerto).
+- Backend disponible en `http://localhost:8787`.
+- Para detener ambos servidores a la vez, pulsar `Ctrl+C` en la terminal.
+
+Iniciar únicamente el servidor de desarrollo del frontend:
+
+```bash
+npm run dev
+```
+
+Iniciar únicamente el servidor de desarrollo del backend (puerto `8787`):
+
+```bash
+npm run dev:backend
+```
+
+Comprobar tipos de TypeScript del backend:
+
+```bash
+npm run typecheck:backend
+```
+
+Ejecutar pruebas unitarias (Node.js nativo):
+
+```bash
+npm test
+```
+
+### Base de datos D1 local
+
+La base de datos local `voluntacaad-dev` está configurada en `backend/wrangler.jsonc` con el binding `DB` y un `database_id` provisional exclusivo para desarrollo local. Las migraciones SQL se almacenan en `backend/migrations/`.
+
+Aplicar migraciones pendientes en local:
+
+```bash
+npm run db:migrate:local
+```
+
+Listar el estado de las migraciones locales:
+
+```bash
+npm run db:migrations:list:local
+```
+
+Comprobar conectividad con D1 (con el backend en ejecución):
+
+- `GET http://localhost:8787/api/health`
+- `GET http://localhost:8787/api/health/db`
+
+Compilar para producción (PRO):
+
+```bash
+npm run build
+```
+
+Compilar el frontend por entorno:
+
+```bash
+npm run build:dev
+npm run build:pre
+npm run build:pro
+```
+
+Ejecutar ESLint:
+
+```bash
+npm run lint
+```
+
+Comprobar tipos de TypeScript:
+
+```bash
+npm run typecheck
+```

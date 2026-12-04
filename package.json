@@ -1,0 +1,30 @@
+{
+  "name": "voluntacaad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma de gestión del voluntariado para protectora de animales",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:all": "node scripts/dev-all.mjs",
+    "build": "npm run build --workspace=frontend",
+    "build:dev": "npm run build:dev --workspace=frontend",
+    "build:pre": "npm run build:pre --workspace=frontend",
+    "build:pro": "npm run build:pro --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "preview": "npm run preview --workspace=frontend",
+    "typecheck": "npm run typecheck --workspace=frontend",
+    "typecheck:backend": "npm run typecheck --workspace=backend",
+    "test": "node --test tests/*.test.ts",
+    "db:migrate:local": "npm run db:migrate:local --workspace=backend",
+    "db:migrations:list:local": "npm run db:migrations:list:local --workspace=backend"
+  },
+  "engines": {
+    "node": "^24.0.0"
+  }
+}

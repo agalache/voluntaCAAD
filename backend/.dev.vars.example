@@ -1,0 +1,5 @@
+# Plantilla de variables y secretos locales para Cloudflare Workers (DEV).
+# Copia este fichero a backend/.dev.vars cuando sea necesario.
+# Nunca subas backend/.dev.vars al repositorio.
+#
+# Nota: Este fichero se completará cuando se implemente la autenticación (Google OAuth).
