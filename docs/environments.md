@@ -75,7 +75,6 @@ Antes del primer despliegue será necesario crear en la cuenta de Cloudflare:
 2. Base de datos D1 remota `voluntacaad-pro` (PRO).
 3. Workers `voluntacaad-pre` y `voluntacaad-pro` (al realizar el primer despliegue).
 4. Rutas, dominios personalizados o políticas de acceso (por ejemplo, Cloudflare Access para PRE) cuando se habilite el acceso.
-5. Almacenamiento R2 (fase futura multimedia).
 
 ## 7. Requisitos previos al primer despliegue
 
