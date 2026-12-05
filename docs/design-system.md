@@ -34,6 +34,7 @@ Sustituye por completo al rosa anterior (`#D00070`). **El color no será el úni
 - `#6B5849` — Color principal / acción primaria (`6.74:1` con `#FFFFFF`; `6.36:1` sobre `#FAF8F5`, apto para texto secundario).
 - `#59483C` — Hover principal (`8.69:1` con `#FFFFFF`).
 - `#493B32` — Texto principal (`10.13:1` sobre `#FAF8F5`, `10.74:1` sobre `#FFFFFF`, `9.08:1` sobre `#F1EBE5`).
+- `#78675A` — Texto secundario atenuado `--color-text-muted` (`4.57:1` sobre `#F1EBE5`, enlaces secundarios del footer `FOOT-009`).
 - `#F1EBE5` — Beige suave.
 - `#FAF8F5` — Fondo general.
 - `#FFFFFF` — Superficies y tarjetas.
@@ -103,7 +104,11 @@ La especificación completa de los **14 componentes base implementados** en `fro
 | `FormField`, `Input`, `Select`, `Textarea`, `Checkbox` | Campos y controles de formulario enlazados por contexto | Implementado (`ui/`) | Validación `invalid`, `hint`, `error`, `required` |
 | `Alert` | Aviso contextual con anuncio estático o `live` | Implementado (`ui/`) | `info`, `success`, `warning`, `error`; `live` `off/polite/assertive` |
 | `LoadingState`, `EmptyState`, `ErrorState` | Estados estándar de carga, vacío y error recuperable | Implementado (`ui/`) | `compact`, icono/acciones, `onRetry` |
-| `PublicHeader`, `PublicNavigation`, `PublicFooter`, `LanguageSelector` | Estructura y navegación pública multilingüe | Pendiente (5.3–5.4) | — |
+| `Container`, `PageSection`, `SkipLink` | Contenedores de ancho, bandas de sección y enlace de salto | Implementado (`layout/`) | `Container`: `public/reading/fluid`; `PageSection`: `default/surface/subtle/accent`, `compact/normal/generous` |
+| `PublicHeader`, `PublicNavigation` | Cabecera pública de dos niveles y navegación horizontal de escritorio | Implementado y aprobado (`05/12/2026`) | Enlace a `/login`, estados `normal/hover/focus-visible/active`, flujo normal no fijo |
+| `MobileNavigation` | Menú móvil desplegable accesible bajo `48rem` (`768px`) | Implementado y aprobado (`05/12/2026`) | Botón hamburguesa `44×44px`, panel en flujo normal, `Escape`, `matchMedia` |
+| `PublicFooter` | Pie institucional común de 3 columnas y banda inferior | Implementado y aprobado (`05/12/2026`, `FOOT-001`–`FOOT-006`) | Fondo `--color-surface-subtle`, `Col·labora`, `Informació`, `2` cols móvil / `3` cols escritorio, enlaces `28px`, copyright izquierda escritorio / centrado móvil |
+| `LanguageSelector` | Selector de idioma `CA`/`ES` | Pendiente (5.4) | — |
 | `HeroSection`, `ActivityCard`, `CallToAction`, `Steps`, `Accordion`, `Modal` | Bloques de contenido público y diálogos | Pendiente (5.5+) | — |
 
 ### Catálogo visual interactivo en desarrollo (Tarea 5.2.6)

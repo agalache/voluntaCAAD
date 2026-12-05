@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Badge, type BadgeVariant, Button, Card, Logo } from './components/ui'
-import styles from './App.module.css'
-import { ApiError } from './services/api'
-import { getBackendHealth, getDatabaseHealth } from './services/health'
+import { Link } from 'react-router-dom'
+import { Alert, Badge, type BadgeVariant, Button, Card, Logo } from '../../components/ui'
+import { ApiError } from '../../services/api'
+import { getBackendHealth, getDatabaseHealth } from '../../services/health'
+import styles from './DiagnosticsPage.module.css'
 
 type ServiceStatus =
   | 'checking'
@@ -105,7 +106,7 @@ async function fetchSystemHealth(
   }
 }
 
-export default function App() {
+export function DiagnosticsPage() {
   const [health, setHealth] = useState<SystemHealthState>({
     backend: 'checking',
     database: 'checking',
@@ -243,8 +244,19 @@ export default function App() {
           >
             Comprobar conexiones
           </Button>
+
+          <nav className={styles.devLinks} aria-label="Herramientas de desarrollo">
+            <Link to="/dev/design-system" className={styles.devLink}>
+              Sistema de diseño
+            </Link>
+            <Link to="/" className={styles.devLink}>
+              Ir a la web pública
+            </Link>
+          </nav>
         </section>
       </Card>
     </main>
   )
 }
+
+export default DiagnosticsPage

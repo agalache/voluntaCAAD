@@ -86,3 +86,80 @@ Reservados para las siguientes tareas de la Fase 5 (cuando se implementen layout
 | `REV-003` | `Button` con `fullWidth={false}` se estiraba al 100% dentro de contenedores flex columna con `align-items: stretch` (`.stack`). | Añadido `width: fit-content; max-width: 100%;` en `.button` dentro de [Button.module.css](../frontend/src/components/ui/Button/Button.module.css) (manteniendo `width: 100%` en `.fullWidth`). | Regresión en [ui-components.test.ts](../tests/ui-components.test.ts) + medición real en navegador (`159.52px` vs `1110px` en contenedor `1110px`, bloqueo de clics en `disabled`/`loading`): **superado y aprobado (`05/12/2026`)**. |
 
 > **Limitaciones pendientes:** la emulación visual en navegador de `prefers-reduced-motion: reduce` (`page.emulateMedia()`) no está soportada por el entorno sandbox del navegador automatizado y queda pendiente de comprobación visual manual; las reglas CSS están implementadas y verificadas en código ([accessibility.css](../frontend/src/styles/accessibility.css), [Button.module.css](../frontend/src/components/ui/Button/Button.module.css), [LoadingState.module.css](../frontend/src/components/ui/LoadingState/LoadingState.module.css)). El zoom al `200%` fue validado manualmente por la responsable del proyecto el `05/12/2026`.
+
+---
+
+## 8. Componentes estructurales de layout (`frontend/src/components/layout/`, Tarea 5.3.2)
+
+Exportados desde [components/layout/index.ts](../frontend/src/components/layout/index.ts) y demostrados en la sección `14. Layout i contenidors` de `/dev/design-system`:
+
+- **`Container`** (`variant`: `public` (`--container-public`, `72rem` / `1152px`), `reading` (`--container-reading`, `46rem` / `736px`), `fluid` (sin `max-inline-size`); `as`: `div | section | article`): aplica `margin-inline: auto` y `padding-inline: var(--gutter-inline)` incluidos dentro del `max-inline-size`.
+- **`PageSection`** (`background`: `default | surface | subtle | accent`; `spacing`: `compact | normal | generous`; `container`: `public | reading | fluid | none`; `as`: `section | div`): ocupa el 100% de ancho con fondo semántico y envuelve el interior con `Container` salvo `container="none"`.
+- **`SkipLink`** (`targetId="main-content"`, texto por props): enlace fijo accesible visible solo al recibir foco (`:focus`/`:focus-visible`), sin `display: none`, `visibility: hidden` ni `!important`.
+
+### Reglas para futuras páginas públicas (evitar defectos de layout)
+1. No añadir `max-width` ni `padding-inline` sobre `<main>` en `PublicLayout`: las secciones `PageSection` deben poder extender su fondo al ancho completo.
+2. No anidar dos `Container` con padding lateral: si se pasa un `Container` propio dentro de `PageSection`, usar `container="none"` en `PageSection`.
+3. Usar siempre `Container` o `PageSection` en lugar de anchos máximos arbitrarios o márgenes correctivos.
+
+```tsx
+<PageSection background="subtle" spacing="normal" container="reading">
+  <SectionHeading level={2} title="Títol de secció" />
+  <p>Contingut centrat per a lectura còmoda.</p>
+</PageSection>
+```
+
+---
+
+## 9. Cabecera y navegación de escritorio (`PublicHeader` y `PublicNavigation`, Tarea 5.3.3)
+
+Exportados desde [components/layout/index.ts](../frontend/src/components/layout/index.ts) y visibles directamente en cualquiera de las rutas públicas (`/`, `/voluntariat`, etc.):
+
+- **`PublicHeader`:** cabecera de dos niveles en flujo normal del documento (sin `position: fixed`/`sticky` para no restar espacio vertical ni ocultar contenido al hacer zoom) sobre fondo blanco (`--color-surface`) con `Container variant="public"`.
+  - **Nivel superior:** enlace de marca a `/` con `Logo` (`variant="compact"`, `size="md"`, `decorative`) + `VoluntaCAAD` + subtítulo `Associació de voluntaris · Penedès i Garraf`; zona derecha con hueco `languageSlot` reservado para `5.4` (sin controles inactivos) y `<Link to="/login">` (`Àrea privada`) con estética coherente con `Button primary` y `aria-current="page"` cuando `/login` está activo.
+  - **Nivel inferior:** `<PublicNavigation />`.
+- **`PublicNavigation`:** `<nav aria-label="Navegació principal">` (sin `role="menu"`/`menuitem`) con `NavLink` sobre los `7` ítems de `PUBLIC_MAIN_NAV_ITEMS` ([routePaths.ts](../frontend/src/app/routePaths.ts)).
+  - **Estados:** normal (`--color-text-secondary`), hover (`--color-surface-subtle` + `--color-text`), `focus-visible` (`--focus-width` `--color-focus`) y página activa (`--color-text`, `font-weight-bold`, borde inferior `--color-primary` reservado de `2px` para evitar saltos y `aria-current="page"`, con `end` en `/`).
+  - **Responsive provisional:** hasta la tarea `5.3.4` (menú móvil definitivo), los enlaces se envuelven en varias filas en `320px`/`375px` manteniendo altura táctil `>= 44 px` y cero scroll horizontal.
+  - **Preparación i18n:** `brandName`, `brandSubtitle`, `navItems`, `navLabel`, `privateAreaLink` y `languageSlot` configurables por props.
+
+---
+
+## 10. Menú móvil responsive (`MobileNavigation`, Tarea 5.3.4)
+
+- **Aprobación previa:** cabecera de escritorio (`PublicHeader` + `PublicNavigation`) aprobada visualmente el `05/12/2026`.
+- **Breakpoint (`48rem` / `768px`):** por debajo de `48rem` se oculta la navegación horizontal (`display: none`) y se muestra el botón hamburguesa (`44×44px`, `type="button"`, `aria-expanded`, `aria-controls`, `aria-label` `Obrir el menú de navegació` / `Tancar el menú de navegació`); desde `48rem` se muestra la cabecera de escritorio aprobada y se oculta el panel móvil.
+- **Panel desplegable en flujo normal ([MobileNavigation.tsx](../frontend/src/components/layout/MobileNavigation/MobileNavigation.tsx)):** fondo blanco (`--color-surface`), comparte `PUBLIC_MAIN_NAV_ITEMS` y `PRIVATE_AREA_LINK` (`Àrea privada` -> `/login`) sin duplicar inventario, y usa `hidden={!isOpen}` + renderizado condicional interior para que los enlaces ocultos nunca reciban foco por teclado.
+- **Gestión de apertura, cierre y foco:**
+  - Cierra al seleccionar cualquier enlace (incluida la ruta activa), al pulsar el logotipo, al pulsar fuera de `<header>`, al navegar atrás/adelante o al cruzar el breakpoint `48rem` mediante `matchMedia` (con limpieza de listener, sin `localStorage`).
+  - Al pulsar `Escape`, cierra el menú y devuelve el foco al botón hamburguesa; sin `focus trap` para mantener el orden natural de `Tab` y el acceso a `SkipLink`.
+- **Limitación pendiente:** se mantiene registrada como pendiente la comprobación visual real en navegador de `prefers-reduced-motion: reduce`.
+
+---
+
+## 11. Pie de página público (`PublicFooter`, Tarea 5.3.5)
+
+- **Aprobación previa:** menú móvil (`MobileNavigation`) aprobado visualmente el `05/12/2026`.
+- **Estructura ([PublicFooter.tsx](../frontend/src/components/layout/PublicFooter/PublicFooter.tsx)):** `<footer>` en flujo normal (sin `fixed` ni `sticky`) sobre fondo `--color-surface-subtle` con `Container variant="public"`:
+  - **Columna 1 (Identitat):** `<Link to="/">` con `Logo` (`compact`, `md`, `decorative`), `VoluntaCAAD`, `Associació de voluntaris · Penedès i Garraf` y descripción genérica provisional.
+  - **Columna 2 (`Col·labora`):** `Voluntariat` (`/voluntariat`), `Fes-te soci` (`/socis`), `Donacions` (`/socis` provisional hasta implementar `5.7`; posteriormente podrá enlazar a `/socis#donacions`), `Acollides` (`/acollides`) y `Adopcions` (`/adopcions`).
+  - **Columna 3 (`Informació`):** `Contacte` (`/contacte`), `Documents` (`/documents`) y `Àrea privada` (`/login`).
+  - **Banda inferior:** divisor `--color-border` y copyright dinámico `© {new Date().getFullYear()} VoluntaCAAD`.
+- **Responsive y accesibilidad:** `1` columna centrada en `< 40rem`, `2` columnas de enlaces desde `40rem` y `3` columnas desde `48rem`; objetivos táctiles `>= 44px`, enlaces subrayados (no solo color), `focus-visible` y dos `<nav>` diferenciados (`Col·labora` e `Informació`).
+- **Pendiente de validación antes del despliegue público:** datos de contacto institucionales, redes sociales oficiales (`socialLinks` no se renderiza mientras esté vacío) y documentos legales (`Avís legal`, `Política de privacitat` via `legalLinks`), además de la comprobación visual real de `prefers-reduced-motion: reduce` y la futura internacionalización (`5.4`).
+
+### Correcciones visuales del footer (`FOOT-001` a `FOOT-004`, Tarea 5.3.5.2 — pendientes de aprobación visual)
+
+| Incidencia | Causa identificada | Corrección aplicada en [PublicFooter.module.css](../frontend/src/components/layout/PublicFooter/PublicFooter.module.css) | Medición antes → después |
+|---|---|---|---|
+| `FOOT-001` | `min-height: 44px` en `.link` + `padding-block` y `gap` amplios generaban excesiva separación visual vertical en escritorio. | Eliminado `padding-block` extra en `.link`, `line-height: var(--leading-tight)` (`17.5px`), `gap: var(--space-1)` (`4px`) y `min-height: 1.75rem` (`28px`) desde `48rem` (manteniendo `44px` en móvil). | Altura de enlace en escritorio: `44px` → `28px` (`4px` gap). |
+| `FOOT-002` | Enlaces percibidos demasiado altos por el bloque `44px` con `leading-normal` (`21px`). | Confirmado `--text-sm` (`14px`) en enlaces, `--text-base` (`16px`) en títulos y ajustado `line-height` a `--leading-tight` (`17.5px`). | Tipografía `14px` (`17.5px` línea). |
+| `FOOT-003` | Altura total en escritorio de `380px` (`padding-block: 32px/24px`, `gap: 24px`, enlaces de `44px`). | Compactados `padding-block` (`var(--space-6)` / `var(--space-5)`: `24px` / `20px`), `gap` interno (`16px`), banda inferior (`12px`) y enlaces de `28px`. | Altura a `1440×900`: `380px` → `276px`. |
+| `FOOT-004` | En `320px`–`390px` los bloques `Col·labora` e `Informació` se apilaban en `1` columna (`725px`–`755px`). | Reorganizado `.linkColumns` en `repeat(2, minmax(0, 1fr))` desde móvil (`320px`+), sin cortar textos ni provocar scroll horizontal. | Altura a `390px`/`375px`/`320px`: `725px`/`725px`/`755px` → `495px`/`495px`/`522.5px` (`2` columnas de enlaces). |
+| `FOOT-005` (`5.3.5.4`) | Decisión definitiva de alineación del copyright: centrado en móvil (`< 48rem`) y alineado a la izquierda en escritorio (`>= 48rem`). | Restaurada la regla `.bottomBar` (`flex-direction: row; justify-content: space-between; text-align: start;`) dentro de `@media (min-width: 48rem)`. | Escritorio alineado a la izquierda (`x` alineado con `Container public`) y móvil centrado (`0px` desviación). |
+| `FOOT-006` (`5.3.5.4`) | Los enlaces del footer en móvil mantenían `44px` de altura mínima, alargando innecesariamente el pie (`495px`–`522.5px`). | Unificado `.link` a `min-height: 1.75rem` (`28px`) en todas las resoluciones (eliminada regla redundante en `48rem`), conservando `gap: 4px`, `font-size: 14px` y crecimiento multilínea. | Altura en `390px`/`375px`/`320px`: `495px`/`495px`/`522.5px` → `415px`/`415px`/`442.5px` (`276px` a `1440px`); objetivos `>= 59.88×28px` (WCAG 2.2 AA 2.5.8). |
+| `FOOT-007` | Los enlaces del footer presentaban demasiado peso visual por la combinación de `font-weight-medium` y subrayado permanente. | Ajustado `.link` a `font-weight: var(--font-weight-regular)` (`400`) y `text-decoration: none` en reposo, mostrando subrayado en `:hover` y `:focus-visible` junto al indicador de foco. | Enlaces ligeros (`400`, sin subrayado en reposo, subrayado en hover/foco) manteniendo `28px`, `4px` gap y estructura intacta. |
+| `FOOT-008` | Distribución horizontal desequilibrada de las columnas del footer en escritorio al usar `1.4fr 2fr` con `repeat(2, minmax(0, 1fr))` en `.linkColumns`. | En `@media (min-width: 48rem)`: `.columns` ajustado a `minmax(0, 1.5fr) minmax(0, 1fr)` y `.linkColumns` a `grid-template-columns: auto auto; justify-content: space-between; gap: var(--space-6);`. | Primera columna a la izquierda, `Col·labora` en posición intermedia equilibrada e `Informació` alineada al límite derecho de `Container public` (aprobada el `05/12/2026`). |
+| `FOOT-009` | Enlaces del footer percibidos como demasiado grandes, oscuros y separados verticalmente en escritorio y móvil. | Nuevo token `--color-text-muted: #78675a` (`4.57:1` sobre `#f1ebe5` en [tokens.css](../frontend/src/styles/tokens.css); `#7B6A5D` daba `4.37:1`); encabezados `.columnTitle` a `--text-sm` (`14px`); enlaces `.link` a `--text-xs` (`12px`), `line-height: 1.333` (`~16px`), `min-height: 1.5rem` (`24px`), `.linkList` con `gap: 0` y `.linkList li { display: flex; }`. | Enlaces `12px`/`24px` (`gap: 0px`, `>= 51.09×24px` WCAG 2.2 AA 2.5.8); altura del footer: `276px` → `237.5px` (`1440px`/`768px`), `415px` → `376.5px` (`390px`/`375px`) y `442.5px` → `404px` (`320px`) (aprobada el `05/12/2026`). |
+
+> **Excepción documentada en `PublicFooter`:** el objetivo táctil global `--touch-target-min` (`44px`) sigue vigente en toda la aplicación; únicamente los enlaces secundarios del footer aplican la excepción local `min-height: 1.5rem` (`24px`) cumpliendo WCAG 2.2 AA 2.5.8 (`>= 24×24px`). `PublicFooter` (`FOOT-001` a `FOOT-009`, con decisión final `FOOT-005`: copyright a la izquierda en escritorio y centrado en móvil) aprobado visualmente de forma definitiva el `05/12/2026`.

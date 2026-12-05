@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom'
 import { Badge, Logo } from '../../components/ui'
 import styles from './DesignSystemPage.module.css'
 import { ComponentsSections } from './sections/ComponentsSections'
 import { FoundationsSections } from './sections/FoundationsSections'
 import { InteractiveSections } from './sections/InteractiveSections'
+import { LayoutSections } from './sections/LayoutSections'
 
 const SECTIONS = [
   { id: 'sec-colores', label: '1. Colores' },
@@ -18,6 +20,7 @@ const SECTIONS = [
   { id: 'sec-alertas', label: '11. Alertas' },
   { id: 'sec-estados', label: '12. Estados de interfaz' },
   { id: 'sec-accesibilidad', label: '13. Accesibilidad' },
+  { id: 'sec-layout-contenidors', label: '14. Layout i contenidors' },
 ]
 
 export function DesignSystemPage() {
@@ -41,9 +44,9 @@ export function DesignSystemPage() {
               </div>
             </div>
 
-            <a href="/" className={styles.backLink}>
+            <Link to="/dev/diagnostics" className={styles.backLink}>
               Volver al diagnóstico
-            </a>
+            </Link>
           </div>
 
           <nav aria-label="Secciones del sistema de diseño">
@@ -58,13 +61,18 @@ export function DesignSystemPage() {
             </ul>
           </nav>
         </header>
-
-        <main className={styles.stack}>
-          <FoundationsSections />
-          <ComponentsSections />
-          <InteractiveSections />
-        </main>
       </div>
+
+      <main className={styles.stack}>
+        <div className={styles.inner}>
+          <div className={styles.stack}>
+            <FoundationsSections />
+            <ComponentsSections />
+            <InteractiveSections />
+          </div>
+        </div>
+        <LayoutSections />
+      </main>
     </div>
   )
 }

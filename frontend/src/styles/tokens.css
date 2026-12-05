@@ -19,6 +19,7 @@
   --color-primary-hover: var(--palette-brown-700);
   --color-text: var(--palette-brown-900);
   --color-text-secondary: var(--palette-brown-600);
+  --color-text-muted: #78675a;
   --color-text-inverse: var(--palette-white);
   --color-background: var(--palette-canvas-50);
   --color-surface: var(--palette-white);

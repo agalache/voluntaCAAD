@@ -82,14 +82,13 @@ function loadTsModule(filePath: string): Record<string, unknown> {
   return moduleObj.exports
 }
 
-const { isDesignSystemView } = loadTsModule(
+const { MemoryRouter } = req('react-router-dom') as typeof import('react-router-dom')
+
+const { areDevToolsEnabled, isLegacyDesignSystemQuery } = loadTsModule(
   join(process.cwd(), 'frontend', 'src', 'dev', 'design-system', 'devView.ts'),
 ) as {
-  isDesignSystemView: (params: {
-    isDev: boolean
-    appEnv?: string
-    search: string
-  }) => boolean
+  areDevToolsEnabled: (params: { isDev: boolean; appEnv?: string }) => boolean
+  isLegacyDesignSystemQuery: (search: string) => boolean
 }
 
 const { DesignSystemPage } = loadTsModule(
@@ -99,58 +98,24 @@ const { DesignSystemPage } = loadTsModule(
 }
 
 describe('Catálogo visual del sistema de diseño (exclusivo DEV)', () => {
-  it('habilita la vista solo en modo DEV y con ?view=design-system', () => {
-    assert.equal(
-      isDesignSystemView({
-        isDev: true,
-        appEnv: 'development',
-        search: '?view=design-system',
-      }),
-      true,
-    )
+  it('habilita herramientas DEV solo en modo DEV y entorno development, y detecta ?view=design-system', () => {
+    assert.equal(areDevToolsEnabled({ isDev: true, appEnv: 'development' }), true)
+    assert.equal(areDevToolsEnabled({ isDev: false, appEnv: 'development' }), false)
+    assert.equal(areDevToolsEnabled({ isDev: true, appEnv: 'staging' }), false)
+    assert.equal(areDevToolsEnabled({ isDev: false, appEnv: 'production' }), false)
 
-    assert.equal(
-      isDesignSystemView({
-        isDev: true,
-        appEnv: 'development',
-        search: '',
-      }),
-      false,
-    )
-
-    assert.equal(
-      isDesignSystemView({
-        isDev: false,
-        appEnv: 'development',
-        search: '?view=design-system',
-      }),
-      false,
-    )
-
-    assert.equal(
-      isDesignSystemView({
-        isDev: false,
-        appEnv: 'staging',
-        search: '?view=design-system',
-      }),
-      false,
-    )
-
-    assert.equal(
-      isDesignSystemView({
-        isDev: false,
-        appEnv: 'production',
-        search: '?view=design-system',
-      }),
-      false,
-    )
+    assert.equal(isLegacyDesignSystemQuery('?view=design-system'), true)
+    assert.equal(isLegacyDesignSystemQuery(''), false)
   })
 
-  it('renderiza en SSR las 13 secciones del catálogo y la navegación accesible', () => {
-    const html = renderToStaticMarkup(React.createElement(DesignSystemPage))
+  it('renderiza en SSR las 13 secciones del catálogo y la navegación accesible hacia /dev/diagnostics', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(MemoryRouter, null, React.createElement(DesignSystemPage)),
+    )
 
     assert.match(html, /Sistema de diseño/)
     assert.match(html, /Entorno DEV/)
+    assert.match(html, /href="\/dev\/diagnostics"/)
     assert.match(html, /Volver al diagnóstico/)
     assert.match(html, /aria-label="Secciones del sistema de diseño"/)
 
@@ -168,6 +133,7 @@ describe('Catálogo visual del sistema de diseño (exclusivo DEV)', () => {
       'sec-alertas',
       'sec-estados',
       'sec-accesibilidad',
+      'sec-layout-contenidors',
     ]
 
     for (const sectionId of expectedSectionIds) {
@@ -176,7 +142,9 @@ describe('Catálogo visual del sistema de diseño (exclusivo DEV)', () => {
   })
 
   it('muestra las 12 combinaciones con clases reales y criterios diferenciados (REV-001) y metadatos de logotipo (REV-002)', () => {
-    const html = renderToStaticMarkup(React.createElement(DesignSystemPage))
+    const html = renderToStaticMarkup(
+      React.createElement(MemoryRouter, null, React.createElement(DesignSystemPage)),
+    )
 
     const expectedSampleClasses = [
       'pairSampleTextOnBg',

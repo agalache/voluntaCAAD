@@ -4,12 +4,14 @@
   min-height: 100dvh;
   background-color: var(--color-background);
   color: var(--color-text);
-  padding: var(--space-4) var(--gutter-inline) var(--space-16);
+  padding-block: var(--space-4) var(--space-16);
 }
 
 .inner {
+  width: 100%;
   max-width: var(--container-public);
   margin: 0 auto;
+  padding-inline: var(--gutter-inline);
   display: flex;
   flex-direction: column;
   gap: var(--space-8);

@@ -1,19 +1,13 @@
-export interface DesignSystemViewParams {
+export interface DevToolsParams {
   isDev: boolean
   appEnv?: string
-  search: string
 }
 
 /**
- * Determina si debe mostrarse el catálogo interno de sistema de diseño.
- * Solo se habilita cuando Vite está en modo DEV, el entorno configurado
- * corresponde a desarrollo y la URL solicita `?view=design-system`.
+ * Determina si las rutas internas de desarrollo (/dev/diagnostics y /dev/design-system)
+ * deben registrarse. Solo se habilitan en Vite DEV y entorno development.
  */
-export function isDesignSystemView({
-  isDev,
-  appEnv,
-  search,
-}: DesignSystemViewParams): boolean {
+export function areDevToolsEnabled({ isDev, appEnv }: DevToolsParams): boolean {
   if (!isDev) {
     return false
   }
@@ -22,5 +16,13 @@ export function isDesignSystemView({
     return false
   }
 
+  return true
+}
+
+/**
+ * Detecta la antigua URL provisional `/?view=design-system` para mantener
+ * redirección temporal hacia `/dev/design-system` exclusivamente en DEV.
+ */
+export function isLegacyDesignSystemQuery(search: string): boolean {
   return new URLSearchParams(search).get('view') === 'design-system'
 }

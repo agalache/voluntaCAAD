@@ -1,0 +1,46 @@
+.section {
+  width: 100%;
+}
+
+.bg-default {
+  background-color: transparent;
+}
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+.bg-subtle {
+  background-color: var(--color-surface-subtle);
+}
+
+.bg-accent {
+  background-color: var(--color-brand-accent);
+  color: var(--color-text);
+}
+
+.spacing-compact {
+  padding-block: var(--space-6);
+}
+
+.spacing-normal {
+  padding-block: var(--space-8);
+}
+
+.spacing-generous {
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 48rem) {
+  .spacing-compact {
+    padding-block: var(--space-8);
+  }
+
+  .spacing-normal {
+    padding-block: var(--space-12);
+  }
+
+  .spacing-generous {
+    padding-block: var(--space-20);
+  }
+}

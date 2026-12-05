@@ -7,19 +7,24 @@
 ```text
 frontend/src/
   app/
-    App.tsx
-    routes.tsx
+    navigationHelpers.ts    # Implementado (5.3.6): títulos dinámicos, ScrollPositionStore acotado y anclas
+    NavigationManager.tsx   # Implementado (5.3.6): scroll, historial POP, anclas y foco en #main-content
+    routePaths.ts           # Implementado (5.3.1-5.3.6): constantes de rutas, navegación y títulos
+    router.tsx              # Implementado (5.3.1-5.3.6): React Router (BrowserRouter + rutas DEV condicionales)
   assets/
     logo/                   # Versiones optimizadas derivadas de Logo.jpg
   components/
     ui/                     # Implementado (5.2.5): Logo, Button, Card, Badge, SectionHeading, FormField, Input, Select, Textarea, Checkbox, Alert, LoadingState, EmptyState, ErrorState
-    layout/                 # Pendiente (5.3-5.4): PublicHeader, PublicNavigation, PublicFooter, LanguageSelector
+    layout/                 # Implementado (5.3.2-5.3.5): Container, PageSection, SkipLink, PublicHeader, PublicNavigation, MobileNavigation, PublicFooter; Pendiente (5.4): LanguageSelector
     public/                 # Pendiente (5.5+): HeroSection, ActivityCard, CallToAction, Steps, Accordion
+  dev/
+    diagnostics/            # Implementado (5.3.1): DiagnosticsPage (/dev/diagnostics, solo DEV)
+    design-system/          # Implementado (5.2.6): DesignSystemPage (/dev/design-system, solo DEV)
   layouts/
-    PublicLayout.tsx
+    PublicLayout.tsx        # Implementado provisional (5.3.1)
     PrivateLayout.tsx       # Reservado para Fases 6-10
   pages/
-    public/                 # HomePage, VolunteeringPage, FosteringPage, MembershipsPage, AdoptionsPage, DocumentsPage, ContactPage, LoginPage
+    public/                 # Implementado provisional (5.3.1): HomePage, VolunteeringPage, FosterPage, MembershipPage, AdoptionsPage, DocumentsPage, ContactPage, LoginPage, NotFoundPage
   features/                 # Módulos funcionales por dominio (Fases 6+)
   i18n/
     ca.json
@@ -108,7 +113,13 @@ El CSS del prototipo HTML **NO se reutilizará**. Todo el CSS de la aplicación 
 ## 6. Plan incremental de implementación (Fase 5)
 
 - **5.2:** Sistema de diseño (`tokens.css`, `reset.css`, `base.css`, `accessibility.css`, activos del logo, biblioteca base de 14 componentes UI en [ui-components.md](ui-components.md) y catálogo visual interactivo DEV en `?view=design-system` excluido de PRE/PRO) — **completado y aprobado (`05/12/2026`, ver [phase-5.2-validation.md](validation/phase-5.2-validation.md))**.
-- **5.3:** Arquitectura de carpetas, routing (`PublicLayout`, `PublicHeader`, `PublicNavigation`, `PublicFooter`) y menú móvil accesible.
+- **5.3.1:** Arquitectura de rutas con React Router (`BrowserRouter`, 8 rutas públicas + `*` en catalán, `PublicLayout` provisional, páginas provisionales, reubicación de diagnóstico a `/dev/diagnostics` y catálogo a `/dev/design-system` excluidos de `PRE`/`PRO`, ver [routing.md](routing.md)) — **completado**.
+- **5.3.2:** Layout público y contenedores ([PublicLayout.tsx](../frontend/src/layouts/PublicLayout.tsx), `Container`, `PageSection` y `SkipLink` en `frontend/src/components/layout/`, sección `14. Layout i contenidors` en el catálogo `DEV` — ver detalles en [routing.md](routing.md) y [ui-components.md](ui-components.md)) — **completado**.
+- **5.3.3:** Cabecera pública de dos niveles y navegación de escritorio (`PublicHeader` y `PublicNavigation` en `frontend/src/components/layout/`, enlace destacado a `/login`, flujo normal no sticky, preparación `i18n` — **completado y aprobado visualmente el `05/12/2026`**).
+- **5.3.4:** Menú móvil responsive (`MobileNavigation` bajo breakpoint `48rem` / `768px`, apertura en flujo normal, cierre por enlace/ruta actual/`Escape`/clic exterior/historial/`matchMedia`, gestión de foco y pruebas en navegador — **completado y aprobado visualmente el `05/12/2026`**).
+- **5.3.5:** Pie de página público (`PublicFooter` en `frontend/src/components/layout/`, correcciones `FOOT-001` a `FOOT-006` — **aprobado definitivamente el `05/12/2026`**).
+- **5.3.6:** Página `404` definitiva (`NotFoundPage`) y comportamiento común de navegación (`document.title`, scroll, anclas, historial `POP` y foco en `#main-content` — ver [routing.md](routing.md)) — **completado**.
+- **5.3.7:** Validación visual y funcional de la arquitectura y navegación pública.
 - **5.4:** Sistema de internacionalización (`ca` por defecto / `es`, `LanguageSelector`).
 - **5.5:** Página de Inicio (`/`).
 - **5.6:** Página de Voluntariado (`/voluntariat`).
