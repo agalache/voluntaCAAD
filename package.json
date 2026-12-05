@@ -22,7 +22,11 @@
     "typecheck:backend": "npm run typecheck --workspace=backend",
     "test": "node --test tests/*.test.ts",
     "db:migrate:local": "npm run db:migrate:local --workspace=backend",
-    "db:migrations:list:local": "npm run db:migrations:list:local --workspace=backend"
+    "db:migrations:list:local": "npm run db:migrations:list:local --workspace=backend",
+    "db:seed:local": "npm run db:seed:local --workspace=backend",
+    "db:demo:status": "node scripts/db-demo.mjs status",
+    "db:demo:load": "node scripts/db-demo.mjs load",
+    "db:demo:clean": "node scripts/db-demo.mjs clean"
   },
   "engines": {
     "node": "^24.0.0"

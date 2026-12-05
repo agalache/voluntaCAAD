@@ -16,7 +16,7 @@ Plataforma web para la gestión del voluntariado de una protectora de animales.
 - `backend/` — API y lógica de servidor (Cloudflare Workers + Wrangler)
 - `shared/` — Tipos y utilidades compartidas (pendiente)
 - `tests/` — Pruebas unitarias nativas con Node.js (`node:test`)
-- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [arquitectura](docs/architecture.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
+- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
 
 ## Requisitos previos
 
@@ -85,6 +85,30 @@ Listar el estado de las migraciones locales:
 
 ```bash
 npm run db:migrations:list:local
+```
+
+Cargar los datos iniciales de configuración en local (`backend/seeds/initial_configuration.sql`, idempotente):
+
+```bash
+npm run db:seed:local
+```
+
+Gestionar de forma segura los datos de demostración exclusivamente en D1 DEV local (`voluntacaad-dev`):
+
+```bash
+npm run db:demo:status
+npm run db:demo:load -- --dry-run
+npm run db:demo:load -- --confirm
+npm run db:demo:clean
+npm run db:demo:clean -- --execute --confirm
+```
+
+Consultar tablas, catálogo inicial y cuotas en D1 local:
+
+```bash
+npm run db:query:local --workspace=backend -- "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+npm run db:query:local --workspace=backend -- "SELECT code, name_es, name_ca, is_enabled FROM volunteer_activities ORDER BY display_order;"
+npm run db:query:local --workspace=backend -- "SELECT year, amount_cents, created_by FROM membership_fees ORDER BY year;"
 ```
 
 Comprobar conectividad con D1 (con el backend en ejecución):

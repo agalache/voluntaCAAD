@@ -115,12 +115,13 @@ Representa la ficha permanente de cada perro en un catálogo único (GPP y NO GP
 ### Claves, restricciones e índices recomendados
 - **Clave primaria:** `PRIMARY KEY (id)`
 - **Claves foráneas:** `FOREIGN KEY (health_updated_by) REFERENCES users(id)`
-- **Restricciones `CHECK`:** sobre `is_birth_date_estimated`, `is_gpp`, `sex`, `age_category`, `size_category`, `status`, `walking_status`, `walking_difficulty`, `last_walk_status`, `dog_reactivity`, `male_dog_compatibility`, `female_dog_compatibility`, `cat_compatibility`, `child_compatibility`, `media_status`, `promotion_priority`, y `max_walk_minutes > 0`.
+- **Restricciones `CHECK`:** sobre `is_birth_date_estimated`, `is_gpp`, `sex`, `age_category`, `size_category`, `status`, `walking_status`, `walking_difficulty`, `last_walk_status` (y coherencia con `legacy_last_walk_date`), `dog_reactivity`, `male_dog_compatibility`, `female_dog_compatibility`, `cat_compatibility`, `child_compatibility`, `media_status`, `promotion_priority`, y `max_walk_minutes > 0`.
 - **Índices recomendados:**
-  - `INDEX idx_dogs_status ON dogs(status)`
-  - `INDEX idx_dogs_walking ON dogs(walking_status, walking_difficulty)`
-  - `INDEX idx_dogs_gpp ON dogs(is_gpp)`
   - `INDEX idx_dogs_name ON dogs(name)`
+  - `INDEX idx_dogs_status ON dogs(status)`
+  - `INDEX idx_dogs_is_gpp ON dogs(is_gpp)`
+  - `INDEX idx_dogs_walking ON dogs(walking_status, walking_difficulty)`
+  - `INDEX idx_dogs_last_walk ON dogs(last_walk_status, legacy_last_walk_date)`
 
 ### Reglas de negocio y fuentes de verdad
 - **Sin microchip inicial:** no se incluye `microchip_number` en el MVP.
@@ -256,7 +257,7 @@ Registra los diferentes periodos de estancia de cada perro en el CAAD y actúa c
 | `exit_date` | `TEXT` | No | Fecha ISO (`YYYY-MM-DD`) o `NULL` | `NULL` | Fecha de salida (`NULL` si sigue abierta). |
 | `entry_reason` | `TEXT` | No | Texto libre o `NULL` | `NULL` | Motivo de entrada (abandono, devolución, etc.). |
 | `exit_reason` | `TEXT` | No | Texto libre o `NULL` | `NULL` | Motivo de salida (adopción, acogida, etc.). |
-| `is_open` | `INTEGER` | Sí | `0`, `1` | `1` | Indica si la estancia está actualmente abierta (`1`). |
+| `is_open` | `INTEGER` | Sí | `0`, `1` | — | Indica si la estancia está actualmente abierta (`1`) o cerrada (`0`); valor explícito obligatorio. |
 | `notes` | `TEXT` | No | Texto libre o `NULL` | `NULL` | Observaciones de la estancia. |
 | `registered_by` | `TEXT` | Sí | UUID (`FK -> users.id`) | — | Gestor que registra la estancia. |
 | `created_at` | `TEXT` | Sí | Fecha y hora ISO 8601 UTC | — | Fecha de creación. |
@@ -264,7 +265,7 @@ Registra los diferentes periodos de estancia de cada perro en el CAAD y actúa c
 
 ### Claves, restricciones e índices recomendados
 - **PK:** `PRIMARY KEY (id)` · **FKs:** `dogs(id)`, `users(id)`
-- **CHECK:** `is_open IN (0, 1)`, `is_entry_date_estimated IN (0, 1)`, y `exit_date IS NULL OR exit_date >= entry_date`.
+- **CHECK:** `is_open IN (0, 1)`, `is_entry_date_estimated IN (0, 1)`, validación de calendario `YYYY-MM-DD` (`GLOB`, `NOT LIKE '0000-%'` y `date(..., '+0 days') IS ...`) en `entry_date` y `exit_date`, `exit_date IS NULL OR exit_date >= entry_date`, y `is_open = 0 OR exit_date IS NULL` (una estancia abierta no puede tener fecha de salida).
 - **Índice único parcial:** `CREATE UNIQUE INDEX idx_dog_stays_one_open ON dog_stays(dog_id) WHERE is_open = 1` (como máximo una estancia abierta simultáneamente por perro).
 - **Índice:** `INDEX idx_dog_stays_dog_entry ON dog_stays(dog_id, entry_date)`.
 
@@ -374,7 +375,7 @@ Registra individualmente las patologías diagnosticadas a cada perro y su evoluc
 
 ### Claves, restricciones e índices recomendados
 - **PK:** `PRIMARY KEY (id)` · **FKs:** `dogs(id)`, `users(id)` (`registered_by`, `updated_by`)
-- **CHECK:** `status IN ('active', 'resolved')`.
+- **CHECK:** `status IN ('active', 'resolved')`, `diagnosed_at IS NULL OR resolved_at IS NULL OR resolved_at >= diagnosed_at`, y `status != 'active' OR resolved_at IS NULL`.
 - **Índice:** `INDEX idx_dog_pathologies_dog_status ON dog_pathologies(dog_id, status)`.
 
 ### Reglas de negocio
@@ -433,7 +434,7 @@ Gestiona indicaciones y restricciones individuales de seguridad, salud y comport
 ### Claves, restricciones e índices recomendados
 - **PK:** `PRIMARY KEY (id)` · **FKs:** `dogs(id)`, `users(id)` (`registered_by`, `updated_by`)
 - **CHECK:** `status IN ('active', 'inactive')`, `restriction_type IN ('duration', 'intensity', 'terrain', 'equipment', 'handling', 'feeding', 'other')`, y `valid_from IS NULL OR valid_until IS NULL OR valid_until >= valid_from`.
-- **Índice:** `INDEX idx_dog_restrictions_dog_status ON dog_restrictions(dog_id, status)`.
+- **Índice:** `INDEX idx_dog_restrictions_dog_status_type ON dog_restrictions(dog_id, status, restriction_type)`.
 
 ### Reglas de negocio
 - Las restricciones desactivadas (`inactive`) se conservan para histórico.

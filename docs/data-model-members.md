@@ -128,7 +128,7 @@ Gestiona la identidad digital, la autenticación mediante Google OAuth 2.0 / Ope
 - **Claves foráneas:** `FOREIGN KEY (member_id) REFERENCES members(id)`
 - **Unicidad:**
   - `UNIQUE (member_id)` (máximo una cuenta por socio)
-  - `UNIQUE (email)`
+  - `UNIQUE (email)` con `COLLATE NOCASE` (unicidad sin distinguir mayúsculas/minúsculas; en backend se normalizará con `trim` y minúsculas sin eliminar puntos ni sufijos `+` específicos de Gmail)
   - `UNIQUE (google_sub)` (en SQLite múltiples `NULL` están permitidos en índices `UNIQUE`)
 - **Validaciones (`CHECK`):**
   - `role IN ('manager', 'member')`
@@ -195,7 +195,7 @@ Define el importe mínimo anual de la cuota de socio y las fechas de vigencia y 
 - **Clave primaria:** `PRIMARY KEY (year)`
 - **Claves foráneas:** `FOREIGN KEY (created_by) REFERENCES users(id)`
 - **Validaciones (`CHECK`):**
-  - `year >= 2020 AND year <= 2100`
+  - `year > 0 AND year <= 9999` (sin límite inferior arbitrario para permitir históricos)
   - `amount_cents >= 0`
   - `valid_from <= valid_until`
 
@@ -332,8 +332,8 @@ Catálogo maestro de las actividades de voluntariado de la asociación.
 | `name_ca` | `TEXT` | Sí | Texto | — | Nombre en catalán. |
 | `description_es` | `TEXT` | Sí | Texto | — | Descripción en castellano. |
 | `description_ca` | `TEXT` | Sí | Texto | — | Descripción en catalán. |
-| `requires_training` | `INTEGER` | Sí | `0`, `1` | `0` | Indica si requiere formación inicial. |
-| `requires_accompaniment` | `INTEGER` | Sí | `0`, `1` | `0` | Indica si requiere primera salida acompañada. |
+| `requires_training` | `INTEGER` | Sí | `0`, `1` | — | Indica si requiere formación inicial (valor explícito obligatorio). |
+| `requires_accompaniment` | `INTEGER` | Sí | `0`, `1` | — | Indica si requiere primera salida acompañada (valor explícito obligatorio). |
 | `has_calendar` | `INTEGER` | Sí | `0`, `1` | `0` | Indica participación prevista en el futuro calendario (Fase 2). |
 | `is_enabled` | `INTEGER` | Sí | `0`, `1` | `1` | Indica si la actividad está activa en el catálogo. |
 | `display_order` | `INTEGER` | Sí | Entero `>= 0` | `0` | Orden de presentación en interfaz. |

@@ -28,12 +28,13 @@ Registrar las modificaciones relevantes realizadas por los usuarios o por proces
 ### Claves, restricciones e índices recomendados
 - **Clave primaria:** `PRIMARY KEY (id)`
 - **Clave foránea:** `FOREIGN KEY (user_id) REFERENCES users(id)` (sin `ON DELETE CASCADE`).
-- **Validaciones (`CHECK`):** `action` y `entity_type` no vacíos; `previous_values IS NULL OR json_valid(previous_values) = 1`; `new_values IS NULL OR json_valid(new_values) = 1` *(propuesta técnica compatible con SQLite/D1)*.
+- **Validaciones (`CHECK`):** `action`, `entity_type`, `entity_id` y `created_at` no vacíos; `previous_values IS NULL OR json_valid(previous_values) = 1`; `new_values IS NULL OR json_valid(new_values) = 1`. *(No incorpora `updated_at` al no ser editable desde la operativa habitual).*
 - **Referencia polimórfica:** `entity_type` y `entity_id` forman una referencia polimórfica hacia múltiples tablas, por lo que **no pueden utilizar una clave foránea convencional** en SQLite; su integridad se garantiza mediante la lógica del backend.
 - **Índices recomendados:**
   - `INDEX idx_audit_logs_entity ON audit_logs(entity_type, entity_id, created_at DESC)`
   - `INDEX idx_audit_logs_user ON audit_logs(user_id, created_at DESC)`
-  - `INDEX idx_audit_logs_created ON audit_logs(created_at DESC)`
+  - `INDEX idx_audit_logs_created_at ON audit_logs(created_at DESC)`
+  - `INDEX idx_audit_logs_action_created ON audit_logs(action, created_at DESC)`
 
 ### Acciones auditables por ámbito
 
@@ -50,7 +51,7 @@ Registrar las modificaciones relevantes realizadas por los usuarios o por proces
 - **Fase 3 (futuro):** envío de informes, aprobación/rechazo de informes y selección/aprobación de material multimedia.
 
 ### Reglas de auditoría
-- Los registros son **inmutables** desde la aplicación (sin edición ni eliminación ordinaria).
+- Los registros son **inmutables** desde la aplicación (sin edición ni eliminación ordinaria; esta inmutabilidad operativa dependerá de la futura capa de acceso a datos y sus permisos, sin triggers que impidan borrado legal autorizado).
 - Se aplicará una **selección explícita de campos auditables** (nunca volcar indiscriminadamente toda la entidad).
 - **Prohibido almacenar en `audit_logs`:** contraseñas, tokens, cookies de sesión, secretos, documentos bancarios completos ni copias completas de DNI u otros documentos personales.
 - `audit_logs` **no sustituye** al histórico funcional (`dog_status_history`, `dog_stays`, `dog_references`, `membership_payments`, etc.).

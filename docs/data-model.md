@@ -295,9 +295,13 @@ Las migraciones futuras residirán en `backend/migrations/` y se ejecutarán en 
 5. **`0005_audit.sql`** → `audit_logs` *(referencia a `users`)*.
 
 ### Datos iniciales, configuración y datos ficticios
-- **Separación estricta:** las migraciones estructurales deben poder aplicarse sobre una base D1 local vacía (`--local`), separadas de los datos iniciales de configuración y totalmente aisladas de los datos ficticios de prueba (que nunca deben llegar a `PRE` ni `PRO`).
-- **Catálogo fijo de actividades:** inicializar `DOG_WALKING`, `CAT_VISITS`, `EVENTS` y `SOCIAL_MEDIA` en `volunteer_activities`.
-- **Cuotas conocidas:** `2026` (`1500` céntimos) y `2027` (`2000` céntimos) en `membership_fees`. `created_by` admite `NULL` exclusivamente para esta configuración inicial del sistema, sin crear usuarios ficticios en producción. Las cuotas creadas posteriormente desde la aplicación requerirán identificar al gestor responsable.
+- **Separación estricta:**
+  - `backend/migrations/` (`0001`–`0005`): exclusivamente migraciones estructurales aplicables sobre una base D1 vacía (`--local`).
+  - [backend/seeds/initial_configuration.sql](../backend/seeds/initial_configuration.sql): datos iniciales reales de configuración (podrá ejecutarse posteriormente en otros entornos mediante procedimientos autorizados).
+  - Datos ficticios de desarrollo: exclusivos de desarrollo y pruebas locales, nunca en `PRE` ni `PRO`.
+- **Catálogo fijo de actividades (`volunteer_activities`):** `DOG_WALKING` (`11111111-1111-4111-8111-111111111101`), `CAT_VISITS` (`11111111-1111-4111-8111-111111111102`), `EVENTS` (`11111111-1111-4111-8111-111111111103`) y `SOCIAL_MEDIA` (`11111111-1111-4111-8111-111111111104`).
+- **Cuotas iniciales (`membership_fees`):** `2026` (`1500` céntimos) y `2027` (`2000` céntimos) con `created_by = NULL` (`DEC-009`), sin crear gestores ficticios; el primer gestor real se aprovisionará mediante un procedimiento independiente.
+- **Idempotencia y trazabilidad:** `ON CONFLICT(code) DO NOTHING` y `ON CONFLICT(year) DO NOTHING` (sin sobrescribir cambios ni ocultar errores de colisión); la operación inicial queda trazada mediante el archivo versionado, el historial de Git y el procedimiento documentado.
 
 ---
 
@@ -397,11 +401,11 @@ Las migraciones futuras residirán en `backend/migrations/` y se ejecutarán en 
 - [x] Diccionario de datos de las 16 tablas ([data-model-members.md](data-model-members.md), [data-model-dogs.md](data-model-dogs.md), [data-model-security.md](data-model-security.md)).
 - [x] Diagramas entidad-relación coherentes ([data-model.md](data-model.md#2-diagramas-entidad-relación)).
 - [x] Decisiones bloqueantes de migraciones resueltas (`DEC-004` a `DEC-011` aprobadas).
-- [ ] Migraciones SQL versionadas en `backend/migrations/`.
-- [ ] Migraciones aplicadas correctamente en D1 local (`--local`).
-- [ ] Claves foráneas validadas en SQLite/D1.
-- [ ] Restricciones (`UNIQUE`, `CHECK`, índices parciales) verificadas.
-- [ ] Datos ficticios de prueba separados de las migraciones estructurales.
+- [x] Migraciones SQL versionadas en `backend/migrations/` (`0001` a `0005` creadas y validadas en SQLite en memoria).
+- [x] Migraciones aplicadas correctamente en D1 local (`--local` el `2026-12-04`; persistencia en `backend/.wrangler/state/v3/d1`, `PRAGMA foreign_keys = 1`, `PRAGMA foreign_key_check` sin errores; nota: `PRAGMA integrity_check` está restringido en D1 con `SQLITE_AUTH`).
+- [x] Claves foráneas validadas en SQLite/D1.
+- [x] Restricciones (`UNIQUE`, `CHECK`, índices parciales) verificadas en SQLite en memoria y presentes en `sqlite_schema` de D1 local.
+- [x] Configuración inicial aplicada de forma idempotente en D1 local (`backend/seeds/initial_configuration.sql`: 4 actividades y 2 cuotas; datos ficticios todavía pendientes para la tarea 4.11).
 - [ ] Pruebas positivas y negativas de integridad ejecutadas.
 - [ ] Pruebas de operaciones relevantes ejecutadas.
 - [ ] Documentación actualizada conforme al esquema finalmente implementado.

@@ -149,6 +149,10 @@ El catálogo inicial será fijo durante el MVP:
 
 - **Ordenación predeterminada del listado:** por fecha de primera entrada al CAAD, de más antigua a más reciente (todos los perros deberán disponer obligatoriamente de fecha de entrada, real o estimada).
 - Existirán filtros combinables, **sin incluir** un filtro específico por jaula.
+- **Regla funcional `RN-02` — Normalización de nombres de perros:**
+  - Los nombres de los perros se normalizarán en formato *Title Case* (primera letra de cada palabra o segmento en mayúscula y el resto en minúsculas, conservando acentos, diéresis, barras, guiones, apóstrofos y alias sin traducir ni corregir mediante diccionarios, y limpiando espacios sobrantes).
+  - Esta regla se aplicará en el **alta manual**, la **edición de fichas**, las **importaciones masivas** y las **búsquedas sin distinción de mayúsculas y minúsculas**.
+  - La identificación interna y relacional de los perros se realizará siempre mediante `UUID` y referencias (`dog_references`), nunca exclusivamente por nombre.
 - **Google Drive** será el repositorio multimedia.
 
 ---
@@ -190,8 +194,13 @@ El catálogo inicial será fijo durante el MVP:
 
 **Criterios definidos para el futuro calendario automático:**
 
-- **Restricciones obligatorias:** voluntario habilitado, cuota vigente o periodo de renovación aplicable, licencia GPP vigente y validada para el CAAD cuando corresponda, experiencia compatible con la dificultad del perro, perro autorizado para pasear, disponibilidad horaria y capacidad del turno.
-- **Prioridad principal:** priorizar los perros que llevan más tiempo sin pasear (para perros nuevos sin paseos previos se tomará su fecha de entrada al CAAD; si se desconoce la fecha del último paseo, no inventar fechas y contemplar una revisión previa).
+- **Regla funcional `RN-01` — Un paseo semanal por perro como regla general:**
+  - El calendario automático deberá priorizar la asignación de un **primer paseo semanal** a cada perro elegible.
+  - No se repetirán perros durante la misma semana simplemente porque resulten más fáciles de asignar.
+  - Los segundos paseos semanales solo podrán considerarse cuando todos los perros elegibles hayan recibido una primera asignación y queden plazas compatibles libres.
+  - Si existen perros sin asignar por incompatibilidades junto con plazas libres, el escenario deberá identificarse para su posterior validación funcional.
+- **Restricciones obligatorias:** presencia física en el centro (representada por una estancia abierta en `dog_stays`), perro autorizado para pasear, voluntario habilitado, cuota vigente o periodo de renovación aplicable, licencia GPP vigente y validada para el CAAD cuando corresponda, experiencia compatible con la dificultad del perro (`walking_difficulty != 'unknown'`; dificultad desconocida no asignable), restricciones aplicables, disponibilidad horaria, capacidad configurable de cada turno y excepciones de calendario por festivos o cierres del centro (por ejemplo, `2026-12-08` sin paseos).
+- **Prioridad principal:** priorizar los perros que llevan más tiempo sin pasear (para perros nuevos sin paseos previos se tomará su fecha de entrada al CAAD; los perros con último paseo desconocido reciben **prioridad alta** en la cola de asignación sin requerir revisión previa obligatoria por ese motivo).
 - **Prioridad secundaria:** agrupar en el mismo día y turno (mañana o tarde) a los perros que comparten jaula para facilitar la limpieza, sin perjudicar nunca la prioridad principal ni impedir que un perro salga porque no puedan salir sus compañeros.
 
 ### Fase 3: Informes y multimedia *(futura)*
