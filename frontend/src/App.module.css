@@ -1,0 +1,90 @@
+/* VoluntaCAAD - Estilos encapsulados de la pantalla de diagnóstico (mobile-first) */
+
+.container {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.card {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width-default) solid var(--color-border);
+}
+
+.logo {
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-3xl);
+}
+
+.subtitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.systemStatus {
+  padding-top: var(--space-5);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.statusList {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.statusItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.statusLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.statusValueWrap {
+  margin: 0;
+  text-align: right;
+}
+
+.statusValue {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.errorAlert {
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .container {
+    padding: var(--space-6);
+  }
+}

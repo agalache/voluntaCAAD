@@ -17,6 +17,8 @@
     "build:pre": "npm run build:pre --workspace=frontend",
     "build:pro": "npm run build:pro --workspace=frontend",
     "lint": "npm run lint --workspace=frontend",
+    "lint:css": "npm run lint:css --workspace=frontend && node scripts/check-css-policy.mjs",
+    "lint:all": "npm run lint && npm run lint:css",
     "preview": "npm run preview --workspace=frontend",
     "typecheck": "npm run typecheck --workspace=frontend",
     "typecheck:backend": "npm run typecheck --workspace=backend",

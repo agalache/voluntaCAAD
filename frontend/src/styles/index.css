@@ -1,0 +1,5 @@
+/* VoluntaCAAD - Punto único de entrada de estilos globales */
+@import url('./tokens.css');
+@import url('./reset.css');
+@import url('./base.css');
+@import url('./accessibility.css');

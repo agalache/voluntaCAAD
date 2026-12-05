@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Alert, Badge, type BadgeVariant, Button, Card, Logo } from './components/ui'
+import styles from './App.module.css'
 import { ApiError } from './services/api'
 import { getBackendHealth, getDatabaseHealth } from './services/health'
 
@@ -154,81 +156,95 @@ export default function App() {
     }
   }, [])
 
+  const statusBadgeVariant: Record<ServiceStatus, BadgeVariant> = {
+    checking: 'info',
+    operational: 'success',
+    unavailable: 'error',
+    unverifiable: 'warning',
+  }
+
   return (
-    <main className="app-container">
-      <div className="status-card">
-        <header className="app-header">
-          <h1 className="app-title">VoluntaCAAD</h1>
-          <p className="app-subtitle">Plataforma de gestión del voluntariado</p>
-          <p className="app-env">Entorno de desarrollo</p>
+    <main className={styles.container}>
+      <Card className={styles.card} padding="lg">
+        <header className={styles.header}>
+          <Logo
+            variant="compact"
+            size="md"
+            alt="Logotipo de VoluntaCAAD"
+            className={styles.logo}
+          />
+          <h1 className={styles.title}>VoluntaCAAD</h1>
+          <p className={styles.subtitle}>Plataforma de gestión del voluntariado</p>
+          <Badge variant="neutral">Entorno de desarrollo</Badge>
         </header>
 
         <section
-          className="system-status"
+          className={styles.systemStatus}
           aria-labelledby="system-status-title"
           aria-live="polite"
         >
-          <h2 id="system-status-title" className="section-title">
+          <h2 id="system-status-title" className={styles.sectionTitle}>
             Estado del sistema
           </h2>
 
-          <dl className="status-list">
-            <div className="status-item">
-              <dt>Frontend</dt>
-              <dd>
-                <span className="status-badge status-badge--operational">
-                  Operativo
-                </span>
+          <dl className={styles.statusList}>
+            <div className={styles.statusItem}>
+              <dt className={styles.statusLabel}>Frontend</dt>
+              <dd className={styles.statusValueWrap}>
+                <Badge variant="success">Operativo</Badge>
               </dd>
             </div>
 
-            <div className="status-item">
-              <dt>Backend</dt>
-              <dd>
-                <span className={`status-badge status-badge--${health.backend}`}>
+            <div className={styles.statusItem}>
+              <dt className={styles.statusLabel}>Backend</dt>
+              <dd className={styles.statusValueWrap}>
+                <Badge variant={statusBadgeVariant[health.backend]}>
                   {STATUS_LABELS[health.backend]}
-                </span>
+                </Badge>
               </dd>
             </div>
 
-            <div className="status-item">
-              <dt>Base de datos</dt>
-              <dd>
-                <span className={`status-badge status-badge--${health.database}`}>
+            <div className={styles.statusItem}>
+              <dt className={styles.statusLabel}>Base de datos</dt>
+              <dd className={styles.statusValueWrap}>
+                <Badge variant={statusBadgeVariant[health.database]}>
                   {STATUS_LABELS[health.database]}
-                </span>
+                </Badge>
               </dd>
             </div>
 
-            <div className="status-item">
-              <dt>Entorno actual</dt>
-              <dd className="status-value">{health.environment}</dd>
+            <div className={styles.statusItem}>
+              <dt className={styles.statusLabel}>Entorno actual</dt>
+              <dd className={`${styles.statusValueWrap} ${styles.statusValue}`}>
+                {health.environment}
+              </dd>
             </div>
 
-            <div className="status-item">
-              <dt>Última comprobación</dt>
-              <dd className="status-value">
+            <div className={styles.statusItem}>
+              <dt className={styles.statusLabel}>Última comprobación</dt>
+              <dd className={`${styles.statusValueWrap} ${styles.statusValue}`}>
                 {formatTimestamp(health.lastCheckedAt)}
               </dd>
             </div>
           </dl>
 
           {health.errorMessage ? (
-            <p className="status-error" role="alert">
+            <Alert variant="error" live="assertive" className={styles.errorAlert}>
               {health.errorMessage}
-            </p>
+            </Alert>
           ) : null}
 
-          <button
-            type="button"
-            className="check-button"
+          <Button
+            variant="primary"
+            fullWidth
+            loading={isChecking}
+            loadingText="Comprobando..."
             onClick={() => void handleCheckConnections()}
-            disabled={isChecking}
           >
-            {isChecking ? 'Comprobando...' : 'Comprobar conexiones'}
-          </button>
+            Comprobar conexiones
+          </Button>
         </section>
-      </div>
+      </Card>
     </main>
   )
 }

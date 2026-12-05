@@ -16,7 +16,7 @@ Plataforma web para la gestión del voluntariado de una protectora de animales.
 - `backend/` — API y lógica de servidor (Cloudflare Workers + Wrangler)
 - `shared/` — Tipos y utilidades compartidas (pendiente)
 - `tests/` — Pruebas unitarias nativas con Node.js (`node:test`)
-- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
+- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [arquitectura frontend](docs/frontend-architecture.md), [sistema de diseño](docs/design-system.md), [componentes UI](docs/ui-components.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
 
 ## Requisitos previos
 
@@ -44,6 +44,7 @@ npm run dev:all
 ```
 
 - Frontend disponible en `http://localhost:5173` (si el puerto está ocupado, Vite fallará explícitamente sin cambiar de puerto).
+- Catálogo visual interactivo del sistema de diseño (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/?view=design-system`.
 - Backend disponible en `http://localhost:8787`.
 - Para detener ambos servidores a la vez, pulsar `Ctrl+C` en la terminal.
 
@@ -59,11 +60,16 @@ Iniciar únicamente el servidor de desarrollo del backend (puerto `8787`):
 npm run dev:backend
 ```
 
-Comprobar tipos de TypeScript del backend:
+Comprobar tipos de TypeScript del backend y ejecutar linters (`ESLint` y `Stylelint`):
 
 ```bash
 npm run typecheck:backend
+npm run lint
+npm run lint:css
+npm run lint:all
 ```
+
+*(Nota: `npm run lint:css` ejecuta Stylelint sobre `frontend/src/**/*.css` junto con `scripts/check-css-policy.mjs` para verificar la ausencia de `!important`, `stylelint-disable`, estilos inline estáticos en TSX y colores hex literales fuera de `tokens.css`.)*
 
 Ejecutar pruebas unitarias (Node.js nativo):
 
