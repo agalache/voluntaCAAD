@@ -165,7 +165,7 @@ export function DiagnosticsPage() {
   }
 
   return (
-    <main className={styles.container}>
+    <main lang="es" className={styles.container}>
       <Card className={styles.card} padding="lg">
         <header className={styles.header}>
           <Logo

@@ -5,7 +5,7 @@ import styles from './PublicLayout.module.css'
 export function PublicLayout() {
   return (
     <div className={styles.shell}>
-      <SkipLink targetId="main-content">Saltar al contingut principal</SkipLink>
+      <SkipLink targetId="main-content" />
 
       <PublicHeader />
 

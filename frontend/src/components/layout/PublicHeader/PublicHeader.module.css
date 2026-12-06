@@ -49,11 +49,11 @@
   color: var(--color-text-secondary);
 }
 
-.desktopActions {
-  display: none;
-  flex-wrap: wrap;
+.actions {
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .menuButton {
@@ -84,7 +84,7 @@
 }
 
 .privateLink {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   min-height: var(--touch-target-min);
@@ -134,8 +134,12 @@
     font-size: var(--text-2xl);
   }
 
-  .desktopActions {
-    display: flex;
+  .actions {
+    gap: var(--space-3);
+  }
+
+  .privateLink {
+    display: inline-flex;
   }
 
   .menuButton {

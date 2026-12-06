@@ -16,7 +16,7 @@ Plataforma web para la gestión del voluntariado de una protectora de animales.
 - `backend/` — API y lógica de servidor (Cloudflare Workers + Wrangler)
 - `shared/` — Tipos y utilidades compartidas (pendiente)
 - `tests/` — Pruebas unitarias nativas con Node.js (`node:test`)
-- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [arquitectura frontend](docs/frontend-architecture.md), [arquitectura de rutas](docs/routing.md), [sistema de diseño](docs/design-system.md), [componentes UI](docs/ui-components.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
+- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [arquitectura frontend](docs/frontend-architecture.md), [arquitectura de rutas](docs/routing.md), [internacionalización](docs/internationalization.md), [sistema de diseño](docs/design-system.md), [componentes UI](docs/ui-components.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
 
 ## Requisitos previos
 

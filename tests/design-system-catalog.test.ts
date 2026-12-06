@@ -47,13 +47,22 @@ function loadTsModule(filePath: string): Record<string, unknown> {
     return mod
   }
 
+  if (normalized.endsWith('.json')) {
+    const mod = JSON.parse(readFileSync(normalized, 'utf8')) as Record<string, unknown>
+    moduleCache.set(normalized, mod)
+    return mod
+  }
+
   if (/\.(png|jpg|jpeg|webp|svg)$/i.test(normalized)) {
     const mod = { __esModule: true, default: `/assets/${basename(normalized)}` }
     moduleCache.set(normalized, mod)
     return mod
   }
 
-  const source = readFileSync(normalized, 'utf8')
+  const source = readFileSync(normalized, 'utf8').replace(
+    /\bimport\.meta\.env\b/g,
+    '({ DEV: false })',
+  )
   const transpiled = ts.transpileModule(source, {
     fileName: normalized,
     compilerOptions: {
@@ -134,6 +143,7 @@ describe('Catálogo visual del sistema de diseño (exclusivo DEV)', () => {
       'sec-estados',
       'sec-accesibilidad',
       'sec-layout-contenidors',
+      'sec-formats-localitzats',
     ]
 
     for (const sectionId of expectedSectionIds) {

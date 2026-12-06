@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react'
+import { I18nProvider } from '../../../i18n'
 import {
   Alert,
   type AlertLiveMode,
@@ -11,6 +12,7 @@ import {
   ErrorState,
   FormField,
   Input,
+  LanguageSelector,
   LoadingState,
   SectionHeading,
   Select,
@@ -402,6 +404,16 @@ export function InteractiveSections() {
               <li>Zoom al 200% y textos largos: cuadrículas fluidas y envoltura de texto sin cortes.</li>
               <li>Movimiento reducido: spinners respetan <code>prefers-reduced-motion: reduce</code>.</li>
             </ul>
+          </Card>
+
+          <Card padding="md">
+            <SectionHeading level={3} title="Selector de idioma (aislado)" />
+            <I18nProvider syncDocumentLang={false} persistLanguage={false}>
+              <LanguageSelector />
+            </I18nProvider>
+            <p className={styles.metaText}>
+              Demostración aislada de estados CA/ES sin alterar el atributo global del documento.
+            </p>
           </Card>
         </div>
       </section>

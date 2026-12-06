@@ -1,85 +1,84 @@
+import type { TranslationKey } from '../../i18n'
+
 export interface ProvisionalPageContent {
   route: string
-  title: string
-  description: string
-  statusLabel: string
-  body: string
+  titleKey: TranslationKey
+  descriptionKey: TranslationKey
+  statusLabelKey: TranslationKey
+  bodyKey: TranslationKey
 }
 
 export const PUBLIC_PAGES_CONTENT = {
   home: {
     route: '/',
-    title: 'Inici',
-    description: 'Pàgina principal pública provisional de VoluntaCAAD.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Aquesta pantalla substitueix el diagnòstic tècnic a l’arrel de l’aplicació. El disseny i el contingut definitiu de portada es desenvoluparan a les següents tasques de la Fase 5.',
+    titleKey: 'navigation.home',
+    descriptionKey: 'pages.home.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.home.body',
   },
   volunteering: {
     route: '/voluntariat',
-    title: 'Voluntariat',
-    description: 'Secció provisional d’informació sobre voluntariat.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per explicar com col·laborar com a persona voluntària en futures tasques.',
+    titleKey: 'navigation.volunteering',
+    descriptionKey: 'pages.volunteering.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.volunteering.body',
   },
   foster: {
     route: '/acollides',
-    title: 'Acollides',
-    description: 'Secció provisional sobre cases d’acollida.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a la informació general sobre acollides temporals.',
+    titleKey: 'navigation.foster',
+    descriptionKey: 'pages.foster.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.foster.body',
   },
   membership: {
     route: '/socis',
-    title: 'Fes-te soci',
-    description: 'Secció provisional per a persones sòcies i col·laboracions.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a informació sobre altes de socis i modalitats de suport.',
+    titleKey: 'navigation.membership',
+    descriptionKey: 'pages.membership.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.membership.body',
   },
   adoptions: {
     route: '/adopcions',
-    title: 'Adopcions',
-    description: 'Secció provisional sobre el procés d’adopció.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a informació general sobre adopcions responsables.',
+    titleKey: 'navigation.adoptions',
+    descriptionKey: 'pages.adoptions.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.adoptions.body',
   },
   documents: {
     route: '/documents',
-    title: 'Documents',
-    description: 'Secció provisional de documentació pública.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a formularis i documents públics descarregables.',
+    titleKey: 'navigation.documents',
+    descriptionKey: 'pages.documents.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.documents.body',
   },
   contact: {
     route: '/contacte',
-    title: 'Contacte',
-    description: 'Secció provisional de contacte públic.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a les vies de contacte de la plataforma.',
+    titleKey: 'navigation.contact',
+    descriptionKey: 'pages.contact.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'pages.contact.body',
   },
   login: {
     route: '/login',
-    title: 'Àrea privada',
-    description: 'Accés provisional a l’àrea privada de VoluntaCAAD.',
-    statusLabel: 'Ruta pública activa',
-    body: 'Espai reservat per a la futura autenticació real amb Google OAuth en fases posteriors.',
+    titleKey: 'navigation.privateArea',
+    descriptionKey: 'auth.login.description',
+    statusLabelKey: 'pages.provisional.statusLabel',
+    bodyKey: 'auth.login.body',
   },
 } satisfies Record<string, ProvisionalPageContent>
 
-export interface NotFoundPageContent {
-  code: string
-  title: string
-  description: string
-  secondaryMessage: string
-  primaryActionLabel: string
-  secondaryActionLabel: string
-}
-
-export const NOT_FOUND_CONTENT: NotFoundPageContent = {
+export const NOT_FOUND_CONTENT_KEYS = {
   code: '404',
-  title: 'No hem trobat aquesta pàgina',
-  description:
-    "És possible que l'enllaç sigui incorrecte o que la pàgina ja no estigui disponible.",
-  secondaryMessage: 'Però encara hi ha moltes maneres de col·laborar amb nosaltres!',
-  primaryActionLabel: "Tornar a l'inici",
-  secondaryActionLabel: 'Contacta amb nosaltres',
+  titleKey: 'notFound.title',
+  descriptionKey: 'notFound.description',
+  secondaryMessageKey: 'notFound.secondaryMessage',
+  primaryActionKey: 'notFound.primaryAction',
+  secondaryActionKey: 'notFound.secondaryAction',
+} as const satisfies {
+  code: string
+  titleKey: TranslationKey
+  descriptionKey: TranslationKey
+  secondaryMessageKey: TranslationKey
+  primaryActionKey: TranslationKey
+  secondaryActionKey: TranslationKey
 }

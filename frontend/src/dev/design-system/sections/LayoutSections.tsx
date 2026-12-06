@@ -6,6 +6,7 @@ export function LayoutSections() {
   return (
     <section
       id="sec-layout-contenidors"
+      lang="ca"
       className={styles.section}
       aria-labelledby="heading-layout-contenidors"
     >

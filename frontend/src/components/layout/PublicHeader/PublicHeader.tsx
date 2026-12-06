@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useMatch } from 'react-router-dom'
 import { PRIVATE_AREA_LINK, type PublicNavItem } from '../../../app/routePaths'
-import { Logo } from '../../ui'
+import { useTranslation } from '../../../i18n'
+import { LanguageSelector, Logo } from '../../ui'
 import { Container } from '../Container/Container'
 import { MobileNavigation } from '../MobileNavigation/MobileNavigation'
 import { PublicNavigation } from '../PublicNavigation/PublicNavigation'
@@ -21,15 +22,19 @@ export interface PublicHeaderProps {
 
 export function PublicHeader({
   brandName = 'VoluntaCAAD',
-  brandSubtitle = 'Associació de voluntaris · Penedès i Garraf',
+  brandSubtitle,
   navItems,
   navLabel,
   mobileNavLabel,
-  openMenuLabel = 'Obrir el menú de navegació',
-  closeMenuLabel = 'Tancar el menú de navegació',
+  openMenuLabel,
+  closeMenuLabel,
   privateAreaLink = PRIVATE_AREA_LINK,
   languageSlot,
 }: PublicHeaderProps) {
+  const { t } = useTranslation()
+  const resolvedBrandSubtitle = brandSubtitle ?? t('header.brandSubtitle')
+  const resolvedOpenMenuLabel = openMenuLabel ?? t('accessibility.openMenu')
+  const resolvedCloseMenuLabel = closeMenuLabel ?? t('accessibility.closeMenu')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const location = useLocation()
   const locationKey = `${location.pathname}${location.search}`
@@ -111,61 +116,62 @@ export function PublicHeader({
             <Logo variant="compact" size="md" decorative />
             <span className={styles.brandText}>
               <span className={styles.brandName}>{brandName}</span>
-              <span className={styles.brandSubtitle}>{brandSubtitle}</span>
+              <span className={styles.brandSubtitle}>{resolvedBrandSubtitle}</span>
             </span>
           </Link>
 
-          <div className={styles.desktopActions}>
-            {languageSlot}
+          <div className={styles.actions}>
+            {languageSlot ?? <LanguageSelector />}
+
             <Link
               to={privateAreaLink.to}
               aria-current={isPrivateAreaActive ? 'page' : undefined}
               className={privateLinkClasses}
             >
-              {privateAreaLink.label}
+              {t(privateAreaLink.labelKey)}
             </Link>
-          </div>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={styles.menuButton}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls={mobilePanelId}
-            aria-label={isMobileMenuOpen ? closeMenuLabel : openMenuLabel}
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          >
-            {isMobileMenuOpen ? (
-              <svg
-                aria-hidden="true"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <line x1="6" y1="6" x2="18" y2="18" />
-                <line x1="18" y1="6" x2="6" y2="18" />
-              </svg>
-            ) : (
-              <svg
-                aria-hidden="true"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </svg>
-            )}
-          </button>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className={styles.menuButton}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls={mobilePanelId}
+              aria-label={isMobileMenuOpen ? resolvedCloseMenuLabel : resolvedOpenMenuLabel}
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            >
+              {isMobileMenuOpen ? (
+                <svg
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                </svg>
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
+            </button>
+          </div>
         </Container>
       </div>
 

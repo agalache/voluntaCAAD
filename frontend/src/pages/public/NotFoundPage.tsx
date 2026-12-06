@@ -1,32 +1,37 @@
 import { Link } from 'react-router-dom'
 import { PageSection } from '../../components/layout'
 import { SectionHeading } from '../../components/ui'
+import { useTranslation } from '../../i18n'
 import styles from './NotFoundPage.module.css'
-import { NOT_FOUND_CONTENT } from './publicPagesContent'
+import { NOT_FOUND_CONTENT_KEYS } from './publicPagesContent'
 
 export function NotFoundPage() {
+  const { t } = useTranslation()
+
   return (
     <PageSection container="reading" spacing="generous">
       <div className={styles.content}>
         <p className={styles.code} aria-hidden="true">
-          {NOT_FOUND_CONTENT.code}
+          {NOT_FOUND_CONTENT_KEYS.code}
         </p>
 
         <SectionHeading
           level={1}
           align="center"
-          title={NOT_FOUND_CONTENT.title}
-          description={NOT_FOUND_CONTENT.description}
+          title={t(NOT_FOUND_CONTENT_KEYS.titleKey)}
+          description={t(NOT_FOUND_CONTENT_KEYS.descriptionKey)}
         />
 
-        <p className={styles.secondaryMessage}>{NOT_FOUND_CONTENT.secondaryMessage}</p>
+        <p className={styles.secondaryMessage}>
+          {t(NOT_FOUND_CONTENT_KEYS.secondaryMessageKey)}
+        </p>
 
         <div className={styles.actions}>
           <Link to="/" className={styles.primaryAction}>
-            {NOT_FOUND_CONTENT.primaryActionLabel}
+            {t(NOT_FOUND_CONTENT_KEYS.primaryActionKey)}
           </Link>
           <Link to="/contacte" className={styles.secondaryAction}>
-            {NOT_FOUND_CONTENT.secondaryActionLabel}
+            {t(NOT_FOUND_CONTENT_KEYS.secondaryActionKey)}
           </Link>
         </div>
       </div>

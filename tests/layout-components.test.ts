@@ -48,13 +48,22 @@ function loadTsModule(filePath: string): Record<string, unknown> {
     return mod
   }
 
+  if (normalized.endsWith('.json')) {
+    const mod = JSON.parse(readFileSync(normalized, 'utf8')) as Record<string, unknown>
+    moduleCache.set(normalized, mod)
+    return mod
+  }
+
   if (/\.(png|jpg|jpeg|webp|svg)$/i.test(normalized)) {
     const mod = { __esModule: true, default: `/assets/${basename(normalized)}` }
     moduleCache.set(normalized, mod)
     return mod
   }
 
-  const source = readFileSync(normalized, 'utf8')
+  const source = readFileSync(normalized, 'utf8').replace(
+    /\bimport\.meta\.env\b/g,
+    '({ DEV: false })',
+  )
   const transpiled = ts.transpileModule(source, {
     fileName: normalized,
     compilerOptions: {
@@ -146,9 +155,12 @@ describe('Componentes estructurales de layout público (SSR)', () => {
 
   it('SkipLink apunta al destino configurado y su CSS no usa display:none ni visibility:hidden', () => {
     const { SkipLink } = layoutComponents
-    const html = renderToStaticMarkup(React.createElement(SkipLink, null))
+    const html = renderWithRouter('/', React.createElement(SkipLink, null))
     assert.match(html, /href="#main-content"/)
     assert.match(html, />Saltar al contingut principal</)
+
+    const esHtml = renderWithRouter('/', React.createElement(SkipLink, null), 'es')
+    assert.match(esHtml, />Saltar al contenido principal</)
 
     const css = readFileSync(
       join(process.cwd(), 'frontend', 'src', 'components', 'layout', 'SkipLink', 'SkipLink.module.css'),
@@ -159,22 +171,44 @@ describe('Componentes estructurales de layout público (SSR)', () => {
     assert.doesNotMatch(css, /!important/i)
   })
 
+const { I18nProvider } = loadTsModule(
+  join(process.cwd(), 'frontend', 'src', 'i18n', 'index.ts'),
+) as {
+  I18nProvider: React.ComponentType<{
+    children: React.ReactNode
+    initialLanguage?: 'ca' | 'es'
+    persistLanguage?: boolean
+    syncDocumentLang?: boolean
+  }>
+}
+
+function renderWithRouter(
+  initialEntry: string,
+  element: React.ReactElement,
+  initialLanguage: 'ca' | 'es' = 'ca',
+): string {
+  return renderToStaticMarkup(
+    React.createElement(
+      I18nProvider,
+      { initialLanguage, persistLanguage: false, syncDocumentLang: false },
+      React.createElement(MemoryRouter, { initialEntries: [initialEntry] }, element),
+    ),
+  )
+}
+
   it('PublicLayout renderiza SkipLink, único main#main-content, header, footer y Outlet', () => {
-    const html = renderToStaticMarkup(
+    const html = renderWithRouter(
+      '/',
       React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
+        Routes,
+        null,
         React.createElement(
-          Routes,
-          null,
-          React.createElement(
-            Route,
-            { path: '/', element: React.createElement(PublicLayout) },
-            React.createElement(Route, {
-              index: true,
-              element: React.createElement('div', null, 'OUTLET_CHILD'),
-            }),
-          ),
+          Route,
+          { path: '/', element: React.createElement(PublicLayout) },
+          React.createElement(Route, {
+            index: true,
+            element: React.createElement('div', null, 'OUTLET_CHILD'),
+          }),
         ),
       ),
     )
@@ -195,13 +229,7 @@ describe('Componentes estructurales de layout público (SSR)', () => {
   it('PublicHeader y PublicNavigation renderizan marca, 7 enlaces en orden, enlace a /login y sin duplicar aria-current', () => {
     const { PublicHeader } = layoutComponents
 
-    const homeHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
-        React.createElement(PublicHeader, null),
-      ),
-    )
+    const homeHtml = renderWithRouter('/', React.createElement(PublicHeader, null))
 
     assert.match(homeHtml, /<header\b/)
     assert.match(homeHtml, /href="\/"/)
@@ -232,23 +260,11 @@ describe('Componentes estructurales de layout público (SSR)', () => {
     assert.equal((homeHtml.match(/aria-current="page"/g) ?? []).length, 1)
     assert.match(homeHtml, /<a aria-current="page"[^>]*href="\/"[^>]*>Inici<\/a>/)
 
-    const volHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/voluntariat'] },
-        React.createElement(PublicHeader, null),
-      ),
-    )
+    const volHtml = renderWithRouter('/voluntariat', React.createElement(PublicHeader, null))
     assert.equal((volHtml.match(/aria-current="page"/g) ?? []).length, 1)
     assert.match(volHtml, /<a aria-current="page"[^>]*href="\/voluntariat"[^>]*>Voluntariat<\/a>/)
 
-    const loginHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/login'] },
-        React.createElement(PublicHeader, null),
-      ),
-    )
+    const loginHtml = renderWithRouter('/login', React.createElement(PublicHeader, null))
     assert.equal((loginHtml.match(/aria-current="page"/g) ?? []).length, 1)
     assert.match(loginHtml, /aria-current="page"[^>]*href="\/login"/)
   })
@@ -256,15 +272,9 @@ describe('Componentes estructurales de layout público (SSR)', () => {
   it('PublicHeader incluye botón hamburguesa accesible cerrado inicialmente y MobileNavigation comparte el inventario sin duplicar', () => {
     const { PublicHeader, MobileNavigation } = layoutComponents
 
-    const headerHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
-        React.createElement(PublicHeader, null),
-      ),
-    )
+    const headerHtml = renderWithRouter('/', React.createElement(PublicHeader, null))
 
-    const buttonMatch = headerHtml.match(/<button[^>]*>/)
+    const buttonMatch = headerHtml.match(/<button[^>]*aria-controls=[^>]*>/)
     assert.ok(buttonMatch, 'Debe renderizar botón hamburguesa')
     assert.match(buttonMatch[0], /type="button"/)
     assert.match(buttonMatch[0], /aria-expanded="false"/)
@@ -277,16 +287,13 @@ describe('Componentes estructurales de layout público (SSR)', () => {
       'El panel móvil debe iniciar cerrado con hidden y el mismo id de aria-controls',
     )
 
-    const openMobileHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/voluntariat'] },
-        React.createElement(MobileNavigation, {
-          id: 'mobile-panel-test',
-          isOpen: true,
-          onClose: () => {},
-        }),
-      ),
+    const openMobileHtml = renderWithRouter(
+      '/voluntariat',
+      React.createElement(MobileNavigation, {
+        id: 'mobile-panel-test',
+        isOpen: true,
+        onClose: () => {},
+      }),
     )
     assert.doesNotMatch(openMobileHtml, /id="mobile-panel-test"[^>]*hidden/)
     assert.match(openMobileHtml, /<nav aria-label="Navegació principal mòbil">/)
@@ -303,13 +310,7 @@ describe('Componentes estructurales de layout público (SSR)', () => {
     const { PublicFooter } = layoutComponents
     const currentYear = new Date().getFullYear()
 
-    const html = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
-        React.createElement(PublicFooter, null),
-      ),
-    )
+    const html = renderWithRouter('/', React.createElement(PublicFooter, null))
 
     assert.match(html, /<footer\b/)
     assert.match(html, /src="\/assets\/logo-compact\.png"/)
@@ -331,16 +332,79 @@ describe('Componentes estructurales de layout público (SSR)', () => {
     assert.doesNotMatch(html, /Canals oficials/)
     assert.doesNotMatch(html, /Informació legal/)
 
-    const withExternalHtml = renderToStaticMarkup(
-      React.createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
-        React.createElement(PublicFooter, {
-          socialLinks: [{ label: 'Instagram oficial', href: 'https://example.org/caad' }],
-        }),
-      ),
+    const withExternalHtml = renderWithRouter(
+      '/',
+      React.createElement(PublicFooter, {
+        socialLinks: [{ label: 'Instagram oficial', href: 'https://example.org/caad' }],
+      }),
     )
     assert.match(withExternalHtml, /rel="noopener noreferrer"/)
     assert.match(withExternalHtml, /href="https:\/\/example\.org\/caad"/)
+  })
+
+  it('traduce PublicLayout, PublicHeader, PublicNavigation, MobileNavigation y PublicFooter al castellano manteniendo rutas y marca', () => {
+    const { PublicHeader, MobileNavigation, PublicFooter } = layoutComponents
+    const currentYear = new Date().getFullYear()
+
+    const layoutEsHtml = renderWithRouter(
+      '/',
+      React.createElement(
+        Routes,
+        null,
+        React.createElement(
+          Route,
+          { path: '/', element: React.createElement(PublicLayout) },
+          React.createElement(Route, {
+            index: true,
+            element: React.createElement('div', null, 'CONTENIDO_CENTRAL'),
+          }),
+        ),
+      ),
+      'es',
+    )
+    assert.match(layoutEsHtml, />Saltar al contenido principal</)
+    assert.match(layoutEsHtml, /<main id="main-content" tabindex="-1" class="main"/)
+    assert.doesNotMatch(layoutEsHtml, /<main[^>]*lang="ca"/)
+
+    const headerEsHtml = renderWithRouter('/voluntariat', React.createElement(PublicHeader, null), 'es')
+    assert.match(headerEsHtml, /VoluntaCAAD/)
+    assert.match(headerEsHtml, /Asociación de voluntarios · Penedès i Garraf/)
+    assert.match(headerEsHtml, /<nav aria-label="Navegación principal">/)
+    assert.match(headerEsHtml, /aria-label="Abrir el menú de navegación"/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/"[^>]*>Inicio<\/a>/)
+    assert.match(headerEsHtml, /<a aria-current="page"[^>]*href="\/voluntariat"[^>]*>Voluntariado<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/acollides"[^>]*>Acogidas<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/socis"[^>]*>Hazte socio<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/adopcions"[^>]*>Adopciones<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/documents"[^>]*>Documentos<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/contacte"[^>]*>Contacto<\/a>/)
+
+    const mobileEsHtml = renderWithRouter(
+      '/socis',
+      React.createElement(MobileNavigation, {
+        id: 'mobile-panel-es',
+        isOpen: true,
+        onClose: () => {},
+      }),
+      'es',
+    )
+    assert.match(mobileEsHtml, /<nav aria-label="Navegación principal móvil">/)
+    assert.match(mobileEsHtml, /<a aria-current="page"[^>]*href="\/socis"[^>]*>Hazte socio<\/a>/)
+    assert.match(mobileEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
+
+    const footerEsHtml = renderWithRouter('/', React.createElement(PublicFooter, null), 'es')
+    assert.match(footerEsHtml, /Asociación de voluntarios · Penedès i Garraf/)
+    assert.match(footerEsHtml, /<nav aria-label="Colabora"/)
+    assert.match(footerEsHtml, /<nav aria-label="Información"/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/voluntariat"[^>]*>Voluntariado<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/socis"[^>]*>Hazte socio<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/socis"[^>]*>Donaciones<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/acollides"[^>]*>Acogidas<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/adopcions"[^>]*>Adopciones<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/contacte"[^>]*>Contacto<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/documents"[^>]*>Documentos<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
+    assert.ok(footerEsHtml.includes(`© ${currentYear} VoluntaCAAD`))
   })
 })

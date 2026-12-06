@@ -1,3 +1,5 @@
+import type { TranslationKey } from '../i18n'
+
 export const PUBLIC_ROUTES = [
   '/',
   '/voluntariat',
@@ -13,23 +15,23 @@ export const DEV_ROUTES = ['/dev/diagnostics', '/dev/design-system'] as const
 
 export interface PublicNavItem {
   to: string
-  label: string
+  labelKey: TranslationKey
   end?: boolean
 }
 
 export const PUBLIC_MAIN_NAV_ITEMS: PublicNavItem[] = [
-  { to: '/', label: 'Inici', end: true },
-  { to: '/voluntariat', label: 'Voluntariat' },
-  { to: '/acollides', label: 'Acollides' },
-  { to: '/socis', label: 'Fes-te soci' },
-  { to: '/adopcions', label: 'Adopcions' },
-  { to: '/documents', label: 'Documents' },
-  { to: '/contacte', label: 'Contacte' },
+  { to: '/', labelKey: 'navigation.home', end: true },
+  { to: '/voluntariat', labelKey: 'navigation.volunteering' },
+  { to: '/acollides', labelKey: 'navigation.foster' },
+  { to: '/socis', labelKey: 'navigation.membership' },
+  { to: '/adopcions', labelKey: 'navigation.adoptions' },
+  { to: '/documents', labelKey: 'navigation.documents' },
+  { to: '/contacte', labelKey: 'navigation.contact' },
 ]
 
 export const PRIVATE_AREA_LINK: PublicNavItem = {
   to: '/login',
-  label: 'Àrea privada',
+  labelKey: 'navigation.privateArea',
 }
 
 export const PUBLIC_NAV_ITEMS: PublicNavItem[] = [
@@ -37,20 +39,7 @@ export const PUBLIC_NAV_ITEMS: PublicNavItem[] = [
   PRIVATE_AREA_LINK,
 ]
 
-export const PUBLIC_ROUTE_TITLES: Record<string, string> = {
-  '/': 'VoluntaCAAD',
-  '/voluntariat': 'Voluntariat · VoluntaCAAD',
-  '/acollides': 'Acollides · VoluntaCAAD',
-  '/socis': 'Fes-te soci · VoluntaCAAD',
-  '/adopcions': 'Adopcions · VoluntaCAAD',
-  '/documents': 'Documents · VoluntaCAAD',
-  '/contacte': 'Contacte · VoluntaCAAD',
-  '/login': 'Àrea privada · VoluntaCAAD',
-}
-
 export const DEV_ROUTE_TITLES: Record<string, string> = {
   '/dev/diagnostics': 'Diagnòstic DEV · VoluntaCAAD',
   '/dev/design-system': 'Sistema de disseny DEV · VoluntaCAAD',
 }
-
-export const NOT_FOUND_PAGE_TITLE = 'Pàgina no trobada · VoluntaCAAD'

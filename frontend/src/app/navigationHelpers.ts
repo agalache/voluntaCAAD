@@ -1,13 +1,22 @@
 import {
+  DEFAULT_LANGUAGE,
+  translate,
+  type TranslationFunction,
+} from '../i18n'
+import {
   DEV_ROUTE_TITLES,
-  NOT_FOUND_PAGE_TITLE,
-  PUBLIC_ROUTE_TITLES,
+  PUBLIC_NAV_ITEMS,
 } from './routePaths'
 
 /**
- * Resuelve el título de pestaña para una ruta dada y estado de herramientas DEV.
+ * Resuelve el título de pestaña para una ruta dada, estado de herramientas DEV e idioma activo.
  */
-export function resolvePageTitle(pathname: string, devToolsEnabled: boolean): string {
+export function resolvePageTitle(
+  pathname: string,
+  devToolsEnabled: boolean,
+  translateFn: TranslationFunction = (key, params) =>
+    translate(DEFAULT_LANGUAGE, key, params),
+): string {
   const normalized = pathname.length > 1 && pathname.endsWith('/')
     ? pathname.slice(0, -1)
     : pathname
@@ -16,11 +25,18 @@ export function resolvePageTitle(pathname: string, devToolsEnabled: boolean): st
     return DEV_ROUTE_TITLES[normalized]
   }
 
-  if (normalized in PUBLIC_ROUTE_TITLES) {
-    return PUBLIC_ROUTE_TITLES[normalized]
+  if (normalized === '/') {
+    return translateFn('metadata.siteTitle')
   }
 
-  return NOT_FOUND_PAGE_TITLE
+  const navMatch = PUBLIC_NAV_ITEMS.find((item) => item.to === normalized)
+  if (navMatch) {
+    return translateFn('metadata.pageTitlePattern', {
+      page: translateFn(navMatch.labelKey),
+    })
+  }
+
+  return translateFn('metadata.notFound')
 }
 
 /**

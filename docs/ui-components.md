@@ -1,6 +1,6 @@
 # Biblioteca de Componentes UI Reutilizables (`frontend/src/components/ui/`)
 
-> **Estado:** Implementada y verificada en la **Tarea 5.2.5** (Fase 5 — Base UI sin textos de negocio fijos, sin rutas ni lógica de dominio).
+> **Estado:** Implementada y verificada en la **Tarea 5.2.5** (Fase 5 — Base UI sin textos de negocio fijos, sin rutas ni lógica de dominio; `PublicHeader`, `PublicNavigation`, `MobileNavigation`, `PublicFooter`, `SkipLink`, páginas provisionales y `NotFoundPage` conectados a `i18n`, con `5.4.7` aprobada visualmente el `06/12/2026`). Los componentes que muestren fechas, horas, importes o porcentajes deberán usar los formateadores centralizados de `frontend/src/i18n/formatters.ts` (demostrados en la sección `15. Formats localitzats` del catálogo DEV).
 
 ## 1. Principios de diseño y accesibilidad
 
@@ -11,7 +11,7 @@
 
 ---
 
-## 2. Componentes implementados (14)
+## 2. Componentes implementados (15)
 
 Todos se exportan desde [index.ts](../frontend/src/components/ui/index.ts):
 
@@ -31,6 +31,7 @@ Todos se exportan desde [index.ts](../frontend/src/components/ui/index.ts):
 | `LoadingState` | `LoadingState/LoadingState.tsx` | `label`, `description`, `compact` | Spinner con soporte `prefers-reduced-motion: reduce`. |
 | `EmptyState` | `EmptyState/EmptyState.tsx` | `title`, `description`, `icon`, `actions` | Contenedor centrado para listados o búsquedas sin resultados. |
 | `ErrorState` | `ErrorState/ErrorState.tsx` | `title`, `description`, `retryLabel`, `onRetry`, `actions` | Renderiza botón de reintento opcional usando `Button`. |
+| `LanguageSelector` | `LanguageSelector/LanguageSelector.tsx` | `className` | Selector compacto accesible `CA \| ES` conectado a `I18nProvider` (`role="group"`, `aria-pressed`, `44×44px`, aprobado visualmente el `06/12/2026`). |
 
 ---
 

@@ -72,7 +72,7 @@ frontend/src/
 ## 3. Internacionalización (`DEC-FE-005` — APROBADA)
 
 - **Catalán (`ca`) por defecto** y **castellano (`es`) como alternativa**, con cambio inmediato sin recargar, persistencia local de preferencia (conservada al cerrar sesión) y sincronización con `<html lang="ca|es">` y, en fases futuras, con el perfil autenticado del socio en D1.
-- **Implementación:** proveedor propio tipado en TypeScript (`I18nProvider`) con `ca.json` y `es.json` (sin librerías externas de traducción). Se añadirán pruebas automatizadas de paridad entre claves de traducción.
+- **Implementación:** proveedor propio tipado en TypeScript (`I18nProvider`) con `ca.json` y `es.json` (sin librerías externas de traducción). Se añadirán pruebas automatizadas de paridad entre claves de traducción. Véase la especificación técnica completa en [internationalization.md](internationalization.md).
 - **Alcance de traducción:** traducir interfaz, estados y contenidos; **no** traducir automáticamente nombres propios, observaciones, informes ni textos libres.
 
 ---
@@ -119,8 +119,8 @@ El CSS del prototipo HTML **NO se reutilizará**. Todo el CSS de la aplicación 
 - **5.3.4:** Menú móvil responsive (`MobileNavigation` bajo breakpoint `48rem` / `768px`, apertura en flujo normal, cierre por enlace/ruta actual/`Escape`/clic exterior/historial/`matchMedia`, gestión de foco y pruebas en navegador — **completado y aprobado visualmente el `05/12/2026`**).
 - **5.3.5:** Pie de página público (`PublicFooter` en `frontend/src/components/layout/`, correcciones `FOOT-001` a `FOOT-006` — **aprobado definitivamente el `05/12/2026`**).
 - **5.3.6:** Página `404` definitiva (`NotFoundPage`) y comportamiento común de navegación (`document.title`, scroll, anclas, historial `POP` y foco en `#main-content` — ver [routing.md](routing.md)) — **completado**.
-- **5.3.7:** Validación visual y funcional de la arquitectura y navegación pública.
-- **5.4:** Sistema de internacionalización (`ca` por defecto / `es`, `LanguageSelector`).
+- **5.3.7:** Validación visual y funcional de la arquitectura y navegación pública (**completado y consolidado en commit `9e670be`, ver [phase-5.3-validation.md](validation/phase-5.3-validation.md)**).
+- **5.4:** Sistema de internacionalización (`ca` por defecto / `es`, `LanguageSelector`, layout bilingüe, formateadores `Intl`, `I18N-001` y páginas públicas/`404`/metadatos aprobados visualmente el `06/12/2026`; `I18N-003`–`I18N-006` resueltas y auditoría integral `5.4.9` superada — ver [internationalization.md](internationalization.md) y [phase-5.4-validation.md](validation/phase-5.4-validation.md); pendiente únicamente cierre `5.4.10`).
 - **5.5:** Página de Inicio (`/`).
 - **5.6:** Página de Voluntariado (`/voluntariat`).
 - **5.7:** Página de Socios y ayudas (`/socis`).

@@ -5,6 +5,7 @@ import { ComponentsSections } from './sections/ComponentsSections'
 import { FoundationsSections } from './sections/FoundationsSections'
 import { InteractiveSections } from './sections/InteractiveSections'
 import { LayoutSections } from './sections/LayoutSections'
+import { LocalizedFormatsSection } from './sections/LocalizedFormatsSection'
 
 const SECTIONS = [
   { id: 'sec-colores', label: '1. Colores' },
@@ -20,12 +21,13 @@ const SECTIONS = [
   { id: 'sec-alertas', label: '11. Alertas' },
   { id: 'sec-estados', label: '12. Estados de interfaz' },
   { id: 'sec-accesibilidad', label: '13. Accesibilidad' },
-  { id: 'sec-layout-contenidors', label: '14. Layout i contenidors' },
+  { id: 'sec-layout-contenidors', label: '14. Layout i contenidors', lang: 'ca' as const },
+  { id: 'sec-formats-localitzats', label: '15. Formats localitzats', lang: 'ca' as const },
 ]
 
 export function DesignSystemPage() {
   return (
-    <div className={styles.page}>
+    <div lang="es" className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.header}>
           <div className={styles.headerTop}>
@@ -53,7 +55,7 @@ export function DesignSystemPage() {
             <ul className={styles.navList}>
               {SECTIONS.map((section) => (
                 <li key={section.id}>
-                  <a href={`#${section.id}`} className={styles.navLink}>
+                  <a href={`#${section.id}`} lang={section.lang} className={styles.navLink}>
                     {section.label}
                   </a>
                 </li>
@@ -69,6 +71,7 @@ export function DesignSystemPage() {
             <FoundationsSections />
             <ComponentsSections />
             <InteractiveSections />
+            <LocalizedFormatsSection />
           </div>
         </div>
         <LayoutSections />

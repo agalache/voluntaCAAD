@@ -4,6 +4,7 @@ import {
   PUBLIC_MAIN_NAV_ITEMS,
   type PublicNavItem,
 } from '../../../app/routePaths'
+import { useTranslation } from '../../../i18n'
 import { Container } from '../Container/Container'
 import styles from './MobileNavigation.module.css'
 
@@ -20,11 +21,13 @@ export function MobileNavigation({
   id,
   isOpen,
   items = PUBLIC_MAIN_NAV_ITEMS,
-  ariaLabel = 'Navegació principal mòbil',
+  ariaLabel,
   privateAreaLink = PRIVATE_AREA_LINK,
   onClose,
 }: MobileNavigationProps) {
+  const { t } = useTranslation()
   const isPrivateAreaActive = Boolean(useMatch(privateAreaLink.to))
+  const resolvedAriaLabel = ariaLabel ?? t('accessibility.mobileNavigation')
   const privateLinkClasses = [
     styles.privateLink,
     isPrivateAreaActive ? styles.privateLinkActive : '',
@@ -36,7 +39,7 @@ export function MobileNavigation({
     <div id={id} hidden={!isOpen} className={styles.panel}>
       {isOpen ? (
         <Container variant="public" className={styles.inner}>
-          <nav aria-label={ariaLabel}>
+          <nav aria-label={resolvedAriaLabel}>
             <ul className={styles.navList}>
               {items.map((item) => (
                 <li key={item.to}>
@@ -50,7 +53,7 @@ export function MobileNavigation({
                         .join(' ')
                     }
                   >
-                    {item.label}
+                    {t(item.labelKey)}
                   </NavLink>
                 </li>
               ))}
@@ -64,7 +67,7 @@ export function MobileNavigation({
               aria-current={isPrivateAreaActive ? 'page' : undefined}
               className={privateLinkClasses}
             >
-              {privateAreaLink.label}
+              {t(privateAreaLink.labelKey)}
             </Link>
           </div>
         </Container>

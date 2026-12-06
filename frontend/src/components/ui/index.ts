@@ -8,6 +8,10 @@ export { ErrorState, type ErrorStateProps } from './ErrorState/ErrorState'
 export { FormField, type FormFieldProps } from './FormField/FormField'
 export { useFormField, type FormFieldContextValue } from './FormField/FormFieldContext'
 export { Input, type InputProps } from './Input/Input'
+export {
+  LanguageSelector,
+  type LanguageSelectorProps,
+} from './LanguageSelector/LanguageSelector'
 export { LoadingState, type LoadingStateProps } from './LoadingState/LoadingState'
 export { Logo, type LogoProps, type LogoSize, type LogoVariant } from './Logo/Logo'
 export {

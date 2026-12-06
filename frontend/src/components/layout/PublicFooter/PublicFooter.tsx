@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PRIVATE_AREA_LINK, PUBLIC_MAIN_NAV_ITEMS } from '../../../app/routePaths'
+import { type TranslationKey, useTranslation } from '../../../i18n'
 import { Logo } from '../../ui'
 import { Container } from '../Container/Container'
 import styles from './PublicFooter.module.css'
@@ -27,34 +28,61 @@ export interface PublicFooterProps {
   year?: number
 }
 
-const ROUTE_LABEL_BY_PATH = new Map(
-  PUBLIC_MAIN_NAV_ITEMS.map((item) => [item.to, item.label]),
+const ROUTE_LABEL_KEY_BY_PATH = new Map<string, TranslationKey>(
+  PUBLIC_MAIN_NAV_ITEMS.map((item) => [item.to, item.labelKey]),
 )
 
 export function PublicFooter({
   brandName = 'VoluntaCAAD',
-  brandSubtitle = 'Associació de voluntaris · Penedès i Garraf',
-  provisionalDescription = 'Espai de coordinació del voluntariat i difusió d’acollides i adopcions (text provisional pendent de validació institucional).',
-  collaborateHeading = 'Col·labora',
-  infoHeading = 'Informació',
-  donationsLabel = 'Donacions',
-  socialHeading = 'Canals oficials',
+  brandSubtitle,
+  provisionalDescription,
+  collaborateHeading,
+  infoHeading,
+  donationsLabel,
+  socialHeading,
   socialLinks = [],
   legalLinks = [],
   year = new Date().getFullYear(),
 }: PublicFooterProps) {
+  const { t } = useTranslation()
+  const resolvedBrandSubtitle = brandSubtitle ?? t('header.brandSubtitle')
+  const resolvedDescription =
+    provisionalDescription ?? t('footer.provisionalDescription')
+  const resolvedCollaborateHeading = collaborateHeading ?? t('footer.collaborate')
+  const resolvedInfoHeading = infoHeading ?? t('footer.information')
+  const resolvedDonationsLabel = donationsLabel ?? t('footer.donations')
+  const resolvedSocialHeading = socialHeading ?? t('footer.officialChannels')
+
   const collaborateLinks = [
-    { to: '/voluntariat', label: ROUTE_LABEL_BY_PATH.get('/voluntariat') ?? 'Voluntariat' },
-    { to: '/socis', label: ROUTE_LABEL_BY_PATH.get('/socis') ?? 'Fes-te soci' },
-    { to: '/socis', label: donationsLabel, key: 'donacions' },
-    { to: '/acollides', label: ROUTE_LABEL_BY_PATH.get('/acollides') ?? 'Acollides' },
-    { to: '/adopcions', label: ROUTE_LABEL_BY_PATH.get('/adopcions') ?? 'Adopcions' },
+    {
+      to: '/voluntariat',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/voluntariat') ?? 'navigation.volunteering'),
+    },
+    {
+      to: '/socis',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/socis') ?? 'navigation.membership'),
+    },
+    { to: '/socis', label: resolvedDonationsLabel, key: 'donacions' },
+    {
+      to: '/acollides',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/acollides') ?? 'navigation.foster'),
+    },
+    {
+      to: '/adopcions',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/adopcions') ?? 'navigation.adoptions'),
+    },
   ]
 
   const infoLinks = [
-    { to: '/contacte', label: ROUTE_LABEL_BY_PATH.get('/contacte') ?? 'Contacte' },
-    { to: '/documents', label: ROUTE_LABEL_BY_PATH.get('/documents') ?? 'Documents' },
-    { to: PRIVATE_AREA_LINK.to, label: PRIVATE_AREA_LINK.label },
+    {
+      to: '/contacte',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/contacte') ?? 'navigation.contact'),
+    },
+    {
+      to: '/documents',
+      label: t(ROUTE_LABEL_KEY_BY_PATH.get('/documents') ?? 'navigation.documents'),
+    },
+    { to: PRIVATE_AREA_LINK.to, label: t(PRIVATE_AREA_LINK.labelKey) },
   ]
 
   return (
@@ -66,15 +94,15 @@ export function PublicFooter({
               <Logo variant="compact" size="md" decorative />
               <span className={styles.brandText}>
                 <span className={styles.brandName}>{brandName}</span>
-                <span className={styles.brandSubtitle}>{brandSubtitle}</span>
+                <span className={styles.brandSubtitle}>{resolvedBrandSubtitle}</span>
               </span>
             </Link>
-            <p className={styles.description}>{provisionalDescription}</p>
+            <p className={styles.description}>{resolvedDescription}</p>
           </div>
 
           <div className={styles.linkColumns}>
-            <nav aria-label={collaborateHeading} className={styles.column}>
-              <h2 className={styles.columnTitle}>{collaborateHeading}</h2>
+            <nav aria-label={resolvedCollaborateHeading} className={styles.column}>
+              <h2 className={styles.columnTitle}>{resolvedCollaborateHeading}</h2>
               <ul className={styles.linkList}>
                 {collaborateLinks.map((item) => (
                   <li key={item.key ?? item.to}>
@@ -86,8 +114,8 @@ export function PublicFooter({
               </ul>
             </nav>
 
-            <nav aria-label={infoHeading} className={styles.column}>
-              <h2 className={styles.columnTitle}>{infoHeading}</h2>
+            <nav aria-label={resolvedInfoHeading} className={styles.column}>
+              <h2 className={styles.columnTitle}>{resolvedInfoHeading}</h2>
               <ul className={styles.linkList}>
                 {infoLinks.map((item) => (
                   <li key={item.to}>
@@ -100,7 +128,7 @@ export function PublicFooter({
 
               {socialLinks.length > 0 ? (
                 <div className={styles.socialBlock}>
-                  <h3 className={styles.socialTitle}>{socialHeading}</h3>
+                  <h3 className={styles.socialTitle}>{resolvedSocialHeading}</h3>
                   <ul className={styles.linkList}>
                     {socialLinks.map((channel) => (
                       <li key={channel.href}>
@@ -123,11 +151,11 @@ export function PublicFooter({
 
         <div className={styles.bottomBar}>
           <p className={styles.copyright}>
-            © {year} {brandName}
+            {t('footer.copyright', { year })}
           </p>
 
           {legalLinks.length > 0 ? (
-            <nav aria-label="Informació legal">
+            <nav aria-label={t('accessibility.legalNavigation')}>
               <ul className={styles.legalList}>
                 {legalLinks.map((item) => (
                   <li key={item.to}>

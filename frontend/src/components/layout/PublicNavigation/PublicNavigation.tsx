@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { PUBLIC_MAIN_NAV_ITEMS, type PublicNavItem } from '../../../app/routePaths'
+import { useTranslation } from '../../../i18n'
 import styles from './PublicNavigation.module.css'
 
 export interface PublicNavigationProps {
@@ -10,11 +11,14 @@ export interface PublicNavigationProps {
 
 export function PublicNavigation({
   items = PUBLIC_MAIN_NAV_ITEMS,
-  ariaLabel = 'Navegació principal',
+  ariaLabel,
   className,
 }: PublicNavigationProps) {
+  const { t } = useTranslation()
+  const resolvedAriaLabel = ariaLabel ?? t('accessibility.mainNavigation')
+
   return (
-    <nav aria-label={ariaLabel} className={className}>
+    <nav aria-label={resolvedAriaLabel} className={className}>
       <ul className={styles.navList}>
         {items.map((item) => (
           <li key={item.to}>
@@ -27,7 +31,7 @@ export function PublicNavigation({
                   .join(' ')
               }
             >
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           </li>
         ))}

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
+import { useTranslation } from '../i18n'
 import {
   decodeHashId,
   observeAnchorScroll,
@@ -14,6 +15,7 @@ export interface NavigationManagerProps {
 export function NavigationManager({ devToolsEnabled }: NavigationManagerProps) {
   const location = useLocation()
   const navigationType = useNavigationType()
+  const { t } = useTranslation()
   const scrollStoreRef = useRef(new ScrollPositionStore(50))
   const currentKeyRef = useRef(location.key)
   const previousPathnameRef = useRef<string | null>(null)
@@ -34,8 +36,10 @@ export function NavigationManager({ devToolsEnabled }: NavigationManagerProps) {
   }, [])
 
   useEffect(() => {
-    document.title = resolvePageTitle(location.pathname, devToolsEnabled)
+    document.title = resolvePageTitle(location.pathname, devToolsEnabled, t)
+  }, [location.pathname, devToolsEnabled, t])
 
+  useEffect(() => {
     const isInitialRender = previousPathnameRef.current === null
     const pathnameChanged = previousPathnameRef.current !== location.pathname
     previousPathnameRef.current = location.pathname
@@ -65,7 +69,7 @@ export function NavigationManager({ devToolsEnabled }: NavigationManagerProps) {
         mainElement.focus({ preventScroll: true })
       }
     }
-  }, [location.pathname, location.hash, location.key, navigationType, devToolsEnabled])
+  }, [location.pathname, location.hash, location.key, navigationType])
 
   return null
 }

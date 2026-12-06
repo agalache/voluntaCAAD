@@ -92,7 +92,7 @@ Sustituye por completo al rosa anterior (`#D00070`). **El color no será el úni
 
 ## 5. Catálogo de componentes reutilizables
 
-La especificación completa de los **14 componentes base implementados** en `frontend/src/components/ui/` (`Logo`, `Button`, `Card`, `Badge`, `SectionHeading`, `FormField`, `Input`, `Select`, `Textarea`, `Checkbox`, `Alert`, `LoadingState`, `EmptyState`, `ErrorState`) y los componentes pendientes para rutas y web pública se detalla en [ui-components.md](ui-components.md).
+La especificación completa de los **15 componentes base implementados** en `frontend/src/components/ui/` (`Logo`, `Button`, `Card`, `Badge`, `SectionHeading`, `FormField`, `Input`, `Select`, `Textarea`, `Checkbox`, `Alert`, `LoadingState`, `EmptyState`, `ErrorState`, `LanguageSelector`) y los componentes pendientes para rutas y web pública se detalla en [ui-components.md](ui-components.md).
 
 | Componente | Responsabilidad | Estado | Variantes principales |
 |---|---|---|---|

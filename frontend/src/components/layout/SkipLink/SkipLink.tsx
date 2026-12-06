@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from '../../../i18n'
 import styles from './SkipLink.module.css'
 
 export interface SkipLinkProps {
@@ -9,14 +10,15 @@ export interface SkipLinkProps {
 
 export function SkipLink({
   targetId = 'main-content',
-  children = 'Saltar al contingut principal',
+  children,
   className,
 }: SkipLinkProps) {
+  const { t } = useTranslation()
   const classes = [styles.skipLink, className].filter(Boolean).join(' ')
 
   return (
     <a href={`#${targetId}`} className={classes}>
-      {children}
+      {children ?? t('accessibility.skipToMain')}
     </a>
   )
 }

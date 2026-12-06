@@ -1,0 +1,107 @@
+{
+  "common": {
+    "logoAlt": "VoluntaCAAD"
+  },
+  "accessibility": {
+    "skipToMain": "Saltar al contenido principal",
+    "openMenu": "Abrir el menú de navegación",
+    "closeMenu": "Cerrar el menú de navegación",
+    "mainNavigation": "Navegación principal",
+    "mobileNavigation": "Navegación principal móvil",
+    "legalNavigation": "Información legal",
+    "languageSelector": "Selector de idioma",
+    "languages": {
+      "ca": "Catalán",
+      "es": "Castellano"
+    },
+    "languageCodes": {
+      "ca": "CA",
+      "es": "ES"
+    }
+  },
+  "navigation": {
+    "home": "Inicio",
+    "volunteering": "Voluntariado",
+    "foster": "Acogidas",
+    "membership": "Hazte socio",
+    "adoptions": "Adopciones",
+    "documents": "Documentos",
+    "contact": "Contacto",
+    "privateArea": "Área privada"
+  },
+  "header": {
+    "brandSubtitle": "Asociación de voluntarios · Penedès i Garraf"
+  },
+  "footer": {
+    "collaborate": "Colabora",
+    "information": "Información",
+    "donations": "Donaciones",
+    "officialChannels": "Canales oficiales",
+    "provisionalDescription": "Espacio de coordinación del voluntariado y difusión de acogidas y adopciones (texto provisional pendiente de validación institucional).",
+    "copyright": "© {{year}} VoluntaCAAD"
+  },
+  "pages": {
+    "provisional": {
+      "statusLabel": "Ruta pública activa",
+      "configuredRoute": "Ruta configurada:",
+      "backHome": "Volver al inicio"
+    },
+    "home": {
+      "description": "Página principal pública provisional de VoluntaCAAD.",
+      "body": "Esta pantalla sustituye el diagnóstico técnico en la raíz de la aplicación. El diseño y el contenido definitivo de portada se desarrollarán en las siguientes tareas de la Fase 5."
+    },
+    "volunteering": {
+      "description": "Sección provisional de información sobre voluntariado.",
+      "body": "Espacio reservado para explicar cómo colaborar como persona voluntaria en futuras tareas."
+    },
+    "foster": {
+      "description": "Sección provisional sobre casas de acogida.",
+      "body": "Espacio reservado para la información general sobre acogidas temporales."
+    },
+    "membership": {
+      "description": "Sección provisional para personas socias y colaboraciones.",
+      "body": "Espacio reservado para información sobre altas de socios y modalidades de apoyo."
+    },
+    "adoptions": {
+      "description": "Sección provisional sobre el proceso de adopción.",
+      "body": "Espacio reservado para información general sobre adopciones responsables."
+    },
+    "documents": {
+      "description": "Sección provisional de documentación pública.",
+      "body": "Espacio reservado para formularios y documentos públicos descargables."
+    },
+    "contact": {
+      "description": "Sección provisional de contacto público.",
+      "body": "Espacio reservado para las vías de contacto de la plataforma."
+    }
+  },
+  "auth": {
+    "login": {
+      "description": "Acceso provisional al área privada de VoluntaCAAD.",
+      "body": "Espacio reservado para la futura autenticación real con Google OAuth en fases posteriores."
+    }
+  },
+  "notFound": {
+    "title": "No hemos encontrado esta página",
+    "description": "Es posible que el enlace sea incorrecto o que la página ya no esté disponible.",
+    "secondaryMessage": "¡Pero todavía hay muchas maneras de colaborar con nosotros!",
+    "primaryAction": "Volver al inicio",
+    "secondaryAction": "Contacta con nosotros"
+  },
+  "forms": {
+    "requiredField": "Campo obligatorio"
+  },
+  "states": {
+    "loading": "Cargando...",
+    "retry": "Volver a intentarlo"
+  },
+  "errors": {
+    "generic": "Se ha producido un error inesperado.",
+    "connection": "No se ha podido establecer conexión con el servidor."
+  },
+  "metadata": {
+    "siteTitle": "VoluntaCAAD",
+    "pageTitlePattern": "{{page}} · VoluntaCAAD",
+    "notFound": "Página no encontrada · VoluntaCAAD"
+  }
+}

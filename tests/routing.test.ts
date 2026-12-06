@@ -48,6 +48,12 @@ function loadTsModule(filePath: string): Record<string, unknown> {
     return mod
   }
 
+  if (normalized.endsWith('.json')) {
+    const mod = JSON.parse(readFileSync(normalized, 'utf8')) as Record<string, unknown>
+    moduleCache.set(normalized, mod)
+    return mod
+  }
+
   if (/\.(png|jpg|jpeg|webp|svg)$/i.test(normalized)) {
     const mod = { __esModule: true, default: `/assets/${basename(normalized)}` }
     moduleCache.set(normalized, mod)
@@ -107,7 +113,11 @@ const { PUBLIC_ROUTES, DEV_ROUTES } = loadTsModule(
 const { resolvePageTitle, ScrollPositionStore, decodeHashId, observeAnchorScroll } = loadTsModule(
   join(process.cwd(), 'frontend', 'src', 'app', 'navigationHelpers.ts'),
 ) as {
-  resolvePageTitle: (pathname: string, devToolsEnabled: boolean) => string
+  resolvePageTitle: (
+    pathname: string,
+    devToolsEnabled: boolean,
+    translateFn?: (key: string, params?: Record<string, string | number>) => string,
+  ) => string
   ScrollPositionStore: new (maxEntries?: number) => {
     set: (key: string, y: number) => void
     get: (key: string) => number | undefined
@@ -120,16 +130,40 @@ const { resolvePageTitle, ScrollPositionStore, decodeHashId, observeAnchorScroll
   ) => () => void
 }
 
-function renderRoute(path: string, devToolsEnabled = false): string {
+const { I18nProvider, translate } = loadTsModule(
+  join(process.cwd(), 'frontend', 'src', 'i18n', 'index.ts'),
+) as {
+  I18nProvider: React.ComponentType<{
+    children: React.ReactNode
+    initialLanguage?: 'ca' | 'es'
+    persistLanguage?: boolean
+    syncDocumentLang?: boolean
+  }>
+  translate: (
+    language: 'ca' | 'es',
+    key: string,
+    params?: Record<string, string | number>,
+  ) => string
+}
+
+function renderRoute(
+  path: string,
+  devToolsEnabled = false,
+  initialLanguage: 'ca' | 'es' = 'ca',
+): string {
   return renderToStaticMarkup(
     React.createElement(
-      MemoryRouter,
-      { initialEntries: [path] },
-      React.createElement(AppRoutes, {
-        devToolsEnabled,
-        diagnosticsElement: React.createElement('div', null, 'DEV_DIAGNOSTICS_VIEW'),
-        designSystemElement: React.createElement('div', null, 'DEV_DESIGN_SYSTEM_VIEW'),
-      }),
+      I18nProvider,
+      { initialLanguage, persistLanguage: false, syncDocumentLang: false },
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: [path] },
+        React.createElement(AppRoutes, {
+          devToolsEnabled,
+          diagnosticsElement: React.createElement('div', null, 'DEV_DIAGNOSTICS_VIEW'),
+          designSystemElement: React.createElement('div', null, 'DEV_DESIGN_SYSTEM_VIEW'),
+        }),
+      ),
     ),
   )
 }
@@ -197,7 +231,36 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
     assert.match(renderRoute('/dev/design-system', false), /No hem trobat aquesta pàgina/)
   })
 
-  it('resuelve títulos dinámicos de rutas públicas, 404 y DEV según entorno', () => {
+  it('renderiza las ocho páginas públicas y NotFoundPage en castellano conservando rutas y sin lang="ca" en main', () => {
+    const esExpectations: Array<[string, string, string]> = [
+      ['/', 'Inicio', 'Página principal pública provisional de VoluntaCAAD.'],
+      ['/voluntariat', 'Voluntariado', 'Sección provisional de información sobre voluntariado.'],
+      ['/acollides', 'Acogidas', 'Sección provisional sobre casas de acogida.'],
+      ['/socis', 'Hazte socio', 'Sección provisional para personas socias y colaboraciones.'],
+      ['/adopcions', 'Adopciones', 'Sección provisional sobre el proceso de adopción.'],
+      ['/documents', 'Documentos', 'Sección provisional de documentación pública.'],
+      ['/contacte', 'Contacto', 'Sección provisional de contacto público.'],
+      ['/login', 'Área privada', 'Acceso provisional al área privada de VoluntaCAAD.'],
+    ]
+
+    for (const [route, expectedHeading, expectedDescription] of esExpectations) {
+      const html = renderRoute(route, false, 'es')
+      assert.match(html, new RegExp(`<h1[^>]*>${expectedHeading}</h1>`))
+      assert.ok(html.includes(expectedDescription))
+      assert.match(html, /Ruta configurada:/)
+      assert.match(html, new RegExp(`<code>${route}</code>`))
+      assert.doesNotMatch(html, /<main[^>]*lang="ca"/)
+    }
+
+    const notFoundEsHtml = renderRoute('/ruta-inexistent', false, 'es')
+    assert.match(notFoundEsHtml, /aria-hidden="true">404</)
+    assert.match(notFoundEsHtml, /<h1[^>]*>No hemos encontrado esta página<\/h1>/)
+    assert.match(notFoundEsHtml, /¡Pero todavía hay muchas maneras de colaborar con nosotros!/)
+    assert.match(notFoundEsHtml, /<a[^>]*href="\/"[^>]*>Volver al inicio<\/a>/)
+    assert.match(notFoundEsHtml, /<a[^>]*href="\/contacte"[^>]*>Contacta con nosotros<\/a>/)
+  })
+
+  it('resuelve títulos dinámicos de rutas públicas, 404 y DEV según entorno e idioma', () => {
     assert.equal(resolvePageTitle('/', false), 'VoluntaCAAD')
     assert.equal(resolvePageTitle('/voluntariat', false), 'Voluntariat · VoluntaCAAD')
     assert.equal(resolvePageTitle('/acollides', false), 'Acollides · VoluntaCAAD')
@@ -208,10 +271,24 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
     assert.equal(resolvePageTitle('/login', false), 'Àrea privada · VoluntaCAAD')
     assert.equal(resolvePageTitle('/inexistent', false), 'Pàgina no trobada · VoluntaCAAD')
 
+    const tEs = (key: string, params?: Record<string, string | number>) =>
+      translate('es', key, params)
+    assert.equal(resolvePageTitle('/', false, tEs), 'VoluntaCAAD')
+    assert.equal(resolvePageTitle('/voluntariat', false, tEs), 'Voluntariado · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/acollides', false, tEs), 'Acogidas · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/socis', false, tEs), 'Hazte socio · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/adopcions', false, tEs), 'Adopciones · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/documents', false, tEs), 'Documentos · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/contacte', false, tEs), 'Contacto · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/login', false, tEs), 'Área privada · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/inexistent', false, tEs), 'Página no encontrada · VoluntaCAAD')
+
     assert.equal(resolvePageTitle('/dev/diagnostics', true), 'Diagnòstic DEV · VoluntaCAAD')
     assert.equal(resolvePageTitle('/dev/design-system', true), 'Sistema de disseny DEV · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/dev/diagnostics', true, tEs), 'Diagnòstic DEV · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/dev/design-system', true, tEs), 'Sistema de disseny DEV · VoluntaCAAD')
     assert.equal(resolvePageTitle('/dev/diagnostics', false), 'Pàgina no trobada · VoluntaCAAD')
-    assert.equal(resolvePageTitle('/dev/design-system', false), 'Pàgina no trobada · VoluntaCAAD')
+    assert.equal(resolvePageTitle('/dev/design-system', false, tEs), 'Página no encontrada · VoluntaCAAD')
   })
 
   it('gestiona ScrollPositionStore acotado y decodificación de anclas', () => {
