@@ -35,7 +35,7 @@ El frontend utiliza los modos de Vite con ficheros públicos de entorno (sin sec
 - `frontend/.env.staging` (modo `staging`)
 - `frontend/.env.production` (modo `production`)
 
-La comunicación entre frontend y backend se plantea mediante la ruta relativa `/api` (`VITE_API_BASE_URL=/api`), evitando acoplar URLs absolutas en el código compilado.
+La comunicación entre frontend y backend se plantea mediante la ruta relativa `/api` (`VITE_API_BASE_URL=/api`), evitando acoplar URLs absolutas en el código compilado. Las herramientas de diagnóstico y catálogo visual (`/dev/diagnostics`, `/dev/design-system`) y las fotografías locales provisionales del Hero (`frontend/src/assets/images/home/*.webp`, excluidas de Git en `.gitignore`) se cargan únicamente en `DEV` y quedan excluidas de los artefactos `PRE` y `PRO` (en `PRE`/`PRO` y en clones limpios sin fotos locales se renderiza automáticamente el bloque institucional con logotipo).
 
 ## 3. Variables de entorno
 

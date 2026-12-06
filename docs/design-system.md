@@ -43,6 +43,49 @@ Sustituye por completo al rosa anterior (`#D00070`). **El color no será el úni
 ### Colores funcionales aprobados (todos `PASS WCAG 2.2 AA >= 4.5:1`)
 - **Éxito:** texto `#167D42` sobre fondo `#E5F7EB` (`4.66:1`).
 - **Advertencia:** texto `#985414` sobre fondo `#FFF1DD` (`5.22:1`).
+
+---
+
+## 2.1. Ampliación de la identidad cromática pública (`DEC-FE-007` — 06/12/2026)
+
+- **Motivación:** conservar la calidez neutra corporativa (`#837163`, `#CAB296`, `#F1EBE5`, `#493B32`) e incorporar personalidad visual recuperando el frambuesa del prototipo/chalecos como acento principal público, junto a tres familias temáticas/decorativas (`verde natural`, `mostaza`, `azul`).
+- **Tokens añadidos en [tokens.css](../frontend/src/styles/tokens.css) (grupo B, separados de corporativos, funcionales y GPP):**
+
+| Familia | Base (decorativo) | Oscuro (texto / acción / borde) | Suave (fondo) | Hover primario | Uso principal previsto |
+| --- | --- | --- | --- | --- | --- |
+| **Frambuesa** *(acento público)* | `--color-accent-raspberry` (`#C13C77`) | `--color-accent-raspberry-strong` (`#A32960`) | `--color-accent-raspberry-soft` (`#FCE8F0`) | `--color-accent-raspberry-hover` (`#861F4E`) | Cabecera/navegación, Hero, Voluntariado, CTA de contacto, marca bicolor |
+| **Verde natural** | `--color-accent-sage` (`#64856C`) | `--color-accent-sage-strong` (`#41664A`) | `--color-accent-sage-soft` (`#E9F1E7`) | `--color-accent-sage-hover` (`#33523B`) | Casas de acogida, banda institucional CAAD (`accentSage`) |
+| **Mostaza** | `--color-accent-amber` (`#D4A04C`) | `--color-accent-amber-strong` (`#88601D`) | `--color-accent-amber-soft` (`#FFF2DA`) | — | Socios y donaciones |
+| **Azul** | `--color-accent-blue` (`#628BA5`) | `--color-accent-blue-strong` (`#355E7A`) | `--color-accent-blue-soft` (`#E8F0F7`) | — | Adopciones |
+
+- **Contrastes medidos (WCAG AA >= 4.5:1 texto normal / >= 3:1 UI):**
+  - Blanco (`#FFFFFF`) sobre `#A32960`: **`6.90:1`** (`#FFFFFF` sobre hover `#861F4E`: **`9.05:1`**).
+  - `#A32960` sobre `#F1EBE5` (beige): **`5.83:1`** | sobre `#FFFFFF`: **`6.90:1`** | sobre `#FAF8F5`: **`6.51:1`** | sobre `#FCE8F0`: **`5.89:1`**.
+  - `#41664A` sobre `#E9F1E7`: **`5.65:1`** | `#88601D` sobre `#FFF2DA`: **`5.07:1`** | `#355E7A` sobre `#E8F0F7`: **`6.01:1`**.
+  - Texto principal (`#493B32`) sobre `#FCE8F0` (`9.18:1`), `#E9F1E7` (`9.31:1`), `#FFF2DA` (`9.70:1`), `#E8F0F7` (`9.33:1`) y foco `#493B32` sobre `#F1EBE5` (`9.08:1`).
+  - Los colores **base** no deben usarse como color de texto normal. No se sustituyen los colores corporativos ni funcionales existentes.
+
+---
+
+## 2.2. Refinamiento estético de la web pública (`DEC-FE-008` — 06/12/2026)
+
+- **Motivación:** diferenciar visualmente la web pública de una aplicación corporativa neutra, acercándola a la calidez y cercanía del prototipo original sin perder el sistema de diseño ni aplicarlo automáticamente a la futura área privada. *(El token provisional `--color-surface-warm: #fff9f5` introducido en `5.5.4.3` fue eliminado en la auditoría `5.5.7` / `AUD-5.5-002` al no tener uso tras aprobarse `#FCE8F0` en `5.5.4.3.2`).*
+- **Decisiones visuales aprobadas:**
+  - Cabecera superior blanca ahora coronada por línea superior de `4 px` en `--color-accent-raspberry-strong`, marca `VoluntaCAAD` bicolor (`Volunta` marrón + `CAAD` frambuesa sin espacio), botón `Àrea privada` en `accentPrimary` con `UserIcon` (sustituyendo la variante marrón) e idioma activo del `LanguageSelector` en `--color-accent-raspberry-strong`, con persistencia y compactación adaptativa durante el scroll (`HEADER-001` ampliado).
+  - Segunda fila de navegación sobre `--color-accent-raspberry-soft` con **indicador inferior rectangular de `3 px`** en `--color-accent-raspberry-strong` sobre fondo transparente y texto frambuesa negrita en estado activo (`UI-002`, descartando la pastilla redondeada y el fondo blanco de hover de la iteración anterior), conservando una única fila desde `48rem` (`I18N-001`) y barra izquierda rectangular de `3 px` en menú móvil.
+  - Hero sobre `--color-accent-raspberry-soft` (`#FCE8F0`, opción 2 aprobada en `5.5.4.3.2`) con insignia pill blanca (`#FFFFFF` + `PawIcon`), línea mostaza (`48×4 px`), flecha decorativa (`ArrowRightIcon`) en CTA principal, hover blanco en CTA secundario sobre rosa, marco blanco de `8 px` y decoraciones sutiles (`PawIcon` en `--color-brand` / `HeartIcon` en `--color-accent-raspberry`, ocultas en `< 48rem`) junto a la foto de Rubi, y transición orgánica ondulada SVG hacia `--color-surface` (`#FFFFFF`, fondo de `HomeHelpGridSection`).
+- **Plan cromático definitivo aprobado de la Home (`5.5`):**
+  1. Cabecera: `#FFFFFF` (línea superior `#A32960`; en compacto `>= 80rem`, `1` sola fila blanca de `69 px`).
+  2. Navegación normal / compacta intermedia: `#FCE8F0` (`--color-accent-raspberry-soft`, indicador rectangular `3 px`).
+  3. Hero: `#FCE8F0` (`--color-accent-raspberry-soft`, insignia y marco `#FFFFFF`, onda hacia `#FFFFFF`).
+  4. Colaboración (`4` tarjetas): `#FFFFFF` (`--color-surface`) con tarjetas `raspberry`, `sage`, `amber` y `blue`.
+  5. Banda institucional CAAD: `#E9F1E7` (`--color-accent-sage-soft`) con CTA `accentSage` (`#41664A`, hover `#33523B`).
+  6. CTA de contacto: `#A32960` (`--color-accent-raspberry-strong`) con textos `#FFFFFF` y CTA `accentInverse`.
+  7. Footer (`FOOT-010`): `#FFFFFF` (`--color-surface`, borde superior `--color-border`, marca bicolor y hover `#A32960`).
+- **Contrastes efectivos medidos (`DEC-FE-008` / `5.5.4.3.2`):**
+  - Sobre `#FCE8F0`: `#493B32` (**`9.18:1`**), `#6B5849` (**`5.76:1`**), `#A32960` (**`5.89:1`**).
+  - Sobre `#FFFFFF`: `#493B32` (**`10.74:1`**), `#6B5849` (**`6.74:1`**), `#A32960` (**`6.90:1`**).
+  - `#FFFFFF` sobre `#A32960` (**`6.90:1`**) y sobre `#861F4E` (hover activo, `UI-001` preservada: **`9.05:1`**).
 - **Error:** texto `#B42318` sobre fondo `#FCE8E6` (`5.58:1`).
 - **Información:** texto `#315A8D` sobre fondo `#E5EDF9` (`5.98:1`).
 - **Neutro:** texto `#55515B` sobre fondo `#EEEDF0` (`6.63:1`).
@@ -97,7 +140,7 @@ La especificación completa de los **15 componentes base implementados** en `fro
 | Componente | Responsabilidad | Estado | Variantes principales |
 |---|---|---|---|
 | `Logo` | Render del logotipo optimizado + `alt` accesible | Implementado (`ui/`) | `full`, `compact`, `icon`; tamaños `sm/md/lg/xl` |
-| `Button` | Acción interactiva accesible (`type="button"` por defecto) | Implementado (`ui/`) | `primary`, `secondary`, `soft`, `ghost`, `danger`; `sm/md/lg` |
+| `Button` | Acción interactiva accesible (`type="button"` por defecto) | Implementado (`ui/`) | `primary`, `secondary`, `soft`, `ghost`, `danger`, `accentPrimary`, `accentSecondary`, `accentSage`, `accentInverse`; `sm/md/lg` |
 | `Card` | Contenedor de contenido con superficie y borde | Implementado (`ui/`) | `default`, `subtle`, `outlined`, `elevated` |
 | `Badge` | Etiqueta semántica de estado o clasificación | Implementado (`ui/`) | `success`, `warning`, `error`, `info`, `neutral`, `gpp` |
 | `SectionHeading` | Encabezado de sección con descripción y acciones | Implementado (`ui/`) | `level` `1..4`, `align` `start/center` |
@@ -105,11 +148,12 @@ La especificación completa de los **15 componentes base implementados** en `fro
 | `Alert` | Aviso contextual con anuncio estático o `live` | Implementado (`ui/`) | `info`, `success`, `warning`, `error`; `live` `off/polite/assertive` |
 | `LoadingState`, `EmptyState`, `ErrorState` | Estados estándar de carga, vacío y error recuperable | Implementado (`ui/`) | `compact`, icono/acciones, `onRetry` |
 | `Container`, `PageSection`, `SkipLink` | Contenedores de ancho, bandas de sección y enlace de salto | Implementado (`layout/`) | `Container`: `public/reading/fluid`; `PageSection`: `default/surface/subtle/accent`, `compact/normal/generous` |
-| `PublicHeader`, `PublicNavigation` | Cabecera pública de dos niveles y navegación horizontal de escritorio | Implementado y aprobado (`05/12/2026`) | Enlace a `/login`, estados `normal/hover/focus-visible/active`, flujo normal no fijo |
-| `MobileNavigation` | Menú móvil desplegable accesible bajo `48rem` (`768px`) | Implementado y aprobado (`05/12/2026`) | Botón hamburguesa `44×44px`, panel en flujo normal, `Escape`, `matchMedia` |
-| `PublicFooter` | Pie institucional común de 3 columnas y banda inferior | Implementado y aprobado (`05/12/2026`, `FOOT-001`–`FOOT-006`) | Fondo `--color-surface-subtle`, `Col·labora`, `Informació`, `2` cols móvil / `3` cols escritorio, enlaces `28px`, copyright izquierda escritorio / centrado móvil |
-| `LanguageSelector` | Selector de idioma `CA`/`ES` | Pendiente (5.4) | — |
-| `HeroSection`, `ActivityCard`, `CallToAction`, `Steps`, `Accordion`, `Modal` | Bloques de contenido público y diálogos | Pendiente (5.5+) | — |
+| `PublicHeader`, `PublicNavigation` | Cabecera pública persistente y adaptativa (`HEADER-001` ampliado) | Implementado y aprobado (`06/12/2026`) | `position: sticky; top: 0; z-index: var(--z-sticky); box-shadow: var(--shadow-sm)`; estado normal (`137 px` escritorio / `77–131 px` móvil) y compacto durante scroll (`69 px` 1 fila blanca en `>= 80rem`, `98 px` 2 filas en `48rem`–`79.99rem`, `57 px` 1 fila en `< 48rem`), histéresis `96/24 px` y `--public-header-offset` por `ResizeObserver` |
+| `MobileNavigation` | Menú móvil desplegable accesible bajo `48rem` (`768px`) | Implementado y aprobado (`06/12/2026`, `HEADER-001`) | Botón hamburguesa `44×44px`, `max-height: calc(100dvh - var(--public-header-offset))`, `overflow-y: auto`, `CA/ES` y `Àrea privada` integrados en estado compacto sin duplicar controles, `Escape`, `matchMedia` |
+| `PublicFooter` | Pie institucional común de 3 columnas y banda inferior | Implementado y aprobado (`06/12/2026`, `FOOT-001`–`FOOT-010`) | Fondo `--color-surface` (`#FFFFFF`), borde superior `--color-border`, marca bicolor `Volunta` (`#493B32`) + `CAAD` (`#A32960`), enlaces `--color-text-muted` con hover/foco `#A32960` + subrayado, `2` cols móvil / `3` cols escritorio, copyright izquierda escritorio / centrado móvil |
+| `LanguageSelector` | Selector de idioma `CA`/`ES` | Implementado y aprobado (`06/12/2026`, `DEC-FE-008`) | `CA | ES`, `44×44 px`, activo frambuesa |
+| `PublicLinkCard`, `PublicCtaBand` | Tarjetas temáticas y bandas institucionales/CTA públicas (`DEC-FE-007`) | Implementado y aprobado (`06/12/2026`, `public/`) | `PublicLinkCard`: `raspberry/sage/amber/blue`; `PublicCtaBand`: `tone="sage"\|"raspberry"`, `layout="horizontal"\|"centered"`, `ctaIconLeft` |
+| `Steps`, `Accordion`, `Modal` | Bloques de contenido público y diálogos | Pendiente (5.6+) | — |
 
 ### Catálogo visual interactivo en desarrollo (Tarea 5.2.6)
 - **Acceso exclusivo DEV:** `http://localhost:5173/?view=design-system` mediante [DesignSystemPage.tsx](../frontend/src/dev/design-system/DesignSystemPage.tsx) e importación condicional bajo `import.meta.env.DEV` en [main.tsx](../frontend/src/main.tsx) (excluido por completo de los chunks de `build:pre` y `build:pro`).

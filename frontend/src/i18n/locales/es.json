@@ -47,8 +47,45 @@
       "backHome": "Volver al inicio"
     },
     "home": {
-      "description": "Página principal pública provisional de VoluntaCAAD.",
-      "body": "Esta pantalla sustituye el diagnóstico técnico en la raíz de la aplicación. El diseño y el contenido definitivo de portada se desarrollarán en las siguientes tareas de la Fase 5."
+      "hero": {
+        "eyebrow": "Voluntariado y bienestar animal",
+        "titleStart": "Juntos podemos",
+        "titleAccent": "cambiar sus vidas",
+        "description": "Somos una asociación de voluntarios comprometida con el bienestar de los animales del CAAD del Penedès y Garraf. Con tu tiempo, tu ayuda y tu compromiso, podemos ofrecerles una vida mejor.",
+        "volunteerCta": "Hazte voluntario",
+        "imageAlt": "Una voluntaria comparte un momento de cariño con un perro del CAAD durante un paseo."
+      },
+      "help": {
+        "title": "¿Cómo puedes ayudar?",
+        "description": "Hay muchas maneras de formar parte del cambio. Encuentra la tuya.",
+        "cards": {
+          "volunteering": {
+            "description": "Comparte tu tiempo con los animales y contribuye a su bienestar."
+          },
+          "foster": {
+            "title": "Casas de acogida",
+            "description": "Ofrece un hogar temporal a un animal que lo necesita."
+          },
+          "membership": {
+            "title": "Socios y donaciones",
+            "description": "Con tu aportación, nos ayudas a continuar nuestra labor."
+          },
+          "adoptions": {
+            "description": "Da una nueva oportunidad a un animal que espera una familia."
+          }
+        }
+      },
+      "caadBand": {
+        "eyebrow": "Nuestro compromiso",
+        "title": "Al lado de los animales del CAAD",
+        "description": "Somos una asociación independiente que colabora con el CAAD del Penedès y Garraf para mejorar el bienestar de los animales. Trabajamos para ofrecerles compañía, cariño y nuevas oportunidades mientras esperan una familia.",
+        "cta": "Participa"
+      },
+      "contactBand": {
+        "title": "¿Quieres ayudar pero no sabes por dónde empezar?",
+        "description": "¿Tienes dudas sobre el voluntariado, las acogidas, las adopciones u otras formas de colaborar? Estaremos encantados de ayudarte.",
+        "cta": "Contacta con nosotros"
+      }
     },
     "volunteering": {
       "description": "Sección provisional de información sobre voluntariado.",

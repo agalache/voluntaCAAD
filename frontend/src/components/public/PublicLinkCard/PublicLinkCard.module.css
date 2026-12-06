@@ -1,0 +1,94 @@
+.linkCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-top-width: 5px;
+  border-top-color: var(--card-accent-band);
+  background-color: var(--card-accent-soft);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.linkCard:hover {
+  border-color: var(--card-accent-strong);
+  border-top-color: var(--card-accent-band);
+  box-shadow: var(--shadow-md);
+}
+
+.linkCard:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.raspberry {
+  --card-accent-band: var(--color-accent-raspberry);
+  --card-accent-strong: var(--color-accent-raspberry-strong);
+  --card-accent-soft: var(--color-accent-raspberry-soft);
+}
+
+.sage {
+  --card-accent-band: var(--color-accent-sage);
+  --card-accent-strong: var(--color-accent-sage-strong);
+  --card-accent-soft: var(--color-accent-sage-soft);
+}
+
+.amber {
+  --card-accent-band: var(--color-accent-amber);
+  --card-accent-strong: var(--color-accent-amber-strong);
+  --card-accent-soft: var(--color-accent-amber-soft);
+}
+
+.blue {
+  --card-accent-band: var(--color-accent-blue);
+  --card-accent-strong: var(--color-accent-blue-strong);
+  --card-accent-soft: var(--color-accent-blue-soft);
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--card-accent-strong);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  color: var(--card-accent-strong);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.footerArrow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: var(--space-5);
+  color: var(--card-accent-strong);
+}
+
+.arrowSvg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkCard {
+    transition: none;
+  }
+}

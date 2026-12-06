@@ -23,6 +23,21 @@ const CORPORATE_COLORS: ColorItem[] = [
   { name: 'Borde decorativo', token: '--color-border', purpose: 'Divisores y bordes no interactivos', swatchClass: styles.swatchBorder },
 ]
 
+const COMPLEMENTARY_COLORS: ColorItem[] = [
+  { name: 'Frambuesa (base)', token: '--color-accent-raspberry', purpose: 'Acento decorativo principal (no usar como texto normal)', swatchClass: styles.swatchRaspberry },
+  { name: 'Frambuesa oscuro', token: '--color-accent-raspberry-strong', purpose: 'Texto de acento, eyebrow, H1 destacado y CTA principal público', swatchClass: styles.swatchRaspberryStrong },
+  { name: 'Frambuesa suave', token: '--color-accent-raspberry-soft', purpose: 'Fondos suaves, hover secundario y tema Voluntariado', swatchClass: styles.swatchRaspberrySoft },
+  { name: 'Verde natural (base)', token: '--color-accent-sage', purpose: 'Acento decorativo natural', swatchClass: styles.swatchSage },
+  { name: 'Verde natural oscuro', token: '--color-accent-sage-strong', purpose: 'Texto/iconos en Casas de acogida y banda CAAD', swatchClass: styles.swatchSageStrong },
+  { name: 'Verde natural suave', token: '--color-accent-sage-soft', purpose: 'Fondos suaves en Casas de acogida y banda CAAD', swatchClass: styles.swatchSageSoft },
+  { name: 'Mostaza (base)', token: '--color-accent-amber', purpose: 'Acento decorativo cálido', swatchClass: styles.swatchAmber },
+  { name: 'Mostaza oscuro', token: '--color-accent-amber-strong', purpose: 'Texto/iconos en Socios y donaciones', swatchClass: styles.swatchAmberStrong },
+  { name: 'Mostaza suave', token: '--color-accent-amber-soft', purpose: 'Fondos suaves en Socios y donaciones', swatchClass: styles.swatchAmberSoft },
+  { name: 'Azul (base)', token: '--color-accent-blue', purpose: 'Acento decorativo sereno', swatchClass: styles.swatchBlue },
+  { name: 'Azul oscuro', token: '--color-accent-blue-strong', purpose: 'Texto/iconos en Adopciones', swatchClass: styles.swatchBlueStrong },
+  { name: 'Azul suave', token: '--color-accent-blue-soft', purpose: 'Fondos suaves en Adopciones', swatchClass: styles.swatchBlueSoft },
+]
+
 const FUNCTIONAL_COLORS: ColorItem[] = [
   { name: 'Éxito (texto)', token: '--color-success', purpose: 'Texto e icono de estado positivo', swatchClass: styles.swatchSuccess },
   { name: 'Éxito (fondo)', token: '--color-success-background', purpose: 'Superficie de éxito', swatchClass: styles.swatchSuccessBg },
@@ -168,6 +183,78 @@ const CONTRAST_PAIRS: ContrastPairItem[] = [
     sampleClass: styles.pairSampleGpp,
     sampleText: 'Requiere licencia GPP',
   },
+  {
+    id: 'accent-raspberry-primary',
+    label: 'Botón acento frambuesa',
+    fg: '--color-text-inverse',
+    bg: '--color-accent-raspberry-strong',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleAccentPrimary,
+    sampleText: 'Acción principal frambuesa',
+  },
+  {
+    id: 'accent-raspberry-beige',
+    label: 'Frambuesa oscuro sobre beige',
+    fg: '--color-accent-raspberry-strong',
+    bg: '--color-surface-subtle',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleRaspberryBeige,
+    sampleText: 'Eyebrow y acento en Hero',
+  },
+  {
+    id: 'accent-raspberry-soft',
+    label: 'Frambuesa oscuro sobre suave',
+    fg: '--color-accent-raspberry-strong',
+    bg: '--color-accent-raspberry-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleRaspberrySoft,
+    sampleText: 'Voluntariado',
+  },
+  {
+    id: 'accent-sage-soft',
+    label: 'Verde oscuro sobre suave',
+    fg: '--color-accent-sage-strong',
+    bg: '--color-accent-sage-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleSageSoft,
+    sampleText: 'Casas de acogida / CAAD',
+  },
+  {
+    id: 'accent-amber-soft',
+    label: 'Mostaza oscuro sobre suave',
+    fg: '--color-accent-amber-strong',
+    bg: '--color-accent-amber-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleAmberSoft,
+    sampleText: 'Socios y donaciones',
+  },
+  {
+    id: 'accent-blue-soft',
+    label: 'Azul oscuro sobre suave',
+    fg: '--color-accent-blue-strong',
+    bg: '--color-accent-blue-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleBlueSoft,
+    sampleText: 'Adopciones',
+  },
+  {
+    id: 'text-on-hero-pink',
+    label: 'Texto principal sobre rosa Hero',
+    fg: '--color-text',
+    bg: '--color-accent-raspberry-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleTextOnHeroPink,
+    sampleText: 'Título H1 en Hero público',
+  },
+  {
+    id: 'secondary-on-hero-pink',
+    label: 'Texto secundario sobre rosa Hero',
+    fg: '--color-text-secondary',
+    bg: '--color-accent-raspberry-soft',
+    criterion: 'normal-text',
+    sampleClass: styles.pairSampleSecondaryOnHeroPink,
+    sampleText: 'Descripción en Hero público',
+  },
 ]
 
 const TYPE_SCALE = [
@@ -199,6 +286,7 @@ const SPACE_ITEMS = [
 
 const TOKENS_TO_READ = [
   ...CORPORATE_COLORS.map((c) => c.token),
+  ...COMPLEMENTARY_COLORS.map((c) => c.token),
   ...FUNCTIONAL_COLORS.map((c) => c.token),
   ...TYPE_SCALE.flatMap((t) => [t.token, t.weight, t.leading]),
   ...SPACE_ITEMS.map((s) => s.token),
@@ -243,6 +331,21 @@ export function FoundationsSections() {
 
         <div className={`${styles.grid} ${styles.gridTwo} ${styles.gridThree}`}>
           {CORPORATE_COLORS.map((item) => (
+            <Card key={item.token} padding="sm">
+              <div className={`${styles.swatch} ${item.swatchClass}`} aria-hidden="true" />
+              <strong>{item.name}</strong>
+              <code className={styles.codeText}>{item.token}</code>
+              <p className={styles.metaText}>
+                Valor: {tokenValues[item.token] ?? `var(${item.token})`}
+              </p>
+              <p className={styles.metaText}>{item.purpose}</p>
+            </Card>
+          ))}
+        </div>
+
+        <SectionHeading level={3} title="Colores complementarios (DEC-FE-007)" />
+        <div className={`${styles.grid} ${styles.gridTwo} ${styles.gridThree}`}>
+          {COMPLEMENTARY_COLORS.map((item) => (
             <Card key={item.token} padding="sm">
               <div className={`${styles.swatch} ${item.swatchClass}`} aria-hidden="true" />
               <strong>{item.name}</strong>

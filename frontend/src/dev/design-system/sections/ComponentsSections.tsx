@@ -1,5 +1,15 @@
 import { useState } from 'react'
 import {
+  ChatHeartIcon,
+  CollaborationIcon,
+  HeartIcon,
+  HomeIcon,
+  MailIcon,
+  PawIcon,
+  PublicCtaBand,
+  PublicLinkCard,
+} from '../../../components/public'
+import {
   Badge,
   type BadgeVariant,
   Button,
@@ -50,7 +60,17 @@ const LOGO_VARIANT_META: LogoVariantMeta[] = [
 ]
 const LOGO_SIZES: LogoSize[] = ['sm', 'md', 'lg', 'xl']
 
-const BUTTON_VARIANTS: ButtonVariant[] = ['primary', 'secondary', 'soft', 'ghost', 'danger']
+const BUTTON_VARIANTS: ButtonVariant[] = [
+  'primary',
+  'secondary',
+  'soft',
+  'ghost',
+  'danger',
+  'accentPrimary',
+  'accentSecondary',
+  'accentSage',
+  'accentInverse',
+]
 const BUTTON_SIZES: ButtonSize[] = ['sm', 'md', 'lg']
 
 const BADGE_ITEMS: { variant: BadgeVariant; label: string; icon?: string }[] = [
@@ -167,6 +187,11 @@ export function ComponentsSections() {
           <SectionHeading level={3} title="Estados y casos especiales" />
           <div className={styles.row}>
             <Button variant="primary">Normal</Button>
+            <Button variant="accentPrimary">Acento frambuesa</Button>
+            <Button variant="accentSecondary">Acento secundario</Button>
+            <Button variant="accentPrimary" className={styles.buttonFocusSample}>
+              Foco frambuesa
+            </Button>
             <Button variant="primary" className={styles.buttonFocusSample}>
               Muestra foco
             </Button>
@@ -330,6 +355,75 @@ export function ComponentsSections() {
               romper la jerarquía de espaciados.
             </p>
           </Card>
+        </div>
+
+        <SectionHeading
+          level={3}
+          title="Tarjetas de enlace público (PublicLinkCard · DEC-FE-007)"
+          description="Cuatro variantes cromáticas reales sobre enlaces semánticos completos con banda superior de 5 px e icono en caja blanca."
+        />
+        <div className={`${styles.grid} ${styles.gridTwo}`}>
+          <PublicLinkCard
+            to="/voluntariat"
+            title="Voluntariado (raspberry)"
+            description="Variante principal frambuesa para participación del voluntariado."
+            icon={<PawIcon width={28} height={28} />}
+            accent="raspberry"
+          />
+          <PublicLinkCard
+            to="/acollides"
+            title="Casas de acogida (sage)"
+            description="Variante verde natural para acogidas temporales."
+            icon={<HomeIcon width={28} height={28} />}
+            accent="sage"
+          />
+          <PublicLinkCard
+            to="/socis"
+            title="Socios y donaciones (amber)"
+            description="Variante mostaza para aportaciones y personas socias."
+            icon={<CollaborationIcon width={28} height={28} />}
+            accent="amber"
+          />
+          <PublicLinkCard
+            to="/adopcions"
+            title="Adopciones (blue)"
+            description="Variante azul para procesos de adopción responsable."
+            icon={<HeartIcon width={28} height={28} />}
+            accent="blue"
+          />
+        </div>
+
+        <SectionHeading
+          level={3}
+          title="Bandas institucionales / CTA (PublicCtaBand · DEC-FE-007)"
+          description="Variante verde natural horizontal (sage + accentSage) y variante frambuesa oscura centrada (raspberry + accentInverse)."
+        />
+        <div className={styles.stack}>
+          <PublicCtaBand
+            id="catalog-public-cta-band-sage"
+            tone="sage"
+            headingLevel={3}
+            contained
+            eyebrow="Nuestro compromiso"
+            title="Al lado de los animales del CAAD"
+            description="Ejemplo real del componente PublicCtaBand reutilizable en páginas públicas con variante verde natural (sage) y botón accentSage."
+            ctaLabel="Participa"
+            ctaTo="/voluntariat"
+            icon={<CollaborationIcon width={32} height={32} />}
+          />
+          <PublicCtaBand
+            id="catalog-public-cta-band-raspberry"
+            tone="raspberry"
+            layout="centered"
+            headingLevel={3}
+            contained
+            title="¿Quieres ayudar pero no sabes por dónde empezar?"
+            description="Ejemplo real de PublicCtaBand con variante frambuesa oscura centrada (raspberry) y botón accentInverse sobre fondo oscuro."
+            ctaLabel="Contacta con nosotros"
+            ctaTo="/contacte"
+            icon={<ChatHeartIcon width={30} height={30} />}
+            ctaIconLeft={<MailIcon width={18} height={18} />}
+          />
         </div>
       </section>
 

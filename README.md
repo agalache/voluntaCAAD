@@ -16,7 +16,7 @@ Plataforma web para la gestión del voluntariado de una protectora de animales.
 - `backend/` — API y lógica de servidor (Cloudflare Workers + Wrangler)
 - `shared/` — Tipos y utilidades compartidas (pendiente)
 - `tests/` — Pruebas unitarias nativas con Node.js (`node:test`)
-- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [arquitectura frontend](docs/frontend-architecture.md), [arquitectura de rutas](docs/routing.md), [internacionalización](docs/internationalization.md), [sistema de diseño](docs/design-system.md), [componentes UI](docs/ui-components.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
+- `docs/` — Documentación del proyecto ([especificación funcional](docs/functional-specification.md), [modelo de datos](docs/data-model.md), [diccionario de socios](docs/data-model-members.md), [diccionario de perros](docs/data-model-dogs.md), [auditoría, integridad y permisos](docs/data-model-security.md), [datos demo DEV](docs/demo-data.md), [arquitectura](docs/architecture.md), [arquitectura frontend](docs/frontend-architecture.md), [arquitectura de rutas](docs/routing.md), [internacionalización](docs/internationalization.md), [sistema de diseño](docs/design-system.md), [componentes UI](docs/ui-components.md), [análisis de la Home pública](docs/public-home-analysis.md), [recursos gráficos públicos](docs/public-image-assets.md), [entornos DEV, PRE y PRO](docs/environments.md), [seguridad y credenciales](docs/security.md), [deuda técnica](docs/technical-debt.md))
 
 ## Requisitos previos
 
@@ -44,9 +44,9 @@ npm run dev:all
 ```
 
 - Frontend disponible en `http://localhost:5173` (si el puerto está ocupado, Vite fallará explícitamente sin cambiar de puerto).
-- Web pública con cabecera (`PublicHeader`, `PublicNavigation`, `MobileNavigation`), pie de página (`PublicFooter`), página `404` definitiva y rutas en catalán con gestión común de títulos, scroll, anclas y foco en `http://localhost:5173/`.
+- Web pública bilingüe (`CA` predeterminado / `ES` persistente) con página de inicio definitiva (`/`), cabecera persistente y adaptativa (`HEADER-001`), pie de página blanco armonizado (`FOOT-010`), página `404` definitiva y rutas en catalán con gestión común de títulos, scroll, anclas y foco en `http://localhost:5173/`. *(En un clon limpio sin fotografías privadas locales en `frontend/src/assets/images/home/*.webp`, el Hero muestra automáticamente su bloque institucional alternativo sin errores de compilación ni ejecución).*
 - Diagnóstico técnico del sistema (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/dev/diagnostics`.
-- Catálogo visual interactivo del sistema de diseño (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/dev/design-system` (incluye `14` secciones: tokens, componentes UI y layout/contenedores).
+- Catálogo visual interactivo del sistema de diseño (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/dev/design-system` (incluye `15` secciones: tokens, componentes UI, layout/contenedores y formatos localizados).
 - Backend disponible en `http://localhost:8787`.
 - Para detener ambos servidores a la vez, pulsar `Ctrl+C` en la terminal.
 

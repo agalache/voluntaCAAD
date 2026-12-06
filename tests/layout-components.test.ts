@@ -235,11 +235,12 @@ function renderWithRouter(
     assert.match(homeHtml, /href="\/"/)
     assert.match(homeHtml, /src="\/assets\/logo-compact\.png"/)
     assert.match(homeHtml, /alt=""/)
-    assert.match(homeHtml, /VoluntaCAAD/)
+    assert.match(homeHtml, /Volunta<span class="brandAccent">CAAD<\/span>/)
+    assert.ok(homeHtml.replace(/<[^>]+>/g, '').includes('VoluntaCAAD'))
     assert.match(homeHtml, /Associació de voluntaris · Penedès i Garraf/)
-    assert.match(homeHtml, /<nav aria-label="Navegació principal">/)
+    assert.match(homeHtml, /<nav aria-label="Navegació principal"[^>]*>/)
     assert.doesNotMatch(homeHtml, /role="menu(item)?"/)
-    assert.match(homeHtml, /<a[^>]*href="\/login"[^>]*>Àrea privada<\/a>/)
+    assert.match(homeHtml, /<a[^>]*href="\/login"[^>]*>.*<span>Àrea privada<\/span><\/a>/)
 
     const expectedOrder = [
       'Inici',
@@ -298,7 +299,7 @@ function renderWithRouter(
     assert.doesNotMatch(openMobileHtml, /id="mobile-panel-test"[^>]*hidden/)
     assert.match(openMobileHtml, /<nav aria-label="Navegació principal mòbil">/)
     assert.doesNotMatch(openMobileHtml, /role="menu(item)?"/)
-    assert.match(openMobileHtml, /<a[^>]*href="\/login"[^>]*>Àrea privada<\/a>/)
+    assert.match(openMobileHtml, /<a[^>]*href="\/login"[^>]*>.*<span>Àrea privada<\/span><\/a>/)
     assert.equal((openMobileHtml.match(/aria-current="page"/g) ?? []).length, 1)
     assert.match(
       openMobileHtml,
@@ -314,8 +315,31 @@ function renderWithRouter(
 
     assert.match(html, /<footer\b/)
     assert.match(html, /src="\/assets\/logo-compact\.png"/)
-    assert.match(html, /VoluntaCAAD/)
+    assert.match(html, /Volunta<span class="brandAccent">CAAD<\/span>/)
+    assert.ok(html.replace(/<[^>]+>/g, '').includes('VoluntaCAAD'))
     assert.match(html, /Associació de voluntaris · Penedès i Garraf/)
+
+    const footerCss = readFileSync(
+      join(
+        process.cwd(),
+        'frontend',
+        'src',
+        'components',
+        'layout',
+        'PublicFooter',
+        'PublicFooter.module.css',
+      ),
+      'utf8',
+    )
+    assert.match(footerCss, /\.footer\s*\{[^}]*background-color:\s*var\(--color-surface\)/)
+    assert.match(
+      footerCss,
+      /\.brandAccent\s*\{[^}]*color:\s*var\(--color-accent-raspberry-strong\)/,
+    )
+    assert.match(
+      footerCss,
+      /\.link:hover\s*\{[^}]*color:\s*var\(--color-accent-raspberry-strong\)/,
+    )
     assert.match(html, /<nav aria-label="Col·labora"/)
     assert.match(html, /<nav aria-label="Informació"/)
     assert.match(html, /<a[^>]*href="\/voluntariat"[^>]*>Voluntariat<\/a>/)
@@ -367,11 +391,12 @@ function renderWithRouter(
     assert.doesNotMatch(layoutEsHtml, /<main[^>]*lang="ca"/)
 
     const headerEsHtml = renderWithRouter('/voluntariat', React.createElement(PublicHeader, null), 'es')
-    assert.match(headerEsHtml, /VoluntaCAAD/)
+    assert.match(headerEsHtml, /Volunta<span class="brandAccent">CAAD<\/span>/)
+    assert.ok(headerEsHtml.replace(/<[^>]+>/g, '').includes('VoluntaCAAD'))
     assert.match(headerEsHtml, /Asociación de voluntarios · Penedès i Garraf/)
-    assert.match(headerEsHtml, /<nav aria-label="Navegación principal">/)
+    assert.match(headerEsHtml, /<nav aria-label="Navegación principal"[^>]*>/)
     assert.match(headerEsHtml, /aria-label="Abrir el menú de navegación"/)
-    assert.match(headerEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
+    assert.match(headerEsHtml, /<a[^>]*href="\/login"[^>]*>.*<span>Área privada<\/span><\/a>/)
     assert.match(headerEsHtml, /<a[^>]*href="\/"[^>]*>Inicio<\/a>/)
     assert.match(headerEsHtml, /<a aria-current="page"[^>]*href="\/voluntariat"[^>]*>Voluntariado<\/a>/)
     assert.match(headerEsHtml, /<a[^>]*href="\/acollides"[^>]*>Acogidas<\/a>/)
@@ -391,7 +416,7 @@ function renderWithRouter(
     )
     assert.match(mobileEsHtml, /<nav aria-label="Navegación principal móvil">/)
     assert.match(mobileEsHtml, /<a aria-current="page"[^>]*href="\/socis"[^>]*>Hazte socio<\/a>/)
-    assert.match(mobileEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
+    assert.match(mobileEsHtml, /<a[^>]*href="\/login"[^>]*>.*<span>Área privada<\/span><\/a>/)
 
     const footerEsHtml = renderWithRouter('/', React.createElement(PublicFooter, null), 'es')
     assert.match(footerEsHtml, /Asociación de voluntarios · Penedès i Garraf/)
@@ -406,5 +431,55 @@ function renderWithRouter(
     assert.match(footerEsHtml, /<a[^>]*href="\/documents"[^>]*>Documentos<\/a>/)
     assert.match(footerEsHtml, /<a[^>]*href="\/login"[^>]*>Área privada<\/a>/)
     assert.ok(footerEsHtml.includes(`© ${currentYear} VoluntaCAAD`))
+  })
+
+  it('HEADER-001: aplica cabecera sticky, z-index --z-sticky, scroll interno móvil, scroll-padding-top y SkipLink por encima', () => {
+    const headerCss = readFileSync(
+      join(
+        process.cwd(),
+        'frontend',
+        'src',
+        'components',
+        'layout',
+        'PublicHeader',
+        'PublicHeader.module.css',
+      ),
+      'utf8',
+    )
+    const mobileCss = readFileSync(
+      join(
+        process.cwd(),
+        'frontend',
+        'src',
+        'components',
+        'layout',
+        'MobileNavigation',
+        'MobileNavigation.module.css',
+      ),
+      'utf8',
+    )
+    const layoutCss = readFileSync(
+      join(process.cwd(), 'frontend', 'src', 'layouts', 'PublicLayout.module.css'),
+      'utf8',
+    )
+    const baseCss = readFileSync(
+      join(process.cwd(), 'frontend', 'src', 'styles', 'base.css'),
+      'utf8',
+    )
+    const accessibilityCss = readFileSync(
+      join(process.cwd(), 'frontend', 'src', 'styles', 'accessibility.css'),
+      'utf8',
+    )
+
+    assert.match(headerCss, /\.header\s*\{[^}]*position:\s*sticky/)
+    assert.match(headerCss, /\.header\s*\{[^}]*top:\s*0/)
+    assert.match(headerCss, /\.header\s*\{[^}]*z-index:\s*var\(--z-sticky\)/)
+    assert.match(headerCss, /\.header\s*\{[^}]*box-shadow:\s*var\(--shadow-sm\)/)
+    assert.match(mobileCss, /\.panel\s*\{[^}]*max-height:\s*calc\(100dvh - var\(--public-header-offset\)\)/)
+    assert.match(mobileCss, /\.panel\s*\{[^}]*overflow-y:\s*auto/)
+    assert.doesNotMatch(layoutCss, /overflow:\s*(hidden|clip)/)
+    assert.match(baseCss, /scroll-padding-top:\s*calc\(var\(--public-header-offset\)/)
+    assert.match(accessibilityCss, /\.skip-link\s*\{[^}]*position:\s*fixed/)
+    assert.match(accessibilityCss, /\.skip-link\s*\{[^}]*z-index:\s*var\(--z-toast\)/)
   })
 })

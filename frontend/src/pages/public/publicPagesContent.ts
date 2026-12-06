@@ -9,13 +9,6 @@ export interface ProvisionalPageContent {
 }
 
 export const PUBLIC_PAGES_CONTENT = {
-  home: {
-    route: '/',
-    titleKey: 'navigation.home',
-    descriptionKey: 'pages.home.description',
-    statusLabelKey: 'pages.provisional.statusLabel',
-    bodyKey: 'pages.home.body',
-  },
   volunteering: {
     route: '/voluntariat',
     titleKey: 'navigation.volunteering',

@@ -6,19 +6,22 @@ import styles from './PublicNavigation.module.css'
 export interface PublicNavigationProps {
   items?: PublicNavItem[]
   ariaLabel?: string
+  compact?: boolean
   className?: string
 }
 
 export function PublicNavigation({
   items = PUBLIC_MAIN_NAV_ITEMS,
   ariaLabel,
+  compact = false,
   className,
 }: PublicNavigationProps) {
   const { t } = useTranslation()
   const resolvedAriaLabel = ariaLabel ?? t('accessibility.mainNavigation')
+  const navClasses = [compact ? styles.compact : '', className ?? ''].filter(Boolean).join(' ')
 
   return (
-    <nav aria-label={resolvedAriaLabel} className={className}>
+    <nav aria-label={resolvedAriaLabel} className={navClasses || undefined}>
       <ul className={styles.navList}>
         {items.map((item) => (
           <li key={item.to}>

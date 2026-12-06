@@ -1,4 +1,7 @@
 .panel {
+  max-height: calc(100dvh - var(--public-header-offset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-bottom: var(--border-width-default) solid var(--color-border);
   background-color: var(--color-surface);
 }
@@ -25,23 +28,20 @@
   min-height: var(--touch-target-min);
   padding: var(--space-2) var(--space-3);
   border-inline-start: 3px solid transparent;
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-text);
   font-size: var(--text-base);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-}
-
-.navLinkActive {
-  border-inline-start-color: var(--color-primary);
-  background-color: var(--color-surface-subtle);
-  color: var(--color-text);
-  font-weight: var(--font-weight-bold);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 
 .navLink:hover {
-  background-color: var(--color-surface-subtle);
-  color: var(--color-text);
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
 }
 
 .navLink:focus-visible {
@@ -49,47 +49,46 @@
   outline-offset: var(--focus-offset);
 }
 
+.navLinkActive {
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
+  font-weight: var(--font-weight-bold);
+  border-inline-start-color: var(--color-accent-raspberry-strong);
+}
+
 .navLinkActive:hover,
 .navLinkActive:focus-visible {
-  color: var(--color-text);
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
+  border-inline-start-color: var(--color-accent-raspberry-strong);
 }
 
 .actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   padding-top: var(--space-2);
   border-top: var(--border-width-default) solid var(--color-border);
 }
 
-.privateLink {
+.languageRow {
   display: flex;
   align-items: center;
-  justify-content: center;
+}
+
+.privateLink {
   width: 100%;
-  min-height: var(--touch-target-min);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-width-default) solid var(--color-primary);
-  border-radius: var(--radius-md);
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
-  font-size: var(--text-base);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
 }
 
 .privateLinkActive {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-}
-
-.privateLink:hover,
-.privateLink:focus-visible {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-  color: var(--color-text-inverse);
+  background-color: var(--color-accent-raspberry-hover);
+  border-color: var(--color-accent-raspberry-hover);
 }
 
 .privateLink:focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
+  color: var(--color-text-inverse);
 }
 
 @media (min-width: 48rem) {

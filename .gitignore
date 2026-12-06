@@ -65,3 +65,6 @@ service-account*.json
 *.db-journal
 
 local-data/
+
+# Fotografías locales pendientes de autorización de publicación (Fase 5.5)
+frontend/src/assets/images/home/*.webp

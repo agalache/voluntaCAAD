@@ -46,6 +46,7 @@
 .primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
 }
 
 .secondary {
@@ -56,6 +57,7 @@
 
 .secondary:hover:not(:disabled) {
   background-color: var(--color-surface-subtle);
+  color: var(--color-text);
 }
 
 .soft {
@@ -66,6 +68,7 @@
 
 .soft:hover:not(:disabled) {
   background-color: var(--color-surface-hover);
+  color: var(--color-text);
 }
 
 .ghost {
@@ -88,6 +91,63 @@
 .danger:hover:not(:disabled) {
   background-color: var(--color-error-hover);
   border-color: var(--color-error-hover);
+  color: var(--color-text-inverse);
+}
+
+.accentPrimary {
+  background-color: var(--color-accent-raspberry-strong);
+  border-color: var(--color-accent-raspberry-strong);
+  color: var(--color-text-inverse);
+}
+
+.accentPrimary:hover:not(:disabled) {
+  background-color: var(--color-accent-raspberry-hover);
+  border-color: var(--color-accent-raspberry-hover);
+  color: var(--color-text-inverse);
+}
+
+.accentSecondary {
+  background-color: transparent;
+  border-color: var(--color-accent-raspberry-strong);
+  color: var(--color-accent-raspberry-strong);
+}
+
+.accentSecondary:hover:not(:disabled) {
+  background-color: var(--color-accent-raspberry-soft);
+  color: var(--color-accent-raspberry-strong);
+}
+
+.accentSage {
+  background-color: var(--color-accent-sage-strong);
+  border-color: var(--color-accent-sage-strong);
+  color: var(--color-text-inverse);
+}
+
+.accentSage:hover:not(:disabled) {
+  background-color: var(--color-accent-sage-hover);
+  border-color: var(--color-accent-sage-hover);
+  color: var(--color-text-inverse);
+}
+
+.accentInverse {
+  background-color: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-accent-raspberry-strong);
+}
+
+.accentInverse:visited {
+  color: var(--color-accent-raspberry-strong);
+}
+
+.accentInverse:focus-visible {
+  outline: var(--focus-width) solid var(--color-text-inverse);
+  outline-offset: var(--space-1);
+}
+
+.accentInverse:hover:not(:disabled) {
+  background-color: var(--color-accent-raspberry-soft);
+  border-color: var(--color-accent-raspberry-soft);
+  color: var(--color-accent-raspberry-strong);
 }
 
 .button:disabled {

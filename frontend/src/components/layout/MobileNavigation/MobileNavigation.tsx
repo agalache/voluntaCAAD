@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, NavLink, useMatch } from 'react-router-dom'
 import {
   PRIVATE_AREA_LINK,
@@ -5,6 +6,8 @@ import {
   type PublicNavItem,
 } from '../../../app/routePaths'
 import { useTranslation } from '../../../i18n'
+import { UserIcon } from '../../public'
+import buttonStyles from '../../ui/Button/Button.module.css'
 import { Container } from '../Container/Container'
 import styles from './MobileNavigation.module.css'
 
@@ -14,6 +17,7 @@ export interface MobileNavigationProps {
   items?: PublicNavItem[]
   ariaLabel?: string
   privateAreaLink?: PublicNavItem
+  languageSlot?: ReactNode
   onClose: () => void
 }
 
@@ -23,12 +27,17 @@ export function MobileNavigation({
   items = PUBLIC_MAIN_NAV_ITEMS,
   ariaLabel,
   privateAreaLink = PRIVATE_AREA_LINK,
+  languageSlot,
   onClose,
 }: MobileNavigationProps) {
   const { t } = useTranslation()
   const isPrivateAreaActive = Boolean(useMatch(privateAreaLink.to))
   const resolvedAriaLabel = ariaLabel ?? t('accessibility.mobileNavigation')
   const privateLinkClasses = [
+    buttonStyles.button,
+    buttonStyles.accentPrimary,
+    buttonStyles.md,
+    buttonStyles.fullWidth,
     styles.privateLink,
     isPrivateAreaActive ? styles.privateLinkActive : '',
   ]
@@ -61,13 +70,15 @@ export function MobileNavigation({
           </nav>
 
           <div className={styles.actions}>
+            {languageSlot ? <div className={styles.languageRow}>{languageSlot}</div> : null}
             <Link
               to={privateAreaLink.to}
               onClick={onClose}
               aria-current={isPrivateAreaActive ? 'page' : undefined}
               className={privateLinkClasses}
             >
-              {t(privateAreaLink.labelKey)}
+              <UserIcon width={16} height={16} />
+              <span>{t(privateAreaLink.labelKey)}</span>
             </Link>
           </div>
         </Container>

@@ -12,7 +12,7 @@
   --palette-white: #fff;
   --palette-border-200: #e4d9cd;
 
-  /* Colores semánticos de marca y superficies */
+  /* A. Identidad corporativa */
   --color-brand: var(--palette-brown-500);
   --color-brand-accent: var(--palette-sand-400);
   --color-primary: var(--palette-brown-600);
@@ -29,7 +29,23 @@
   --color-border-interactive: var(--palette-brown-500);
   --color-focus: var(--palette-brown-900);
 
-  /* Colores funcionales (WCAG 2.2 AA >= 4.5:1) */
+  /* B. Colores complementarios (DEC-FE-007) */
+  --color-accent-raspberry: #c13c77;
+  --color-accent-raspberry-strong: #a32960;
+  --color-accent-raspberry-hover: #861f4e;
+  --color-accent-raspberry-soft: #fce8f0;
+  --color-accent-sage: #64856c;
+  --color-accent-sage-strong: #41664a;
+  --color-accent-sage-hover: #33523b;
+  --color-accent-sage-soft: #e9f1e7;
+  --color-accent-amber: #d4a04c;
+  --color-accent-amber-strong: #88601d;
+  --color-accent-amber-soft: #fff2da;
+  --color-accent-blue: #628ba5;
+  --color-accent-blue-strong: #355e7a;
+  --color-accent-blue-soft: #e8f0f7;
+
+  /* C. Colores funcionales y semánticos (WCAG 2.2 AA >= 4.5:1) */
   --color-success: #167d42;
   --color-success-background: #e5f7eb;
   --color-warning: #985414;
@@ -41,6 +57,8 @@
   --color-info-background: #e5edf9;
   --color-neutral: #55515b;
   --color-neutral-background: #eeedf0;
+
+  /* D. Colores de clasificación GPP */
   --color-gpp: #96245d;
   --color-gpp-background: #f8e3ee;
 
@@ -98,6 +116,7 @@
   --container-public: 72rem;
   --container-reading: 46rem;
   --gutter-inline: clamp(1rem, 3vw, 2rem);
+  --public-header-offset: 8.5rem;
   --touch-target-min: 2.75rem;
   --control-height-md: 2.75rem;
   --duration-fast: 150ms;

@@ -85,14 +85,10 @@ describe('Resolución e interpolación de traducciones (translate)', () => {
   it('recupera traducciones en catalán y castellano incluyendo claves anidadas', () => {
     assert.equal(translate('ca', 'navigation.home'), 'Inici')
     assert.equal(translate('es', 'navigation.home'), 'Inicio')
-    assert.equal(
-      translate('ca', 'pages.home.description'),
-      'Pàgina principal pública provisional de VoluntaCAAD.',
-    )
-    assert.equal(
-      translate('es', 'pages.home.description'),
-      'Página principal pública provisional de VoluntaCAAD.',
-    )
+    assert.equal(translate('ca', 'pages.home.hero.titleStart'), 'Junts podem')
+    assert.equal(translate('ca', 'pages.home.hero.titleAccent'), 'canviar les seves vides')
+    assert.equal(translate('es', 'pages.home.hero.titleStart'), 'Juntos podemos')
+    assert.equal(translate('es', 'pages.home.hero.titleAccent'), 'cambiar sus vidas')
     assert.equal(translate('ca', 'accessibility.languages.ca'), 'Català')
     assert.equal(translate('es', 'accessibility.languages.es'), 'Castellano')
   })

@@ -1,6 +1,7 @@
 .navList {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -12,28 +13,22 @@
   align-items: center;
   min-height: var(--touch-target-min);
   padding: var(--space-3) var(--space-2);
-  border-bottom: 2px solid transparent;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-  color: var(--color-text-secondary);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-text);
   font-size: var(--text-base);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard);
 }
 
-.navLinkActive {
-  color: var(--color-text);
-  font-weight: var(--font-weight-bold);
-  border-bottom-color: var(--color-primary);
-}
-
 .navLink:hover {
-  background-color: var(--color-surface-subtle);
-  color: var(--color-text);
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
 }
 
 .navLink:focus-visible {
@@ -41,10 +36,22 @@
   outline-offset: var(--focus-offset);
 }
 
+.navLinkActive {
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
+  font-weight: var(--font-weight-bold);
+  border-bottom-color: var(--color-accent-raspberry-strong);
+}
+
 .navLinkActive:hover,
 .navLinkActive:focus-visible {
-  color: var(--color-text);
-  border-bottom-color: var(--color-primary);
+  background-color: transparent;
+  color: var(--color-accent-raspberry-strong);
+  border-bottom-color: var(--color-accent-raspberry-strong);
+}
+
+.compact .navLink {
+  padding-block: var(--space-1);
 }
 
 @media (min-width: 64rem) {
@@ -54,5 +61,17 @@
 
   .navLink {
     padding-inline: var(--space-3);
+  }
+}
+
+@media (min-width: 80rem) {
+  .compact .navList {
+    gap: var(--space-1);
+  }
+
+  .compact .navLink {
+    min-height: 4rem;
+    padding: var(--space-2);
+    font-size: var(--text-sm);
   }
 }

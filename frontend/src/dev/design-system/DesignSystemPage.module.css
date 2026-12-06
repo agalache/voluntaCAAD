@@ -273,6 +273,54 @@
   background-color: var(--color-gpp-background);
 }
 
+.swatchRaspberry {
+  background-color: var(--color-accent-raspberry);
+}
+
+.swatchRaspberryStrong {
+  background-color: var(--color-accent-raspberry-strong);
+}
+
+.swatchRaspberrySoft {
+  background-color: var(--color-accent-raspberry-soft);
+}
+
+.swatchSage {
+  background-color: var(--color-accent-sage);
+}
+
+.swatchSageStrong {
+  background-color: var(--color-accent-sage-strong);
+}
+
+.swatchSageSoft {
+  background-color: var(--color-accent-sage-soft);
+}
+
+.swatchAmber {
+  background-color: var(--color-accent-amber);
+}
+
+.swatchAmberStrong {
+  background-color: var(--color-accent-amber-strong);
+}
+
+.swatchAmberSoft {
+  background-color: var(--color-accent-amber-soft);
+}
+
+.swatchBlue {
+  background-color: var(--color-accent-blue);
+}
+
+.swatchBlueStrong {
+  background-color: var(--color-accent-blue-strong);
+}
+
+.swatchBlueSoft {
+  background-color: var(--color-accent-blue-soft);
+}
+
 /* Muestras reales de combinaciones y contraste (REV-001) */
 .pairSample {
   display: flex;
@@ -361,6 +409,54 @@
   background-color: var(--color-gpp-background);
   border-color: var(--color-gpp-background);
   color: var(--color-gpp);
+}
+
+.pairSampleAccentPrimary {
+  background-color: var(--color-accent-raspberry-strong);
+  border-color: var(--color-accent-raspberry-strong);
+  color: var(--color-text-inverse);
+}
+
+.pairSampleRaspberryBeige {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-accent-raspberry-strong);
+  color: var(--color-accent-raspberry-strong);
+}
+
+.pairSampleRaspberrySoft {
+  background-color: var(--color-accent-raspberry-soft);
+  border-color: var(--color-accent-raspberry-soft);
+  color: var(--color-accent-raspberry-strong);
+}
+
+.pairSampleSageSoft {
+  background-color: var(--color-accent-sage-soft);
+  border-color: var(--color-accent-sage-soft);
+  color: var(--color-accent-sage-strong);
+}
+
+.pairSampleAmberSoft {
+  background-color: var(--color-accent-amber-soft);
+  border-color: var(--color-accent-amber-soft);
+  color: var(--color-accent-amber-strong);
+}
+
+.pairSampleBlueSoft {
+  background-color: var(--color-accent-blue-soft);
+  border-color: var(--color-accent-blue-soft);
+  color: var(--color-accent-blue-strong);
+}
+
+.pairSampleTextOnHeroPink {
+  background-color: var(--color-accent-raspberry-soft);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.pairSampleSecondaryOnHeroPink {
+  background-color: var(--color-accent-raspberry-soft);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
 }
 
 /* Muestras tipográficas */

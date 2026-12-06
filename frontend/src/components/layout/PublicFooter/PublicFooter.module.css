@@ -1,6 +1,6 @@
 .footer {
   border-top: var(--border-width-default) solid var(--color-border);
-  background-color: var(--color-surface-subtle);
+  background-color: var(--color-surface);
   color: var(--color-text);
 }
 
@@ -51,6 +51,10 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--leading-tight);
   color: var(--color-text);
+}
+
+.brandAccent {
+  color: var(--color-accent-raspberry-strong);
 }
 
 .brandSubtitle {
@@ -112,7 +116,7 @@
 }
 
 .link:hover {
-  color: var(--color-text);
+  color: var(--color-accent-raspberry-strong);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -120,7 +124,7 @@
 .link:focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
-  color: var(--color-text);
+  color: var(--color-accent-raspberry-strong);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

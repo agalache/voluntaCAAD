@@ -184,8 +184,15 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
   })
 
   it('renderiza PublicLayout y la página correspondiente en todas las rutas públicas', () => {
+    const homeHtml = renderRoute('/', false)
+    assert.match(homeHtml, /<header/)
+    assert.match(homeHtml, /<main/)
+    assert.match(homeHtml, /<footer/)
+    assert.match(homeHtml, /<h1[^>]*>Junts podem <span[^>]*>canviar les seves vides<\/span><\/h1>/)
+    assert.doesNotMatch(homeHtml, /Ruta configurada:/)
+    assert.match(homeHtml, /aria-current="page"/)
+
     const expectations: Array<[string, string]> = [
-      ['/', 'Inici'],
       ['/voluntariat', 'Voluntariat'],
       ['/acollides', 'Acollides'],
       ['/socis', 'Fes-te soci'],
@@ -232,8 +239,12 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
   })
 
   it('renderiza las ocho páginas públicas y NotFoundPage en castellano conservando rutas y sin lang="ca" en main', () => {
+    const homeEsHtml = renderRoute('/', false, 'es')
+    assert.match(homeEsHtml, /<h1[^>]*>Juntos podemos <span[^>]*>cambiar sus vidas<\/span><\/h1>/)
+    assert.doesNotMatch(homeEsHtml, /Ruta configurada:/)
+    assert.doesNotMatch(homeEsHtml, /<main[^>]*lang="ca"/)
+
     const esExpectations: Array<[string, string, string]> = [
-      ['/', 'Inicio', 'Página principal pública provisional de VoluntaCAAD.'],
       ['/voluntariat', 'Voluntariado', 'Sección provisional de información sobre voluntariado.'],
       ['/acollides', 'Acogidas', 'Sección provisional sobre casas de acogida.'],
       ['/socis', 'Hazte socio', 'Sección provisional para personas socias y colaboraciones.'],
@@ -308,10 +319,10 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
 
   it('mantiene compatibilidad temporal de /?view=design-system en DEV y la ignora en PRE/PRO', () => {
     const devHtml = renderRoute('/?view=design-system', true)
-    assert.doesNotMatch(devHtml, /<h1[^>]*>Inici<\/h1>/)
+    assert.doesNotMatch(devHtml, /<h1[^>]*>Junts podem <span[^>]*>canviar les seves vides<\/span><\/h1>/)
 
     const prodHtml = renderRoute('/?view=design-system', false)
-    assert.match(prodHtml, /<h1[^>]*>Inici<\/h1>/)
+    assert.match(prodHtml, /<h1[^>]*>Junts podem <span[^>]*>canviar les seves vides<\/span><\/h1>/)
     assert.doesNotMatch(prodHtml, /DEV_DESIGN_SYSTEM_VIEW/)
   })
 

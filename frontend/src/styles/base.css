@@ -2,6 +2,7 @@
 
 html {
   color-scheme: light;
+  scroll-padding-top: calc(var(--public-header-offset) + var(--space-4));
 }
 
 body {

@@ -18,7 +18,7 @@
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   inset-block-start: -100%;
   inset-inline-start: var(--space-4);
   z-index: var(--z-toast);

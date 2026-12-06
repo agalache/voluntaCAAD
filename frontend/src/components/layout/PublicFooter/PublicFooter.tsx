@@ -93,7 +93,15 @@ export function PublicFooter({
             <Link to="/" className={styles.brandLink}>
               <Logo variant="compact" size="md" decorative />
               <span className={styles.brandText}>
-                <span className={styles.brandName}>{brandName}</span>
+                <span className={styles.brandName}>
+                  {brandName === 'VoluntaCAAD' ? (
+                    <>
+                      Volunta<span className={styles.brandAccent}>CAAD</span>
+                    </>
+                  ) : (
+                    brandName
+                  )}
+                </span>
                 <span className={styles.brandSubtitle}>{resolvedBrandSubtitle}</span>
               </span>
             </Link>

@@ -36,6 +36,7 @@ El repositorio excluye explícitamente:
 - Dependencias (`node_modules/`), compilaciones (`dist/`, `build/`) y cachés (`.vite/`, `.eslintcache`).
 - Almacenamiento local de Wrangler y bases de datos SQLite (`.wrangler/`, `*.sqlite*`, `*.db*`).
 - Ficheros de secretos y variables privadas (`.env`, `.env.local`, `.env.*.local`, `.dev.vars`, `.dev.vars.*`, `*.pem`, `*.key`, `*.crt`, `*.p12`, `*.pfx`, `credentials*.json`, `service-account*.json`).
+- Datos locales, capturas de validación y fotografías privadas pendientes de revisión definitiva para publicación (`local-data/`, `frontend/src/assets/images/home/*.webp`).
 - Únicamente se permite versionar los tres ficheros públicos de Vite dentro de `frontend/` y las plantillas `.example`.
 
 ## 5. Comprobaciones previas a cada commit
