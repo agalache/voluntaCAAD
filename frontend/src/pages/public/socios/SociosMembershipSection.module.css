@@ -1,0 +1,134 @@
+.section {
+  background-color: var(--color-accent-amber-soft);
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionHeading h2 {
+  font-size: var(--text-2xl);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.joinCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 4px solid var(--color-accent-amber);
+}
+
+.feeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.feeLabel {
+  margin: 0;
+  color: var(--color-accent-amber-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.feeAmount {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.paymentInfo {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.ctaButton {
+  width: 100%;
+}
+
+.benefitsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.benefitsTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.benefitsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-accent-amber-strong);
+}
+
+@media (min-width: 30rem) {
+  .ctaButton {
+    width: fit-content;
+  }
+}
+
+@media (min-width: 48rem) {
+  .sectionHeading h2 {
+    font-size: calc(var(--text-2xl) + var(--space-1));
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

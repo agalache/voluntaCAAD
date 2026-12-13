@@ -1,0 +1,255 @@
+.section {
+  background-color: var(--color-accent-sage-soft);
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionHeading h2 {
+  font-size: var(--text-2xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.donationCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--space-2);
+  border-top: 4px solid var(--color-accent-sage);
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-sage-soft);
+  color: var(--color-accent-sage-strong);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.highlightBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width-default) solid var(--color-border);
+}
+
+.highlightValue {
+  margin: 0;
+  color: var(--color-accent-sage-strong);
+  font-size: calc(var(--text-2xl) + var(--space-1));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.highlightSubtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-normal);
+}
+
+.cardDescription {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.cardFooter {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+.fullAction {
+  width: 100%;
+}
+
+.bankSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bankPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-accent-sage);
+}
+
+.bankInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bankTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bankBadgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-sage-soft);
+  color: var(--color-accent-sage-strong);
+}
+
+.bankTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.bankDataList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.bankDataItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.bankDataLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.bankDataValue {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ibanValue {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.bankActionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.copyButton {
+  width: 100%;
+}
+
+.copyFeedback {
+  margin: 0;
+  color: var(--color-accent-sage-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.copyError {
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.bankSupportNote {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .sectionHeading h2 {
+    font-size: calc(var(--text-2xl) + var(--space-1));
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .donationCard:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - (var(--space-4) / 2));
+    justify-self: center;
+  }
+
+  .bankPanel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .bankDataList {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .bankActionGroup {
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .copyButton {
+    width: fit-content;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .donationCard:last-child {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+}

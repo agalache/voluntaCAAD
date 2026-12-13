@@ -1,0 +1,267 @@
+section.section {
+  padding-block: var(--space-8);
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionHeading h2 {
+  font-size: var(--text-2xl);
+}
+
+.sectionHeading p {
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.scheduleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.tableCard {
+  width: 100%;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+}
+
+.thSchedule,
+.thDogs,
+.thCats {
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.thSchedule {
+  text-align: left;
+  color: var(--color-text);
+}
+
+.thDogs {
+  text-align: center;
+  color: var(--color-accent-raspberry-strong);
+}
+
+.thCats {
+  text-align: center;
+  color: var(--color-accent-sage-strong);
+}
+
+.thLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.headerIcon {
+  flex-shrink: 0;
+}
+
+.shiftCell {
+  padding: var(--space-3);
+  border-top: var(--border-width-default) solid var(--color-border);
+  background-color: var(--color-surface);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.shiftInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.shiftIcon {
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  color: var(--color-accent-amber-strong);
+}
+
+.shiftText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.shiftName {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.shiftDays {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.hoursCell {
+  padding: var(--space-3);
+  border-top: var(--border-width-default) solid var(--color-border);
+  background-color: var(--color-surface);
+  text-align: center;
+  vertical-align: middle;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-tight);
+}
+
+.noticesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.noticeSummer,
+.noticeHolidays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.noticeSummer {
+  background-color: var(--color-accent-amber-soft);
+}
+
+.noticeHolidays {
+  background-color: var(--color-surface-subtle);
+}
+
+.noticeTitleSummer,
+.noticeTitleNeutral {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.noticeTitleSummer {
+  color: var(--color-accent-amber-strong);
+}
+
+.noticeTitleNeutral {
+  color: var(--color-text);
+}
+
+.noticeIcon {
+  flex-shrink: 0;
+}
+
+.noticeText {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.closingBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-width-default) solid var(--color-border);
+  text-align: left;
+}
+
+.closingIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  color: var(--color-accent-raspberry-strong);
+}
+
+.closingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.closingTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.closingDescription {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 30rem) {
+  .thSchedule,
+  .thDogs,
+  .thCats {
+    font-size: var(--text-base);
+  }
+
+  .thLabel {
+    gap: var(--space-2);
+  }
+
+  .shiftInfo {
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .shiftIcon {
+    margin-top: 0;
+  }
+
+  .shiftName {
+    font-size: var(--text-base);
+  }
+
+  .shiftDays {
+    font-size: var(--text-sm);
+  }
+
+  .hoursCell {
+    font-size: var(--text-base);
+  }
+}
+
+@media (min-width: 48rem) {
+  .sectionHeading h2 {
+    font-size: calc(var(--text-2xl) + var(--space-1));
+  }
+
+  .noticesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}

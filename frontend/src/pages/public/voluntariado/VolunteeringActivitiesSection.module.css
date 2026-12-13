@@ -1,0 +1,103 @@
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.sectionHeading h2 {
+  font-size: var(--text-3xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.activityCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--activity-accent-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.toneRaspberry {
+  --activity-accent-soft: var(--color-accent-raspberry-soft);
+  --activity-accent-strong: var(--color-accent-raspberry-strong);
+}
+
+.toneSage {
+  --activity-accent-soft: var(--color-accent-sage-soft);
+  --activity-accent-strong: var(--color-accent-sage-strong);
+}
+
+.toneAmber {
+  --activity-accent-soft: var(--color-accent-amber-soft);
+  --activity-accent-strong: var(--color-accent-amber-strong);
+}
+
+.toneBlue {
+  --activity-accent-soft: var(--color-accent-blue-soft);
+  --activity-accent-strong: var(--color-accent-blue-strong);
+}
+
+.mediaFrame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.institutionalFallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, var(--color-surface), var(--color-surface-subtle));
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--activity-accent-strong);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.cardDescription {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -37,8 +37,14 @@
     "information": "Información",
     "donations": "Donaciones",
     "officialChannels": "Canales oficiales",
-    "provisionalDescription": "Espacio de coordinación del voluntariado y difusión de acogidas y adopciones (texto provisional pendiente de validación institucional).",
-    "copyright": "© {{year}} VoluntaCAAD"
+    "description": "Asociación de voluntariado comprometida con el bienestar de los animales del CAAD Penedès-Garraf.",
+    "copyright": "© {{year}} VoluntaCAAD",
+    "social": {
+      "groupLabel": "Redes sociales de VoluntaCAAD",
+      "instagram": "Instagram de VoluntaCAAD (se abre en una pestaña nueva)",
+      "facebook": "Facebook de VoluntaCAAD (se abre en una pestaña nueva)",
+      "whatsapp": "WhatsApp de VoluntaCAAD (se abre en una pestaña nueva)"
+    }
   },
   "pages": {
     "provisional": {
@@ -88,34 +94,613 @@
       }
     },
     "volunteering": {
-      "description": "Sección provisional de información sobre voluntariado.",
-      "body": "Espacio reservado para explicar cómo colaborar como persona voluntaria en futuras tareas."
+      "hero": {
+        "eyebrow": "Hazte voluntario",
+        "titleStart": "Tu tiempo,",
+        "titleAccent": "su felicidad",
+        "description": "Un paseo, una caricia, un rato de juego. Los pequeños gestos pueden transformar el día a día de los animales que esperan una familia. Únete a nosotros y forma parte del cambio.",
+        "primaryCta": "Quiero ser voluntario",
+        "secondaryCta": "Descubre cómo ayudar",
+        "imageAlt": "Pocho, un perro del CAAD, acompañado durante una actividad de voluntariado."
+      },
+      "activities": {
+        "title": "Hay muchas formas de ayudar",
+        "subtitle": "Encuentra la actividad que mejor encaja contigo.",
+        "items": {
+          "walks": {
+            "title": "Paseo de perros",
+            "description": "Ayúdales a descubrir el mundo fuera de las jaulas, hacer ejercicio y disfrutar de compañía.",
+            "imageAlt": "Dos perros del CAAD paseando con correa por una zona verde."
+          },
+          "cats": {
+            "title": "Socialización de gatos",
+            "description": "Comparte momentos de juego, afecto y tranquilidad que les ayuden a ganar confianza.",
+            "imageAlt": "Una voluntaria compartiendo un momento de afecto y socialización con dos gatos del CAAD."
+          },
+          "fairs": {
+            "title": "Ferias y eventos",
+            "description": "Participa en actividades para dar visibilidad a los animales y fomentar la adopción responsable.",
+            "imageAlt": "Una voluntaria con un perro del CAAD junto a una carpa informativa en una feria de adopción."
+          },
+          "outreach": {
+            "title": "Redes sociales y difusión",
+            "description": "Crea fotos, vídeos y contenidos que ayuden a los animales a encontrar a su familia.",
+            "imageAlt": "Fotografías de tres perros del CAAD tomadas para su difusión de adopción."
+          }
+        }
+      },
+      "requirements": {
+        "title": "¿Qué necesitas para empezar?",
+        "items": {
+          "age": {
+            "title": "18 años",
+            "description": "Ser mayor de edad."
+          },
+          "membership": {
+            "title": "20 € / año",
+            "description": "Ser socio de la asociación."
+          },
+          "training": {
+            "title": "Formación",
+            "description": "Según la actividad."
+          },
+          "commitment": {
+            "title": "Compromiso",
+            "description": "Respetar las normas."
+          }
+        },
+        "closing": "No necesitas tener experiencia previa. Te acompañaremos durante el proceso de incorporación."
+      },
+      "onboarding": {
+        "title": "Cómo hacerte voluntario",
+        "subtitle": "Sigue estos pasos y comienza tu aventura con nosotros.",
+        "steps": {
+          "form": {
+            "title": "Rellena el formulario",
+            "description": "Envíanos tus datos e indícanos cómo te gustaría colaborar.",
+            "cta": "Formulario de inscripción"
+          },
+          "fee": {
+            "title": "Abona la cuota anual",
+            "description": "Realiza una transferencia de {{amount}} o más si deseas hacer una aportación adicional.",
+            "beneficiaryLabel": "Beneficiario:",
+            "ibanLabel": "IBAN:",
+            "conceptLabel": "Concepto:",
+            "conceptValue": "Tu DNI y nombre completo.",
+            "copyCta": "Copiar IBAN",
+            "copiedFeedback": "IBAN copiado al portapapeles",
+            "copyErrorFeedback": "No se ha podido copiar automáticamente. Puedes seleccionar y copiar el IBAN manualmente."
+          },
+          "receipt": {
+            "title": "Envía el justificante",
+            "description": "Envía el justificante bancario a nuestro correo electrónico."
+          },
+          "training": {
+            "title": "Asiste a la formación",
+            "description": "Recibirás la convocatoria por correo electrónico. Confirma tu asistencia y firma la documentación del voluntariado.",
+            "cta": "Consulta la próxima formación"
+          },
+          "start": {
+            "title": "Empieza a colaborar",
+            "description": "Una vez completados los requisitos de tu actividad, podrás empezar a participar con nosotros.",
+            "welcome": "¡Bienvenido al voluntariado!"
+          }
+        }
+      },
+      "training": {
+        "eyebrow": "Te acompañamos",
+        "title": "Aprende con nosotros",
+        "description": "En la formación inicial conocerás el funcionamiento del centro, las normas de seguridad y cómo relacionarte con los animales.",
+        "checks": {
+          "initial": "Formación inicial para paseadores de perros y visitantes de gatos.",
+          "accompaniedWalk": "Primer paseo acompañado por un voluntario con experiencia."
+        },
+        "card": {
+          "heading": "Próxima formación",
+          "pending": "Pendiente de confirmar",
+          "note": "Inscríbete y te informaremos de la próxima convocatoria.",
+          "cta": "Quiero inscribirme"
+        }
+      },
+      "schedule": {
+        "title": "¿Cuándo puedes venir?",
+        "subtitle": "Organizamos las actividades según tu disponibilidad y las plazas del centro.",
+        "table": {
+          "colSchedule": "Horario",
+          "colDogs": "Perros",
+          "colCats": "Gatos",
+          "morning": {
+            "name": "Mañanas",
+            "days": "Lunes a domingo"
+          },
+          "afternoon": {
+            "name": "Tardes",
+            "days": "Lunes a viernes"
+          }
+        },
+        "notices": {
+          "summer": {
+            "title": "Horario de verano",
+            "description": "Solo por las mañanas, de 8 a 12 h, para evitar las horas de más calor."
+          },
+          "holidays": {
+            "title": "Días festivos",
+            "description": "El centro está cerrado al voluntariado durante los días festivos."
+          }
+        },
+        "closing": {
+          "title": "Tú decides cuándo colaborar",
+          "description": "No hay un mínimo obligatorio de días. Cada semana podrás indicar tu disponibilidad y organizaremos el calendario según las plazas disponibles."
+        }
+      },
+      "gpp": {
+        "eyebrow": "Una oportunidad para todos",
+        "title": "Perros potencialmente preciosos",
+        "lead": "Los perros clasificados como PPP también necesitan pasear, jugar y recibir cariño.",
+        "requirements": "Con la licencia correspondiente y la autorización del centro, podrás ayudar a estos animales a disfrutar de más momentos fuera de las jaulas.",
+        "support": "Te ayudamos a conocer los pasos para obtener la licencia.",
+        "cta": "Infórmate sobre la licencia",
+        "imageAlt": "Melow durante un paseo."
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "subtitle": "Resolvemos tus dudas antes de empezar.",
+        "items": {
+          "minimumDays": {
+            "question": "¿Tengo que venir un mínimo de días a la semana?",
+            "answer": "No. Puedes colaborar según tu disponibilidad, respetando los compromisos que hayas adquirido."
+          },
+          "experience": {
+            "question": "¿Necesito tener experiencia con animales?",
+            "answer": "No. Recibirás la formación necesaria y, si vas a pasear perros, realizarás tu primer paseo con un voluntario experimentado."
+          },
+          "companions": {
+            "question": "¿Puedo venir con una persona que no sea voluntaria?",
+            "answer": "Las actividades están reservadas a personas autorizadas. Consulta con nosotros las condiciones para posibles acompañantes.",
+            "linkLabel": "Contacta con nosotros"
+          },
+          "annualRenewal": {
+            "question": "¿Tengo que renovar la cuota cada año?",
+            "answer": "Sí. La cuota anual de socio es de {{amount}} y corresponde al año natural."
+          },
+          "withoutWalkingDogs": {
+            "question": "¿Puedo colaborar sin pasear perros?",
+            "answer": "Sí. También puedes participar en la socialización de gatos, ferias, eventos y difusión en redes sociales."
+          },
+          "gppLicense": {
+            "question": "¿Necesito una licencia PPP para ser voluntario?",
+            "answer": "No. Solo necesitas esta licencia si quieres pasear perros clasificados como PPP, además de la autorización del centro."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "El cambio empieza contigo",
+        "description": "Te esperamos. Juntos podemos hacer que cada día sea un poco mejor para los animales.",
+        "primaryCta": "Quiero ser voluntario",
+        "secondaryLink": "¿Tienes dudas? Contacta con nosotros"
+      }
     },
     "foster": {
-      "description": "Sección provisional sobre casas de acogida.",
-      "body": "Espacio reservado para la información general sobre acogidas temporales."
+      "hero": {
+        "eyebrow": "Casas de acogida",
+        "titleStart": "Un hogar temporal,",
+        "titleAccent": "una nueva oportunidad",
+        "description": "Abre las puertas de tu hogar a un perro o un gato que necesita descansar, recuperarse y sentirse querido mientras espera a su familia definitiva.",
+        "primaryCta": "Quiero acoger",
+        "secondaryCta": "Descubre cómo funciona",
+        "imageAlt": "Un perro descansando en su cama en un hogar."
+      },
+      "meaning": {
+        "title": "¿Qué significa acoger?",
+        "subtitle": "Ofrecer un hogar temporal puede transformar la vida de un animal.",
+        "cards": {
+          "safeHome": {
+            "title": "Un hogar seguro",
+            "description": "Especialmente para animales mayores, enfermos o con necesidades especiales."
+          },
+          "duration": {
+            "title": "De 1 a 6 meses",
+            "description": "Una estancia temporal para facilitar la recuperación y la adaptación."
+          },
+          "support": {
+            "title": "Con el apoyo del CAAD",
+            "description": "El centro te acompaña y proporciona la atención veterinaria necesaria."
+          }
+        }
+      },
+      "process": {
+        "title": "Cómo convertirte en casa de acogida",
+        "steps": {
+          "form": {
+            "title": "Rellena el formulario",
+            "description": "Cuéntale al CAAD cómo es tu hogar y tu disponibilidad."
+          },
+          "visit": {
+            "title": "Conoce a los animales",
+            "description": "El CAAD contactará contigo para organizar una visita y encontrar al animal más compatible con tu familia."
+          },
+          "home": {
+            "title": "Dale un hogar",
+            "description": "Firma el contrato de acogida y comienza esta nueva etapa."
+          }
+        },
+        "requirementsNote": "Debes ser mayor de edad y poder desplazarte al CAAD para el seguimiento veterinario.",
+        "cta": "Formulario de acogida"
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "subtitle": "Todo lo que necesitas saber antes de acoger.",
+        "items": {
+          "expenses": {
+            "question": "¿Quién asume los gastos?",
+            "answer": "El CAAD se hace cargo de los gastos del animal durante la acogida, conforme a las condiciones del centro."
+          },
+          "veterinaryFollowUp": {
+            "question": "¿Dónde se realiza el seguimiento veterinario?",
+            "answer": "En las instalaciones del CAAD. Si acudes a otro veterinario por tu cuenta, deberás asumir el coste."
+          },
+          "veterinaryEmergency": {
+            "question": "¿Qué sucede si hay una urgencia veterinaria?",
+            "answer": "Sigue las indicaciones del CAAD sobre el servicio de urgencias."
+          },
+          "otherPets": {
+            "question": "¿Puedo acoger si tengo otros animales?",
+            "answer": "Sí. Antes de formalizar la acogida se valorará la compatibilidad con los animales de tu hogar."
+          },
+          "youngChildren": {
+            "question": "¿Y si tengo hijos pequeños?",
+            "answer": "Toda la familia debe participar en el proceso y conocer las responsabilidades que implica acoger."
+          },
+          "gppDogs": {
+            "question": "¿Puedo acoger a un perro clasificado como PPP?",
+            "answer": "Sí, con la licencia correspondiente. El CAAD te facilitará la documentación del animal necesaria para tramitarla."
+          },
+          "chosenAnimal": {
+            "question": "¿Tengo que tener un animal elegido?",
+            "answer": "No. El CAAD puede orientarte y proponerte animales compatibles con tu situación familiar."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "Tu hogar puede cambiar una vida",
+        "description": "Dale la oportunidad de volver a sentirse en casa.",
+        "primaryCta": "Quiero ser casa de acogida",
+        "secondaryLink": "¿Tienes dudas? Contacta con nosotros"
+      }
     },
     "membership": {
-      "description": "Sección provisional para personas socias y colaboraciones.",
-      "body": "Espacio reservado para información sobre altas de socios y modalidades de apoyo."
+      "hero": {
+        "eyebrow": "Socios y donaciones",
+        "titleStart": "Tu ayuda",
+        "titleAccent": "marca la diferencia",
+        "description": "Hazte socio de VoluntaCAAD y ayúdanos a mejorar la vida de los animales. No es necesario ser voluntario para formar parte del cambio.",
+        "joinCta": "Hazte socio",
+        "donateCta": "Haz una donación",
+        "imageAlt": "Lunety, un perro del CAAD, durante un paseo."
+      },
+      "impact": {
+        "title": "¿A qué destinamos tu ayuda?",
+        "description": "Las cuotas de los socios y las donaciones nos permiten atender necesidades de los animales que requieren recursos adicionales. Con tu ayuda podemos ofrecerles una mejor calidad de vida y nuevas oportunidades.",
+        "veterinary": {
+          "title": "Atención veterinaria",
+          "description": "Contribuimos a financiar visitas veterinarias e intervenciones que el CAAD no puede asumir con sus propios recursos."
+        },
+        "boarding": {
+          "title": "Residencias caninas",
+          "description": "Facilitamos la estancia en residencias caninas de perros con miedos, inseguridades o dificultades de adaptación, ofreciéndoles un entorno más adecuado mientras esperan una familia."
+        },
+        "closing": "Cada aportación, por pequeña que sea, puede marcar la diferencia."
+      },
+      "join": {
+        "title": "Hazte socio de VoluntaCAAD",
+        "feeLabel": "Cuota anual",
+        "paymentInfo": "La cuota se abona mediante transferencia bancaria.",
+        "cta": "Hazte socio",
+        "meaningTitle": "¿Qué significa ser socio?",
+        "benefits": {
+          "continuity": "Apoyar la continuidad de la asociación.",
+          "welfare": "Contribuir al bienestar de los animales.",
+          "community": "Formar parte de nuestra comunidad.",
+          "volunteering": "Poder incorporarte al voluntariado, cumpliendo los requisitos de la actividad."
+        }
+      },
+      "donations": {
+        "title": "Cada aportación cuenta",
+        "description": "Puedes ayudarnos con una aportación puntual o colaborando de manera periódica. Cualquier persona puede hacer una donación, sin necesidad de ser socio ni voluntario.",
+        "transfer": {
+          "title": "Transferencia bancaria",
+          "highlight": "Importe libre",
+          "subtitle": "Puntual o periódica",
+          "description": "Elige cuánto y cuándo quieres aportar. Cualquier cantidad nos ayuda a continuar nuestra labor.",
+          "cta": "Ver datos bancarios"
+        },
+        "teaming": {
+          "title": "Teaming",
+          "highlight": "{{amount}}",
+          "subtitle": "Al mes",
+          "description": "Únete a nuestro grupo y colabora con una pequeña aportación mensual. Entre todos podemos conseguir grandes cosas.",
+          "cta": "Colabora en Teaming"
+        },
+        "contribee": {
+          "title": "Contribee",
+          "highlight": "Desde {{amount}}",
+          "subtitle": "Al mes o aportación libre",
+          "description": "Apoya nuestra labor con una aportación periódica o realiza una donación puntual cuando lo desees.",
+          "cta": "Colabora en Contribee"
+        },
+        "bankDetails": {
+          "title": "Datos bancarios",
+          "holderLabel": "Titular:",
+          "ibanLabel": "IBAN:",
+          "copyCta": "Copiar IBAN",
+          "copiedFeedback": "IBAN copiado al portapapeles",
+          "copyErrorFeedback": "No se ha podido copiar automáticamente. Puedes seleccionar y copiar el IBAN manualmente.",
+          "supportNote": "Las donaciones voluntarias son independientes de la cuota anual de socio."
+        }
+      },
+      "materials": {
+        "title": "También puedes ayudar con materiales",
+        "description": "Consulta las necesidades actuales antes de llevar una donación.",
+        "consultCta": "Consultar necesidades actuales",
+        "categories": {
+          "blankets": "Mantas",
+          "food": "Alimentos",
+          "toys": "Juguetes",
+          "other": "Otros materiales"
+        },
+        "dropoffTitle": "Puntos de recogida",
+        "directionsCta": "Cómo llegar",
+        "dropoff": {
+          "caad": {
+            "name": "CAAD Penedès-Garraf",
+            "location": "Entrega en el centro"
+          },
+          "baixMar": {
+            "name": "Institut Baix Mar",
+            "location": "Vilanova i la Geltrú"
+          }
+        }
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": {
+          "volunteerRequired": {
+            "question": "¿Tengo que ser voluntario para ser socio?",
+            "answer": "No. Puedes apoyar económicamente a la asociación sin participar en actividades de voluntariado."
+          },
+          "annualFee": {
+            "question": "¿Cuál es la cuota anual?",
+            "answer": "La cuota anual es de {{amount}}."
+          },
+          "renewalDate": {
+            "question": "¿Cuándo tengo que renovar la cuota?",
+            "answer": "Si ya eres socio, debes renovar la cuota antes del 1 de febrero de cada año."
+          },
+          "donateWithoutMembership": {
+            "question": "¿Puedo hacer una donación sin ser socio?",
+            "answer": "Sí. Puedes realizar donaciones económicas o materiales sin necesidad de ser socio."
+          },
+          "becomeVolunteer": {
+            "question": "¿Cómo puedo hacerme voluntario?",
+            "answer": "Debes ser socio y cumplir los requisitos de incorporación de la actividad correspondiente.",
+            "linkLabel": "Consulta la página de voluntariado"
+          }
+        }
+      },
+      "contactBand": {
+        "title": "¿Tienes alguna duda?",
+        "description": "Estamos aquí para ayudarte.",
+        "cta": "Contacta con nosotros"
+      }
     },
     "adoptions": {
-      "description": "Sección provisional sobre el proceso de adopción.",
-      "body": "Espacio reservado para información general sobre adopciones responsables."
+      "hero": {
+        "eyebrow": "Adopción responsable",
+        "titleStart": "Su próxima etapa,",
+        "titleAccent": "en familia",
+        "description": "Da una nueva oportunidad a los perros y gatos del CAAD Penedès-Garraf que esperan un hogar definitivo.",
+        "primaryCta": "Conoce a los animales",
+        "secondaryCta": "Cómo funciona la adopción",
+        "imageAlt": "Una familia adoptante acariciando a un perro del CAAD Penedès-Garraf."
+      },
+      "responsibility": {
+        "title": "Adoptar es un compromiso para toda la vida",
+        "cards": {
+          "time": {
+            "title": "Tiempo y dedicación",
+            "description": "Paseos, cuidados y compañía cada día."
+          },
+          "family": {
+            "title": "Toda la familia",
+            "description": "Una decisión compartida por todos."
+          },
+          "health": {
+            "title": "Salud y bienestar",
+            "description": "Alimentación y gastos veterinarios."
+          }
+        }
+      },
+      "adaptation": {
+        "title": "Cada animal necesita su tiempo",
+        "subtitle": "La regla orientativa del 3-3-3",
+        "stages": {
+          "days": {
+            "unit": "días",
+            "description": "Para relajarse"
+          },
+          "weeks": {
+            "unit": "semanas",
+            "description": "Para conocer la rutina"
+          },
+          "months": {
+            "unit": "meses",
+            "description": "Para sentirse en casa"
+          }
+        },
+        "note": {
+          "title": "Paciencia, espacio y cariño.",
+          "description": "Cada animal tiene su propio ritmo."
+        }
+      },
+      "process": {
+        "title": "Cómo adoptar",
+        "steps": {
+          "form": {
+            "title": "Rellena el formulario",
+            "description": "Explica al CAAD tu situación y qué animal buscas."
+          },
+          "visit": {
+            "title": "Conoce a los animales",
+            "description": "El equipo del CAAD organizará una visita y valorará la compatibilidad."
+          },
+          "adoption": {
+            "title": "Formaliza la adopción",
+            "description": "Firma el contrato, abona la tasa y prepara su llegada."
+          }
+        },
+        "note": "Es necesario ser mayor de edad. Las adopciones se tramitan directamente con el CAAD.",
+        "cta": "Cuestionario de preadopción"
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "subtitle": "Resolvemos tus dudas antes de adoptar.",
+        "items": {
+          "cost": {
+            "question": "¿Cuánto cuesta adoptar?",
+            "answer": "La tasa depende de los precios públicos vigentes. Consulta las condiciones oficiales del CAAD."
+          },
+          "feeIncludes": {
+            "question": "¿Qué incluye la tasa de adopción?",
+            "answer": "Consulta los servicios veterinarios y de identificación incluidos en las condiciones oficiales de adopción."
+          },
+          "otherPets": {
+            "question": "¿Y si tengo otros animales en casa?",
+            "answer": "El CAAD valorará la compatibilidad antes de formalizar la adopción."
+          },
+          "youngChildren": {
+            "question": "¿Puedo adoptar si tengo hijos pequeños?",
+            "answer": "Sí. Es importante que toda la familia participe en el proceso y se valore la convivencia."
+          },
+          "gppRequirements": {
+            "question": "¿Qué necesito para adoptar un PPP?",
+            "answer": "Deberás disponer de la licencia correspondiente y cumplir los requisitos exigidos."
+          },
+          "distance": {
+            "question": "¿Puedo adoptar si vivo lejos del CAAD?",
+            "answer": "Consulta con el centro las posibilidades y condiciones de adopción y traslado."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "Abre las puertas de tu hogar",
+        "description": "Una nueva vida puede empezar contigo.",
+        "primaryCta": "Animales en adopción",
+        "secondaryLink": "¿Tienes dudas? Escríbenos"
+      }
     },
     "documents": {
-      "description": "Sección provisional de documentación pública.",
-      "body": "Espacio reservado para formularios y documentos públicos descargables."
+      "header": {
+        "title": "Documentos de la asociación",
+        "subtitle": "Transparencia, información y documentación en un único espacio."
+      },
+      "list": {
+        "intro": "Los documentos estarán disponibles a medida que se publiquen.",
+        "comingSoon": "Próximamente",
+        "download": "Descargar"
+      },
+      "items": {
+        "statutes": {
+          "title": "Estatutos de VoluntaCAAD",
+          "description": "Organización y normas estatutarias de la asociación."
+        },
+        "internalRegulations": {
+          "title": "Reglamento de régimen interno",
+          "description": "Normas y procedimientos de funcionamiento."
+        },
+        "volunteeringAgreement": {
+          "title": "Acuerdo de voluntariado",
+          "description": "Documentación para la incorporación al voluntariado."
+        },
+        "otherDocuments": {
+          "title": "Otros documentos de interés",
+          "description": "Protocolos, instrucciones e información de la asociación."
+        }
+      },
+      "contactBand": {
+        "title": "¿Necesitas más información?",
+        "description": "Escríbenos y resolveremos tus dudas sobre la documentación.",
+        "cta": "Contacta con nosotros"
+      }
     },
     "contact": {
-      "description": "Sección provisional de contacto público.",
-      "body": "Espacio reservado para las vías de contacto de la plataforma."
+      "header": {
+        "title": "¿Hablamos?",
+        "subtitle": "Estamos aquí para resolver tus dudas y ayudarte a encontrar tu manera de colaborar."
+      },
+      "form": {
+        "title": "Envíanos un mensaje",
+        "pendingNoticeTitle": "Formulario pendiente de activación",
+        "pendingNoticeDescription": "El envío directo desde este formulario se activará cuando estén disponibles el servicio de recepción y la información definitiva de privacidad.",
+        "nameLabel": "Nombre",
+        "namePlaceholder": "Tu nombre",
+        "emailLabel": "Correo electrónico",
+        "emailPlaceholder": "nombre@ejemplo.es",
+        "reasonLabel": "Motivo de la consulta",
+        "reasonPlaceholder": "Selecciona un motivo",
+        "reasons": {
+          "volunteering": "Voluntariado",
+          "membership": "Socios y donaciones",
+          "foster": "Acogidas",
+          "adoptions": "Adopciones",
+          "other": "Otras consultas"
+        },
+        "messageLabel": "Mensaje",
+        "messagePlaceholder": "Cuéntanos en qué podemos ayudarte",
+        "messageCounter": "{{count}} / {{max}}",
+        "privacyNotice": "La política de privacidad definitiva se incorporará antes de activar el envío del formulario.",
+        "privacyCheckbox": "He leído y acepto la política de privacidad",
+        "submitCta": "Enviar mensaje"
+      },
+      "channels": {
+        "title": "Contacta con nosotros",
+        "whatsapp": {
+          "title": "WhatsApp",
+          "cta": "Escríbenos"
+        },
+        "email": {
+          "title": "Correo electrónico",
+          "cta": "Envíanos un correo"
+        },
+        "followTitle": "Síguenos"
+      },
+      "social": {
+        "title": "Síguenos",
+        "subtitle": "Conoce a los animales, nuestras actividades y sus historias.",
+        "instagramName": "Instagram",
+        "facebookName": "Facebook"
+      },
+      "location": {
+        "title": "Dónde colaboramos",
+        "centerName": "CAAD Penedès-Garraf",
+        "centerDescription": "Centro de acogida de animales de compañía.",
+        "directionsCta": "Cómo llegar",
+        "note": "VoluntaCAAD es una asociación de voluntariado independiente que colabora con el CAAD."
+      }
     }
   },
   "auth": {
     "login": {
-      "description": "Acceso provisional al área privada de VoluntaCAAD.",
-      "body": "Espacio reservado para la futura autenticación real con Google OAuth en fases posteriores."
+      "title": "Área privada",
+      "badge": "Próximamente",
+      "lead": "Estamos preparando un espacio exclusivo para las personas socias de VoluntaCAAD.",
+      "featuresTitle": "Futuras funcionalidades:",
+      "features": {
+        "profile": "Gestionar tu perfil.",
+        "animals": "Conocer a los animales del CAAD.",
+        "volunteering": "Organizar las actividades de voluntariado."
+      },
+      "closing": "Estamos trabajando para ofrecerte una experiencia más sencilla y accesible.",
+      "backHomeCta": "Volver al inicio"
     }
   },
   "notFound": {

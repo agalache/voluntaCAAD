@@ -1,6 +1,15 @@
-import { PUBLIC_PAGES_CONTENT } from './publicPagesContent'
-import { ProvisionalPageView } from './ProvisionalPageView'
+import { ContactChannelsSection } from './contacto/ContactChannelsSection'
+import { ContactHeaderSection } from './contacto/ContactHeaderSection'
+import { ContactLocationSection } from './contacto/ContactLocationSection'
+import { ContactSocialSection } from './contacto/ContactSocialSection'
 
 export function ContactPage() {
-  return <ProvisionalPageView content={PUBLIC_PAGES_CONTENT.contact} />
+  return (
+    <>
+      <ContactHeaderSection />
+      <ContactChannelsSection />
+      <ContactSocialSection />
+      <ContactLocationSection />
+    </>
+  )
 }

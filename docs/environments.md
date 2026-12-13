@@ -35,7 +35,7 @@ El frontend utiliza los modos de Vite con ficheros públicos de entorno (sin sec
 - `frontend/.env.staging` (modo `staging`)
 - `frontend/.env.production` (modo `production`)
 
-La comunicación entre frontend y backend se plantea mediante la ruta relativa `/api` (`VITE_API_BASE_URL=/api`), evitando acoplar URLs absolutas en el código compilado. Las herramientas de diagnóstico y catálogo visual (`/dev/diagnostics`, `/dev/design-system`) y las fotografías locales provisionales del Hero (`frontend/src/assets/images/home/*.webp`, excluidas de Git en `.gitignore`) se cargan únicamente en `DEV` y quedan excluidas de los artefactos `PRE` y `PRO` (en `PRE`/`PRO` y en clones limpios sin fotos locales se renderiza automáticamente el bloque institucional con logotipo).
+La comunicación entre frontend y backend se plantea mediante la ruta relativa `/api` (`VITE_API_BASE_URL=/api`), evitando acoplar URLs absolutas en el código compilado. Las herramientas de diagnóstico y catálogo visual (`/dev/diagnostics`, `/dev/design-system`) se cargan únicamente en `DEV` y quedan excluidas de los artefactos `PRE` y `PRO`. Las `10` fotografías públicas autorizadas (`25` archivos WebP en `frontend/src/assets/images/`) están habilitadas en `DEV`, `PRE` y `PRO` (manteniendo fallback institucional si faltan en un clon).
 
 ## 3. Variables de entorno
 
@@ -83,3 +83,12 @@ Antes del primer despliegue será necesario crear en la cuenta de Cloudflare:
 3. Cargar los secretos de cada entorno mediante `wrangler secret put --env <entorno>`.
 4. Configurar las rutas o dominios personalizados y revisar `workers_dev` / `preview_urls` según la política de acceso deseada.
 5. Compilar y verificar el frontend en el modo objetivo (`npm run build:pre` o `npm run build:pro`) y ejecutar `npm run typecheck`, `npm run typecheck:backend` y `npm run lint`.
+
+## 8. Despliegue estático actual de la web pública (Cloudflare Pages)
+
+Para la presentación inicial a la junta, la web pública se despliega **exclusivamente como SPA estática** en Cloudflare Pages (sin Worker, sin D1 y sin Pages Functions):
+
+- **Parámetros de build:** Root directory `/`, `NODE_VERSION=24`, build command `npm run build:pre` (`PRE`) o `npm run build:pro` (`PRO`), output directory `frontend/dist`.
+- **Fallback SPA:** nativo de Cloudflare Pages (sin `404.html` ni `_redirects`).
+- **Cabeceras e indexación:** `frontend/public/_headers` aplica `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, CSP estricta (sin `unsafe-eval` ni `unsafe-inline`), `X-Robots-Tag: noindex, nofollow, noarchive` y caché inmutable solo en `/assets/*`; `frontend/public/robots.txt` desaconseja el rastreo.
+- **Control de acceso y verificaciones post-despliegue:** proteger `PRE` y `PRO` (dominio principal y `*.pages.dev`) con **Cloudflare Access**, mantener desactivados Web Analytics automático y Rocket Loader, y verificar cabeceras HTTP reales y rutas directas tras publicar.

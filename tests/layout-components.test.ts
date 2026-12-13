@@ -307,7 +307,7 @@ function renderWithRouter(
     )
   })
 
-  it('PublicFooter renderiza identidad, Col·labora, Informació, copyright dinámico y sin enlaces rotos ni externos no confirmados', () => {
+  it('PublicFooter renderiza identidad, redes oficiales accesibles y seguras, Col·labora, Informació y copyright dinámico', () => {
     const { PublicFooter } = layoutComponents
     const currentYear = new Date().getFullYear()
 
@@ -318,6 +318,11 @@ function renderWithRouter(
     assert.match(html, /Volunta<span class="brandAccent">CAAD<\/span>/)
     assert.ok(html.replace(/<[^>]+>/g, '').includes('VoluntaCAAD'))
     assert.match(html, /Associació de voluntaris · Penedès i Garraf/)
+    assert.match(
+      html,
+      /Associació de voluntariat compromesa amb el benestar dels animals del CAAD Penedès-Garraf\./,
+    )
+    assert.doesNotMatch(html, /pendent de validació institucional/i)
 
     const footerCss = readFileSync(
       join(
@@ -344,7 +349,7 @@ function renderWithRouter(
     assert.match(html, /<nav aria-label="Informació"/)
     assert.match(html, /<a[^>]*href="\/voluntariat"[^>]*>Voluntariat<\/a>/)
     assert.match(html, /<a[^>]*href="\/socis"[^>]*>Fes-te soci<\/a>/)
-    assert.match(html, /<a[^>]*href="\/socis"[^>]*>Donacions<\/a>/)
+    assert.match(html, /<a[^>]*href="\/socis#donacions"[^>]*>Donacions<\/a>/)
     assert.match(html, /<a[^>]*href="\/acollides"[^>]*>Acollides<\/a>/)
     assert.match(html, /<a[^>]*href="\/adopcions"[^>]*>Adopcions<\/a>/)
     assert.match(html, /<a[^>]*href="\/contacte"[^>]*>Contacte<\/a>/)
@@ -352,9 +357,31 @@ function renderWithRouter(
     assert.match(html, /<a[^>]*href="\/login"[^>]*>Àrea privada<\/a>/)
     assert.ok(html.includes(`© ${currentYear} VoluntaCAAD`))
     assert.doesNotMatch(html, /href="#"/)
-    assert.doesNotMatch(html, /href="https?:\/\//)
     assert.doesNotMatch(html, /Canals oficials/)
     assert.doesNotMatch(html, /Informació legal/)
+
+    assert.match(html, /<ul[^>]*aria-label="Xarxes socials de VoluntaCAAD"/)
+    assert.match(
+      html,
+      /<a href="https:\/\/instagram\.com\/voluntacaad\/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de VoluntaCAAD \(s&#x27;obre en una pestanya nova\)"/,
+    )
+    assert.match(
+      html,
+      /<a href="https:\/\/www\.facebook\.com\/voluntacaadpenedesgarraf" target="_blank" rel="noopener noreferrer" aria-label="Facebook de VoluntaCAAD \(s&#x27;obre en una pestanya nova\)"/,
+    )
+    assert.match(
+      html,
+      /<a href="https:\/\/wa\.me\/34623737360" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de VoluntaCAAD \(s&#x27;obre en una pestanya nova\)"/,
+    )
+
+    const withoutSocialHtml = renderWithRouter(
+      '/',
+      React.createElement(PublicFooter, {
+        socialChannels: { instagram: null, facebook: '', whatsapp: '   ' },
+      }),
+    )
+    assert.doesNotMatch(withoutSocialHtml, /Xarxes socials de VoluntaCAAD/)
+    assert.doesNotMatch(withoutSocialHtml, /href="https?:\/\//)
 
     const withExternalHtml = renderWithRouter(
       '/',
@@ -362,6 +389,7 @@ function renderWithRouter(
         socialLinks: [{ label: 'Instagram oficial', href: 'https://example.org/caad' }],
       }),
     )
+    assert.match(withExternalHtml, /<h2 class="socialTitle">Canals oficials<\/h2>/)
     assert.match(withExternalHtml, /rel="noopener noreferrer"/)
     assert.match(withExternalHtml, /href="https:\/\/example\.org\/caad"/)
   })
@@ -420,11 +448,20 @@ function renderWithRouter(
 
     const footerEsHtml = renderWithRouter('/', React.createElement(PublicFooter, null), 'es')
     assert.match(footerEsHtml, /Asociación de voluntarios · Penedès i Garraf/)
+    assert.match(
+      footerEsHtml,
+      /Asociación de voluntariado comprometida con el bienestar de los animales del CAAD Penedès-Garraf\./,
+    )
+    assert.match(footerEsHtml, /<ul[^>]*aria-label="Redes sociales de VoluntaCAAD"/)
+    assert.match(
+      footerEsHtml,
+      /aria-label="Instagram de VoluntaCAAD \(se abre en una pestaña nueva\)"/,
+    )
     assert.match(footerEsHtml, /<nav aria-label="Colabora"/)
     assert.match(footerEsHtml, /<nav aria-label="Información"/)
     assert.match(footerEsHtml, /<a[^>]*href="\/voluntariat"[^>]*>Voluntariado<\/a>/)
     assert.match(footerEsHtml, /<a[^>]*href="\/socis"[^>]*>Hazte socio<\/a>/)
-    assert.match(footerEsHtml, /<a[^>]*href="\/socis"[^>]*>Donaciones<\/a>/)
+    assert.match(footerEsHtml, /<a[^>]*href="\/socis#donacions"[^>]*>Donaciones<\/a>/)
     assert.match(footerEsHtml, /<a[^>]*href="\/acollides"[^>]*>Acogidas<\/a>/)
     assert.match(footerEsHtml, /<a[^>]*href="\/adopcions"[^>]*>Adopciones<\/a>/)
     assert.match(footerEsHtml, /<a[^>]*href="\/contacte"[^>]*>Contacto<\/a>/)

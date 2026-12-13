@@ -1,0 +1,115 @@
+.section {
+  background-color: var(--color-accent-sage-soft);
+}
+
+.sectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionHeading h2 {
+  font-size: var(--text-2xl);
+}
+
+.stagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.stageItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.stageNumber {
+  color: var(--color-accent-sage-strong);
+  font-size: calc(var(--text-2xl) + var(--space-3));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.stageUnit {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.stageDescription {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.noteBlock {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-top: var(--space-4);
+  border-top: var(--border-width-default) solid var(--color-border);
+}
+
+.noteIcon {
+  display: inline-flex;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  color: var(--color-accent-raspberry-strong);
+}
+
+.noteText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.noteTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-normal);
+}
+
+.noteDescription {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 48rem) {
+  .sectionHeading h2 {
+    font-size: calc(var(--text-2xl) + var(--space-1));
+  }
+
+  .stagesGrid {
+    gap: var(--space-6);
+  }
+
+  .noteBlock {
+    align-items: center;
+  }
+
+  .noteIcon {
+    margin-top: 0;
+  }
+}

@@ -44,7 +44,7 @@ npm run dev:all
 ```
 
 - Frontend disponible en `http://localhost:5173` (si el puerto está ocupado, Vite fallará explícitamente sin cambiar de puerto).
-- Web pública bilingüe (`CA` predeterminado / `ES` persistente) con página de inicio definitiva (`/`), cabecera persistente y adaptativa (`HEADER-001`), pie de página blanco armonizado (`FOOT-010`), página `404` definitiva y rutas en catalán con gestión común de títulos, scroll, anclas y foco en `http://localhost:5173/`. *(En un clon limpio sin fotografías privadas locales en `frontend/src/assets/images/home/*.webp`, el Hero muestra automáticamente su bloque institucional alternativo sin errores de compilación ni ejecución).*
+- Web pública bilingüe (`CA` predeterminado / `ES` persistente, `403` claves por idioma) con las ocho páginas públicas implementadas (`/`, `/voluntariat`, `/acollides`, `/socis`, `/adopcions`, `/documents`, `/contacte` y `/login` informativo «Próximamente»), cabecera persistente adaptativa (`HEADER-001`), pie de página blanco (`FOOT-010`/`FOOT-011`), `10` fotografías autorizadas (`25` WebP habilitados en `DEV`, `PRE` y `PRO`) y página `404` definitiva. *(El formulario de contacto permanece aplazado y el área privada aún no requiere autenticación).*
 - Diagnóstico técnico del sistema (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/dev/diagnostics`.
 - Catálogo visual interactivo del sistema de diseño (exclusivo DEV, excluido de PRE/PRO): `http://localhost:5173/dev/design-system` (incluye `15` secciones: tokens, componentes UI, layout/contenedores y formatos localizados).
 - Backend disponible en `http://localhost:8787`.
@@ -149,3 +149,9 @@ Comprobar tipos de TypeScript:
 ```bash
 npm run typecheck
 ```
+
+## Despliegue estático en Cloudflare Pages (presentación a la junta)
+
+- **Alcance:** despliegue exclusivamente estático del frontend (`frontend/dist`), sin Worker, D1 ni Pages Functions.
+- **Configuración:** raíz del monorepo (`/`), Node.js `24`, comando `npm run build:pre` (`PRE`) o `npm run build:pro` (`PRO`) y fallback SPA nativo de Cloudflare Pages (sin `404.html`).
+- **Seguridad y acceso:** cabeceras HTTP, CSP estricta y `X-Robots-Tag: noindex, nofollow, noarchive` en [frontend/public/_headers](frontend/public/_headers) junto con [frontend/public/robots.txt](frontend/public/robots.txt); `PRE` y `PRO` restringidos mediante **Cloudflare Access** hasta la apertura pública definitiva. Más detalle en [docs/environments.md](docs/environments.md).

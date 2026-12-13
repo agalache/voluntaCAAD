@@ -183,32 +183,59 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
     assert.deepEqual([...DEV_ROUTES], ['/dev/diagnostics', '/dev/design-system'])
   })
 
-  it('renderiza PublicLayout y la página correspondiente en todas las rutas públicas', () => {
-    const homeHtml = renderRoute('/', false)
-    assert.match(homeHtml, /<header/)
-    assert.match(homeHtml, /<main/)
-    assert.match(homeHtml, /<footer/)
-    assert.match(homeHtml, /<h1[^>]*>Junts podem <span[^>]*>canviar les seves vides<\/span><\/h1>/)
-    assert.doesNotMatch(homeHtml, /Ruta configurada:/)
-    assert.match(homeHtml, /aria-current="page"/)
-
-    const expectations: Array<[string, string]> = [
-      ['/voluntariat', 'Voluntariat'],
-      ['/acollides', 'Acollides'],
-      ['/socis', 'Fes-te soci'],
-      ['/adopcions', 'Adopcions'],
-      ['/documents', 'Documents'],
-      ['/contacte', 'Contacte'],
-      ['/login', 'Àrea privada'],
+  it('renderiza PublicLayout y la página definitiva correspondiente en todas las rutas públicas', () => {
+    const expectations: Array<[string, RegExp, RegExp]> = [
+      [
+        '/',
+        /<h1[^>]*>Junts podem <span[^>]*>canviar les seves vides<\/span><\/h1>/,
+        /Com pots ajudar\?/,
+      ],
+      [
+        '/voluntariat',
+        /<h1[^>]*>El teu temps, <span[^>]*>la seva felicitat<\/span><\/h1>/,
+        /Hi ha moltes maneres d&#x27;ajudar/,
+      ],
+      [
+        '/acollides',
+        /<h1[^>]*>Una llar temporal, <span[^>]*>una nova oportunitat<\/span><\/h1>/,
+        /Què significa acollir\?/,
+      ],
+      [
+        '/socis',
+        /<h1[^>]*>La teva ajuda <span[^>]*>marca la diferència<\/span><\/h1>/,
+        /Cada aportació compta/,
+      ],
+      [
+        '/adopcions',
+        /<h1[^>]*>La seva pròxima etapa, <span[^>]*>en família<\/span><\/h1>/,
+        /Cada animal necessita el seu temps/,
+      ],
+      [
+        '/documents',
+        /<h1[^>]*>Documents de l&#x27;associació<\/h1>/,
+        /Els documents estaran disponibles a mesura que es publiquin\./,
+      ],
+      [
+        '/contacte',
+        /<h1[^>]*>Parlem\?<\/h1>/,
+        /Contacta amb nosaltres/,
+      ],
+      [
+        '/login',
+        /<h1[^>]*>Àrea privada<\/h1>/,
+        />Properament</,
+      ],
     ]
 
-    for (const [route, expectedHeading] of expectations) {
+    for (const [route, expectedH1, expectedContent] of expectations) {
       const html = renderRoute(route, false)
       assert.match(html, /<header/)
       assert.match(html, /<main/)
       assert.match(html, /<footer/)
-      assert.match(html, new RegExp(`<h1[^>]*>${expectedHeading}</h1>`))
-      assert.match(html, new RegExp(`<code>${route}</code>`))
+      assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `H1 único esperado en ${route}`)
+      assert.match(html, expectedH1)
+      assert.match(html, expectedContent)
+      assert.doesNotMatch(html, /Ruta configurada:/)
       assert.match(html, /aria-current="page"/)
     }
   })
@@ -239,27 +266,55 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
   })
 
   it('renderiza las ocho páginas públicas y NotFoundPage en castellano conservando rutas y sin lang="ca" en main', () => {
-    const homeEsHtml = renderRoute('/', false, 'es')
-    assert.match(homeEsHtml, /<h1[^>]*>Juntos podemos <span[^>]*>cambiar sus vidas<\/span><\/h1>/)
-    assert.doesNotMatch(homeEsHtml, /Ruta configurada:/)
-    assert.doesNotMatch(homeEsHtml, /<main[^>]*lang="ca"/)
-
-    const esExpectations: Array<[string, string, string]> = [
-      ['/voluntariat', 'Voluntariado', 'Sección provisional de información sobre voluntariado.'],
-      ['/acollides', 'Acogidas', 'Sección provisional sobre casas de acogida.'],
-      ['/socis', 'Hazte socio', 'Sección provisional para personas socias y colaboraciones.'],
-      ['/adopcions', 'Adopciones', 'Sección provisional sobre el proceso de adopción.'],
-      ['/documents', 'Documentos', 'Sección provisional de documentación pública.'],
-      ['/contacte', 'Contacto', 'Sección provisional de contacto público.'],
-      ['/login', 'Área privada', 'Acceso provisional al área privada de VoluntaCAAD.'],
+    const esExpectations: Array<[string, RegExp, RegExp]> = [
+      [
+        '/',
+        /<h1[^>]*>Juntos podemos <span[^>]*>cambiar sus vidas<\/span><\/h1>/,
+        /¿Cómo puedes ayudar\?/,
+      ],
+      [
+        '/voluntariat',
+        /<h1[^>]*>Tu tiempo, <span[^>]*>su felicidad<\/span><\/h1>/,
+        /Hay muchas formas de ayudar/,
+      ],
+      [
+        '/acollides',
+        /<h1[^>]*>Un hogar temporal, <span[^>]*>una nueva oportunidad<\/span><\/h1>/,
+        /¿Qué significa acoger\?/,
+      ],
+      [
+        '/socis',
+        /<h1[^>]*>Tu ayuda <span[^>]*>marca la diferencia<\/span><\/h1>/,
+        /Cada aportación cuenta/,
+      ],
+      [
+        '/adopcions',
+        /<h1[^>]*>Su próxima etapa, <span[^>]*>en familia<\/span><\/h1>/,
+        /Cada animal necesita su tiempo/,
+      ],
+      [
+        '/documents',
+        /<h1[^>]*>Documentos de la asociación<\/h1>/,
+        /Los documentos estarán disponibles a medida que se publiquen\./,
+      ],
+      [
+        '/contacte',
+        /<h1[^>]*>¿Hablamos\?<\/h1>/,
+        /Contacta con nosotros/,
+      ],
+      [
+        '/login',
+        /<h1[^>]*>Área privada<\/h1>/,
+        />Próximamente</,
+      ],
     ]
 
-    for (const [route, expectedHeading, expectedDescription] of esExpectations) {
+    for (const [route, expectedH1, expectedContent] of esExpectations) {
       const html = renderRoute(route, false, 'es')
-      assert.match(html, new RegExp(`<h1[^>]*>${expectedHeading}</h1>`))
-      assert.ok(html.includes(expectedDescription))
-      assert.match(html, /Ruta configurada:/)
-      assert.match(html, new RegExp(`<code>${route}</code>`))
+      assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `H1 único esperado en ${route} (ES)`)
+      assert.match(html, expectedH1)
+      assert.match(html, expectedContent)
+      assert.doesNotMatch(html, /Ruta configurada:/)
       assert.doesNotMatch(html, /<main[^>]*lang="ca"/)
     }
 
@@ -269,6 +324,55 @@ describe('Arquitectura de rutas con React Router (SSR con MemoryRouter)', () => 
     assert.match(notFoundEsHtml, /¡Pero todavía hay muchas maneras de colaborar con nosotros!/)
     assert.match(notFoundEsHtml, /<a[^>]*href="\/"[^>]*>Volver al inicio<\/a>/)
     assert.match(notFoundEsHtml, /<a[^>]*href="\/contacte"[^>]*>Contacta con nosotros<\/a>/)
+  })
+
+  it('verifica estados funcionales de pre-publicación (documentos sin URL, login informativo, contacto sin formulario) y enlaces externos seguros', () => {
+    for (const [lang, comingSoonText] of [
+      ['ca', 'Properament'],
+      ['es', 'Próximamente'],
+    ] as const) {
+      const docsHtml = renderRoute('/documents', false, lang)
+      assert.equal(
+        (docsHtml.match(new RegExp(`>${comingSoonText}<`, 'g')) ?? []).length,
+        4,
+        `Los 4 documentos deben mostrar ${comingSoonText} mientras url sea null`,
+      )
+      assert.doesNotMatch(docsHtml, /class="[^"]*downloadLink[^"]*"/)
+
+      const loginHtml = renderRoute('/login', false, lang)
+      assert.match(loginHtml, new RegExp(`>${comingSoonText}<`))
+      assert.match(loginHtml, /<a[^>]*href="\/"/)
+      assert.doesNotMatch(loginHtml, /<(form|input|select|textarea)\b/i)
+
+      const contactHtml = renderRoute('/contacte', false, lang)
+      assert.match(contactHtml, /href="mailto:voluntacaad\.penedes@gmail\.com"/)
+      assert.match(contactHtml, /href="https:\/\/wa\.me\/34623737360"/)
+      assert.doesNotMatch(contactHtml, /<(form|input|select|textarea)\b/i)
+    }
+
+    const allPublicPaths = ['/', '/voluntariat', '/acollides', '/socis', '/adopcions', '/documents', '/contacte', '/login']
+    for (const path of allPublicPaths) {
+      const html = renderRoute(path, false, 'ca')
+      assert.doesNotMatch(html, /href=""|href="#"/)
+      assert.doesNotMatch(html, /wordpress/i)
+
+      const anchors = html.match(/<a\b[^>]*>/g) ?? []
+      const externalAnchors = anchors.filter(
+        (tag) => /href="https?:\/\//.test(tag) || /target="_blank"/.test(tag),
+      )
+      for (const anchorTag of externalAnchors) {
+        assert.match(
+          anchorTag,
+          /target="_blank"/,
+          `Enlace externo sin target="_blank" en ${path}: ${anchorTag}`,
+        )
+        assert.match(
+          anchorTag,
+          /rel="noopener noreferrer"/,
+          `Enlace externo sin rel="noopener noreferrer" en ${path}: ${anchorTag}`,
+        )
+      }
+    }
   })
 
   it('resuelve títulos dinámicos de rutas públicas, 404 y DEV según entorno e idioma', () => {

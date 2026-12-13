@@ -212,22 +212,32 @@ describe('Llamada a la acción de contacto (HomeContactSection + PublicCtaBand r
     assert.ok(contactPos > caadPos, 'La CTA de contacto debe ir debajo de la banda CAAD')
   })
 
-  it('mantiene paridad exacta CA/ES con 78 claves por idioma', () => {
+  it('mantiene paridad exacta CA/ES y traducciones requeridas de contactBand', () => {
     const ca = JSON.parse(
       readFileSync(join(process.cwd(), 'frontend', 'src', 'i18n', 'locales', 'ca.json'), 'utf8'),
-    ) as Record<string, unknown>
+    ) as {
+      pages?: { home?: { contactBand?: Record<string, string> } }
+    } & Record<string, unknown>
     const es = JSON.parse(
       readFileSync(join(process.cwd(), 'frontend', 'src', 'i18n', 'locales', 'es.json'), 'utf8'),
-    ) as Record<string, unknown>
+    ) as {
+      pages?: { home?: { contactBand?: Record<string, string> } }
+    } & Record<string, unknown>
 
     const caKeys = collectKeys(ca).sort()
     const esKeys = collectKeys(es).sort()
 
-    assert.equal(caKeys.length, 78)
     assert.deepEqual(caKeys, esKeys)
-    assert.ok(caKeys.includes('pages.home.contactBand.title'))
-    assert.ok(caKeys.includes('pages.home.contactBand.description'))
-    assert.ok(caKeys.includes('pages.home.contactBand.cta'))
+    for (const field of ['title', 'description', 'cta']) {
+      const fullKey = `pages.home.contactBand.${field}`
+      assert.ok(caKeys.includes(fullKey), `Falta ${fullKey} en ca.json`)
+      assert.ok(esKeys.includes(fullKey), `Falta ${fullKey} en es.json`)
+      const caVal = ca.pages?.home?.contactBand?.[field]?.trim() ?? ''
+      const esVal = es.pages?.home?.contactBand?.[field]?.trim() ?? ''
+      assert.ok(caVal.length > 0, `Valor vacío para ${fullKey} en ca.json`)
+      assert.ok(esVal.length > 0, `Valor vacío para ${fullKey} en es.json`)
+      assert.notEqual(caVal, esVal, `Traducción idéntica no esperada en ${fullKey}`)
+    }
   })
 
   it('expone Button accentInverse, conserva focus-visible blanco y muestra ambas variantes de PublicCtaBand en catálogo DEV', () => {

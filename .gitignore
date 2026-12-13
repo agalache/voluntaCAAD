@@ -66,5 +66,36 @@ service-account*.json
 
 local-data/
 
-# Fotografías locales pendientes de autorización de publicación (Fase 5.5)
+# Fotografías locales pendientes de autorización de publicación (Fase 5.5+)
 frontend/src/assets/images/home/*.webp
+frontend/src/assets/images/socios/*.webp
+frontend/src/assets/images/voluntariado/*.webp
+frontend/src/assets/images/acogidas/*.webp
+frontend/src/assets/images/adopciones/*.webp
+
+# Excepciones individuales para las 25 fotografías WebP autorizadas (Fase 5.10.2.B)
+!frontend/src/assets/images/home/hero-rubi-480.webp
+!frontend/src/assets/images/home/hero-rubi-768.webp
+!frontend/src/assets/images/home/hero-rubi-1200.webp
+!frontend/src/assets/images/voluntariado/hero-pocho-480.webp
+!frontend/src/assets/images/voluntariado/hero-pocho-768.webp
+!frontend/src/assets/images/voluntariado/hero-pocho-1200.webp
+!frontend/src/assets/images/voluntariado/actividad-paseos-480.webp
+!frontend/src/assets/images/voluntariado/actividad-paseos-768.webp
+!frontend/src/assets/images/voluntariado/actividad-gatos-480.webp
+!frontend/src/assets/images/voluntariado/actividad-gatos-768.webp
+!frontend/src/assets/images/voluntariado/actividad-ferias-480.webp
+!frontend/src/assets/images/voluntariado/actividad-ferias-768.webp
+!frontend/src/assets/images/voluntariado/actividad-difusion-480.webp
+!frontend/src/assets/images/voluntariado/actividad-difusion-768.webp
+!frontend/src/assets/images/voluntariado/gpp-melow-480.webp
+!frontend/src/assets/images/voluntariado/gpp-melow-768.webp
+!frontend/src/assets/images/socios/hero-lunety-480.webp
+!frontend/src/assets/images/socios/hero-lunety-768.webp
+!frontend/src/assets/images/socios/hero-lunety-1200.webp
+!frontend/src/assets/images/acogidas/hero-acogidas-480.webp
+!frontend/src/assets/images/acogidas/hero-acogidas-768.webp
+!frontend/src/assets/images/acogidas/hero-acogidas-1200.webp
+!frontend/src/assets/images/adopciones/hero-adopciones-480.webp
+!frontend/src/assets/images/adopciones/hero-adopciones-768.webp
+!frontend/src/assets/images/adopciones/hero-adopciones-1200.webp

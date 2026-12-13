@@ -22,15 +22,15 @@ Todas las URLs públicas permanecen fijas en catalán (`DEC-FE-001`), sin duplic
 
 | Ruta | Componente | Estado |
 |---|---|---|
-| `/` | `HomePage` | Provisional (sustituye al diagnóstico en la raíz) |
-| `/voluntariat` | `VolunteeringPage` | Provisional |
-| `/acollides` | `FosterPage` | Provisional |
-| `/socis` | `MembershipPage` | Provisional |
-| `/adopcions` | `AdoptionsPage` | Provisional |
-| `/documents` | `DocumentsPage` | Provisional |
-| `/contacte` | `ContactPage` | Provisional |
-| `/login` | `LoginPage` | Provisional (sin autenticación todavía) |
-| `*` | `NotFoundPage` | Ruta comodín `404` con enlace a `/` |
+| `/` | `HomePage` | Implementada (Hero, 4 tarjetas, banda CAAD, CTA contacto) |
+| `/voluntariat` | `VolunteeringPage` | Implementada (Hero, actividades, requisitos, proceso, formación, horarios, GPP, FAQ, CTA) |
+| `/acollides` | `FosterPage` | Implementada (Hero, significado, proceso, FAQ, CTA) |
+| `/socis` | `MembershipPage` | Implementada (Hero, destino, hazte socio, donaciones, materiales, puntos recogida, FAQ, CTA) |
+| `/adopcions` | `AdoptionsPage` | Implementada (Hero, compromiso, regla 3-3-3, proceso, FAQ, CTA) |
+| `/documents` | `DocumentsPage` | Implementada (`4` documentos en «Próximamente» con `url: null`) |
+| `/contacte` | `ContactPage` | Implementada (canales, redes y localización; formulario aplazado no renderizado) |
+| `/login` | `LoginPage` | Informativa «Próximamente» (sin autenticación) |
+| `*` | `NotFoundPage` | Ruta comodín `404` con enlace a `/` y `/contacte` |
 
 ---
 
@@ -49,9 +49,7 @@ Al usar `import.meta.env.DEV` en `router.tsx`, Vite elimina el código muerto en
 
 ## 4. Requisitos de fallback SPA para despliegue futuro (Cloudflare)
 
-Dado que la aplicación utiliza navegación basada en el historial (`BrowserRouter`), cuando se despliegue en Cloudflare (Pages o Workers Assets) en fases posteriores será necesario configurar un **fallback SPA** para servir `index.html` ante peticiones `GET` de rutas de frontend que no correspondan a ficheros estáticos ni a `/api/*` (por ejemplo, `not_found_handling: "single-page-application"` en `wrangler.jsonc` o regla equivalente en Cloudflare Pages), de modo que el acceso directo o la recarga en `/voluntariat`, `/login`, etc. funcionen en `PRE`/`PRO`.
-
-> Nota: este fallback todavía no se ha probado ni desplegado en infraestructura remota `PRE` o `PRO`.
+Dado que la aplicación utiliza navegación basada en el historial (`BrowserRouter`), en Cloudflare Pages se utiliza el **fallback SPA nativo** (sin `404.html` en `frontend/public/` ni `_redirects` innecesarios), sirviendo `index.html` ante peticiones `GET` de rutas de frontend. Las cabeceras de seguridad, CSP, `X-Robots-Tag` y caché diferenciada se gestionan en `frontend/public/_headers` junto con `frontend/public/robots.txt`.
 
 ---
 

@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
-import { type HeroPhotoSources, resolveHeroPhotoSources } from './heroPhotoSources'
+import heroRubi480 from '../../../assets/images/home/hero-rubi-480.webp'
+import heroRubi768 from '../../../assets/images/home/hero-rubi-768.webp'
+import heroRubi1200 from '../../../assets/images/home/hero-rubi-1200.webp'
+import type { HeroPhotoSources } from './heroPhotoSources'
 
 export interface HomeHeroPhotoProps {
   alt: string
@@ -8,17 +11,12 @@ export interface HomeHeroPhotoProps {
   sources?: HeroPhotoSources | null
 }
 
-const localDevHeroAssets = import.meta.glob<string>(
-  '../../../assets/images/home/hero-rubi-*.webp',
-  { eager: true, import: 'default' },
-)
+const defaultHeroSources: HeroPhotoSources = {
+  src480: heroRubi480,
+  src768: heroRubi768,
+  src1200: heroRubi1200,
+}
 
-const defaultHeroSources = resolveHeroPhotoSources(localDevHeroAssets)
-
-/**
- * Fotografía principal del Hero (exclusiva de DEV mientras esté pendiente la autorización
- * definitiva de publicación; en clon limpio sin archivos locales muestra `fallback`).
- */
 export function HomeHeroPhoto({
   alt,
   className,

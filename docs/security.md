@@ -39,8 +39,13 @@ El repositorio excluye explícitamente:
 - Datos locales, capturas de validación y fotografías privadas pendientes de revisión definitiva para publicación (`local-data/`, `frontend/src/assets/images/home/*.webp`).
 - Únicamente se permite versionar los tres ficheros públicos de Vite dentro de `frontend/` y las plantillas `.example`.
 
-## 5. Comprobaciones previas a cada commit
+## 5. Gestión de dependencias y auditoría de vulnerabilidades
+
+- Se priorizan actualizaciones oficiales mínimas compatibles con Node.js 24, evitando `npm audit fix --force` y `overrides` no justificados.
+- **SEC-001 resuelta (`13/12/2026`):** Actualizado `wrangler` en `backend` de `4.170.0` a `4.171.0` (`miniflare@5.20261201.0-beta`, `ws@8.23.1`), corrigiendo `GHSA-37g9-w4hg-h9qr` (`CVE-2026-140009`) y dejando `npm audit` con **`0` vulnerabilidades** tanto en producción como en desarrollo.
+
+## 6. Comprobaciones previas a cada commit
 
 1. Ejecutar `git status` para revisar todos los ficheros modificados o sin seguimiento.
 2. Confirmar que no aparecen ficheros `.dev.vars`, `.env.local`, bases de datos locales ni credenciales.
-3. Verificar con `npm run typecheck`, `npm run typecheck:backend` y `npm run lint` que el proyecto compila sin errores.
+3. Verificar con `npm run typecheck`, `npm run typecheck:backend`, `npm run lint` y `npm audit` que el proyecto compila sin errores ni vulnerabilidades abiertas.

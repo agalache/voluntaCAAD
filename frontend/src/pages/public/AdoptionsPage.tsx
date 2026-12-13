@@ -1,6 +1,19 @@
-import { PUBLIC_PAGES_CONTENT } from './publicPagesContent'
-import { ProvisionalPageView } from './ProvisionalPageView'
+import { AdoptionsAdaptationSection } from './adopciones/AdoptionsAdaptationSection'
+import { AdoptionsContactSection } from './adopciones/AdoptionsContactSection'
+import { AdoptionsFaqSection } from './adopciones/AdoptionsFaqSection'
+import { AdoptionsHeroSection } from './adopciones/AdoptionsHeroSection'
+import { AdoptionsProcessSection } from './adopciones/AdoptionsProcessSection'
+import { AdoptionsResponsibilitySection } from './adopciones/AdoptionsResponsibilitySection'
 
 export function AdoptionsPage() {
-  return <ProvisionalPageView content={PUBLIC_PAGES_CONTENT.adoptions} />
+  return (
+    <>
+      <AdoptionsHeroSection />
+      <AdoptionsResponsibilitySection />
+      <AdoptionsAdaptationSection />
+      <AdoptionsProcessSection />
+      <AdoptionsFaqSection />
+      <AdoptionsContactSection />
+    </>
+  )
 }

@@ -1,6 +1,13 @@
-import { PUBLIC_PAGES_CONTENT } from './publicPagesContent'
-import { ProvisionalPageView } from './ProvisionalPageView'
+import { DocumentsContactSection } from './documentos/DocumentsContactSection'
+import { DocumentsHeaderSection } from './documentos/DocumentsHeaderSection'
+import { DocumentsListSection } from './documentos/DocumentsListSection'
 
 export function DocumentsPage() {
-  return <ProvisionalPageView content={PUBLIC_PAGES_CONTENT.documents} />
+  return (
+    <>
+      <DocumentsHeaderSection />
+      <DocumentsListSection />
+      <DocumentsContactSection />
+    </>
+  )
 }

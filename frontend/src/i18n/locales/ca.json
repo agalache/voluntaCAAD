@@ -37,8 +37,14 @@
     "information": "Informació",
     "donations": "Donacions",
     "officialChannels": "Canals oficials",
-    "provisionalDescription": "Espai de coordinació del voluntariat i difusió d’acollides i adopcions (text provisional pendent de validació institucional).",
-    "copyright": "© {{year}} VoluntaCAAD"
+    "description": "Associació de voluntariat compromesa amb el benestar dels animals del CAAD Penedès-Garraf.",
+    "copyright": "© {{year}} VoluntaCAAD",
+    "social": {
+      "groupLabel": "Xarxes socials de VoluntaCAAD",
+      "instagram": "Instagram de VoluntaCAAD (s'obre en una pestanya nova)",
+      "facebook": "Facebook de VoluntaCAAD (s'obre en una pestanya nova)",
+      "whatsapp": "WhatsApp de VoluntaCAAD (s'obre en una pestanya nova)"
+    }
   },
   "pages": {
     "provisional": {
@@ -88,34 +94,613 @@
       }
     },
     "volunteering": {
-      "description": "Secció provisional d’informació sobre voluntariat.",
-      "body": "Espai reservat per explicar com col·laborar com a persona voluntària en futures tasques."
+      "hero": {
+        "eyebrow": "Fes-te voluntari",
+        "titleStart": "El teu temps,",
+        "titleAccent": "la seva felicitat",
+        "description": "Un passeig, una carícia, una estona de joc. Els petits gestos poden transformar el dia a dia dels animals que esperen una família. Uneix-te a nosaltres i forma part del canvi.",
+        "primaryCta": "Vull ser voluntari",
+        "secondaryCta": "Descobreix com ajudar",
+        "imageAlt": "En Pocho, un gos del CAAD, acompanyat durant una activitat de voluntariat."
+      },
+      "activities": {
+        "title": "Hi ha moltes maneres d'ajudar",
+        "subtitle": "Troba l'activitat que millor encaixa amb tu.",
+        "items": {
+          "walks": {
+            "title": "Passeig de gossos",
+            "description": "Ajuda'ls a descobrir el món fora de les gàbies, fer exercici i gaudir de companyia.",
+            "imageAlt": "Dos gossos del CAAD passejant amb corretja per un espai verd."
+          },
+          "cats": {
+            "title": "Socialització de gats",
+            "description": "Comparteix estones de joc, afecte i tranquil·litat que els ajudin a guanyar confiança.",
+            "imageAlt": "Una voluntària compartint una estona d'afecte i socialització amb dos gats del CAAD."
+          },
+          "fairs": {
+            "title": "Fires i esdeveniments",
+            "description": "Participa en activitats per donar visibilitat als animals i fomentar l'adopció responsable.",
+            "imageAlt": "Una voluntària amb un gos del CAAD a una carpa informativa durant una fira d'adopció."
+          },
+          "outreach": {
+            "title": "Xarxes socials i difusió",
+            "description": "Fes fotos, vídeos i continguts que ajudin els animals a trobar la seva família.",
+            "imageAlt": "Fotografies de tres gossos del CAAD per a la seva difusió d'adopció."
+          }
+        }
+      },
+      "requirements": {
+        "title": "Què necessites per començar?",
+        "items": {
+          "age": {
+            "title": "18 anys",
+            "description": "Ser major d'edat."
+          },
+          "membership": {
+            "title": "20 € / any",
+            "description": "Ser soci de l'associació."
+          },
+          "training": {
+            "title": "Formació",
+            "description": "Segons l'activitat."
+          },
+          "commitment": {
+            "title": "Compromís",
+            "description": "Respectar les normes."
+          }
+        },
+        "closing": "No cal que tinguis experiència prèvia. T'acompanyarem durant el procés d'incorporació."
+      },
+      "onboarding": {
+        "title": "Com fer-te voluntari",
+        "subtitle": "Segueix aquests passos i comença la teva aventura amb nosaltres.",
+        "steps": {
+          "form": {
+            "title": "Omple el formulari",
+            "description": "Envia les teves dades i indica'ns com t'agradaria col·laborar.",
+            "cta": "Formulari d'inscripció"
+          },
+          "fee": {
+            "title": "Abona la quota anual",
+            "description": "Fes una transferència de {{amount}} o més si vols fer una aportació addicional.",
+            "beneficiaryLabel": "Beneficiari:",
+            "ibanLabel": "IBAN:",
+            "conceptLabel": "Concepte:",
+            "conceptValue": "El teu DNI i nom complet.",
+            "copyCta": "Copia l'IBAN",
+            "copiedFeedback": "IBAN copiat al porta-retalls",
+            "copyErrorFeedback": "No s'ha pogut copiar automàticament. Pots seleccionar i copiar l'IBAN manualment."
+          },
+          "receipt": {
+            "title": "Envia el comprovant",
+            "description": "Envia el justificant bancari al nostre correu electrònic."
+          },
+          "training": {
+            "title": "Assisteix a la formació",
+            "description": "Rebràs la convocatòria per correu electrònic. Confirma la teva assistència i signa la documentació del voluntariat.",
+            "cta": "Consulta la pròxima formació"
+          },
+          "start": {
+            "title": "Comença a col·laborar",
+            "description": "Un cop completats els requisits de la teva activitat, podràs començar a participar amb nosaltres.",
+            "welcome": "Benvingut al voluntariat!"
+          }
+        }
+      },
+      "training": {
+        "eyebrow": "T'acompanyem",
+        "title": "Aprèn amb nosaltres",
+        "description": "A la formació inicial coneixeràs el funcionament del centre, les normes de seguretat i com relacionar-te amb els animals.",
+        "checks": {
+          "initial": "Formació inicial per a passejadors de gossos i visitants de gats.",
+          "accompaniedWalk": "Primer passeig acompanyat per un voluntari amb experiència."
+        },
+        "card": {
+          "heading": "Pròxima formació",
+          "pending": "Pendent de confirmar",
+          "note": "Inscriu-te i t'informarem de la pròxima convocatòria.",
+          "cta": "Vull inscriure'm"
+        }
+      },
+      "schedule": {
+        "title": "Quan pots venir?",
+        "subtitle": "Organitzem les activitats segons la teva disponibilitat i les places del centre.",
+        "table": {
+          "colSchedule": "Horari",
+          "colDogs": "Gossos",
+          "colCats": "Gats",
+          "morning": {
+            "name": "Matins",
+            "days": "Dilluns a diumenge"
+          },
+          "afternoon": {
+            "name": "Tardes",
+            "days": "Dilluns a divendres"
+          }
+        },
+        "notices": {
+          "summer": {
+            "title": "Horari d'estiu",
+            "description": "Només de matí, de 8 a 12 h, per evitar les hores de més calor."
+          },
+          "holidays": {
+            "title": "Dies festius",
+            "description": "El centre està tancat al voluntariat durant els dies festius."
+          }
+        },
+        "closing": {
+          "title": "Tu decideixes quan col·laborar",
+          "description": "No hi ha un mínim obligatori de dies. Cada setmana podràs indicar la teva disponibilitat i organitzarem el calendari segons les places disponibles."
+        }
+      },
+      "gpp": {
+        "eyebrow": "Una oportunitat per a tots",
+        "title": "Gossos potencialment preciosos",
+        "lead": "Els gossos classificats com a GPP també necessiten passejar, jugar i rebre afecte.",
+        "requirements": "Amb la llicència corresponent i l'autorització del centre, podràs ajudar aquests animals a gaudir de més moments fora de les gàbies.",
+        "support": "T'ajudem a conèixer els passos per obtenir la llicència.",
+        "cta": "Informa't sobre la llicència",
+        "imageAlt": "En Melow durant un passeig."
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "subtitle": "Resolem els teus dubtes abans de començar.",
+        "items": {
+          "minimumDays": {
+            "question": "He de venir un mínim de dies a la setmana?",
+            "answer": "No. Pots col·laborar segons la teva disponibilitat, respectant els compromisos que hagis adquirit."
+          },
+          "experience": {
+            "question": "Necessito tenir experiència amb animals?",
+            "answer": "No. Rebràs la formació necessària i, si has de passejar gossos, faràs el teu primer passeig amb un voluntari experimentat."
+          },
+          "companions": {
+            "question": "Puc venir amb una persona que no sigui voluntària?",
+            "answer": "Les activitats estan reservades a persones autoritzades. Consulta amb nosaltres les condicions per a possibles acompanyants.",
+            "linkLabel": "Contacta amb nosaltres"
+          },
+          "annualRenewal": {
+            "question": "He de renovar la quota cada any?",
+            "answer": "Sí. La quota anual de soci és de {{amount}} i correspon a l'any natural."
+          },
+          "withoutWalkingDogs": {
+            "question": "Puc col·laborar sense passejar gossos?",
+            "answer": "Sí. També pots participar en la socialització de gats, fires, esdeveniments i difusió a les xarxes socials."
+          },
+          "gppLicense": {
+            "question": "Necessito una llicència GPP per ser voluntari?",
+            "answer": "No. Només necessites aquesta llicència si vols passejar gossos classificats com a GPP, a més de l'autorització del centre."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "El canvi comença amb tu",
+        "description": "T'esperem. Junts podem fer que cada dia sigui una mica millor per als animals.",
+        "primaryCta": "Vull ser voluntari",
+        "secondaryLink": "Tens dubtes? Contacta amb nosaltres"
+      }
     },
     "foster": {
-      "description": "Secció provisional sobre cases d’acollida.",
-      "body": "Espai reservat per a la informació general sobre acollides temporals."
+      "hero": {
+        "eyebrow": "Cases d'acollida",
+        "titleStart": "Una llar temporal,",
+        "titleAccent": "una nova oportunitat",
+        "description": "Obre les portes de casa teva a un gos o un gat que necessita descansar, recuperar-se i sentir-se estimat mentre espera la seva família definitiva.",
+        "primaryCta": "Vull acollir",
+        "secondaryCta": "Descobreix com funciona",
+        "imageAlt": "Un gos descansant al seu llit en una llar."
+      },
+      "meaning": {
+        "title": "Què significa acollir?",
+        "subtitle": "Oferir una llar temporal pot transformar la vida d'un animal.",
+        "cards": {
+          "safeHome": {
+            "title": "Una llar segura",
+            "description": "Especialment per a animals grans, malalts o amb necessitats especials."
+          },
+          "duration": {
+            "title": "D'1 a 6 mesos",
+            "description": "Una estada temporal per facilitar la recuperació i l'adaptació."
+          },
+          "support": {
+            "title": "Amb el suport del CAAD",
+            "description": "El centre t'acompanya i proporciona l'atenció veterinària necessària."
+          }
+        }
+      },
+      "process": {
+        "title": "Com convertir-te en casa d'acollida",
+        "steps": {
+          "form": {
+            "title": "Omple el formulari",
+            "description": "Explica al CAAD com és la teva llar i la teva disponibilitat."
+          },
+          "visit": {
+            "title": "Coneix els animals",
+            "description": "El CAAD contactarà amb tu per organitzar una visita i trobar l'animal més compatible amb la teva família."
+          },
+          "home": {
+            "title": "Dona-li una llar",
+            "description": "Signa el contracte d'acollida i comença aquesta nova etapa."
+          }
+        },
+        "requirementsNote": "Cal ser major d'edat i poder desplaçar-se al CAAD per al seguiment veterinari.",
+        "cta": "Formulari d'acollida"
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "subtitle": "Tot el que necessites saber abans d'acollir.",
+        "items": {
+          "expenses": {
+            "question": "Qui assumeix les despeses?",
+            "answer": "El CAAD es fa càrrec de les despeses de l'animal durant l'acollida, conforme a les condicions del centre."
+          },
+          "veterinaryFollowUp": {
+            "question": "On es fa el seguiment veterinari?",
+            "answer": "A les instal·lacions del CAAD. Si vas a un altre veterinari pel teu compte, n'hauràs d'assumir el cost."
+          },
+          "veterinaryEmergency": {
+            "question": "Què passa si hi ha una urgència veterinària?",
+            "answer": "Segueix les indicacions del CAAD sobre el servei d'urgències."
+          },
+          "otherPets": {
+            "question": "Puc acollir si tinc altres animals?",
+            "answer": "Sí. Abans de formalitzar l'acollida es valorarà la compatibilitat amb els animals de la teva llar."
+          },
+          "youngChildren": {
+            "question": "I si tinc fills petits?",
+            "answer": "Tota la família ha de participar en el procés i conèixer les responsabilitats que implica acollir."
+          },
+          "gppDogs": {
+            "question": "Puc acollir un gos classificat com a GPP?",
+            "answer": "Sí, amb la llicència corresponent. El CAAD et facilitarà la documentació de l'animal necessària per tramitar-la."
+          },
+          "chosenAnimal": {
+            "question": "He de tenir un animal triat?",
+            "answer": "No. El CAAD pot orientar-te i proposar-te animals compatibles amb la teva situació familiar."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "La teva llar pot canviar una vida",
+        "description": "Dona-li l'oportunitat de tornar a sentir-se a casa.",
+        "primaryCta": "Vull ser casa d'acollida",
+        "secondaryLink": "Tens dubtes? Contacta amb nosaltres"
+      }
     },
     "membership": {
-      "description": "Secció provisional per a persones sòcies i col·laboracions.",
-      "body": "Espai reservat per a informació sobre altes de socis i modalitats de suport."
+      "hero": {
+        "eyebrow": "Socis i donacions",
+        "titleStart": "La teva ajuda",
+        "titleAccent": "marca la diferència",
+        "description": "Fes-te soci de VoluntaCAAD i ajuda'ns a millorar la vida dels animals. No cal ser voluntari per formar part del canvi.",
+        "joinCta": "Fes-te soci",
+        "donateCta": "Fes una donació",
+        "imageAlt": "En Lunety, un gos del CAAD, durant un passeig."
+      },
+      "impact": {
+        "title": "A què destinem la teva ajuda?",
+        "description": "Les quotes dels socis i les donacions ens permeten donar resposta a necessitats dels animals que requereixen recursos addicionals. Amb la teva ajuda podem oferir-los una millor qualitat de vida i noves oportunitats.",
+        "veterinary": {
+          "title": "Atenció veterinària",
+          "description": "Contribuïm a finançar visites veterinàries i intervencions que el CAAD no pot assumir amb els seus propis recursos."
+        },
+        "boarding": {
+          "title": "Residències canines",
+          "description": "Facilitem l'estada en residències canines de gossos amb pors, inseguretats o dificultats d'adaptació, oferint-los un entorn més adequat mentre esperen una família."
+        },
+        "closing": "Cada aportació, per petita que sigui, pot marcar la diferència."
+      },
+      "join": {
+        "title": "Fes-te soci de VoluntaCAAD",
+        "feeLabel": "Quota anual",
+        "paymentInfo": "La quota s'abona mitjançant transferència bancària.",
+        "cta": "Fes-te soci",
+        "meaningTitle": "Què significa ser soci?",
+        "benefits": {
+          "continuity": "Donar suport a la continuïtat de l'associació.",
+          "welfare": "Contribuir al benestar dels animals.",
+          "community": "Formar part de la nostra comunitat.",
+          "volunteering": "Poder incorporar-te al voluntariat, complint els requisits de l'activitat."
+        }
+      },
+      "donations": {
+        "title": "Cada aportació compta",
+        "description": "Pots ajudar-nos amb una aportació puntual o col·laborant de manera periòdica. Qualsevol persona pot fer una donació, sense necessitat de ser soci ni voluntari.",
+        "transfer": {
+          "title": "Transferència bancària",
+          "highlight": "Import lliure",
+          "subtitle": "Puntual o periòdica",
+          "description": "Tria quant i quan vols aportar. Qualsevol quantitat ens ajuda a continuar la nostra tasca.",
+          "cta": "Veure dades bancàries"
+        },
+        "teaming": {
+          "title": "Teaming",
+          "highlight": "{{amount}}",
+          "subtitle": "Al mes",
+          "description": "Uneix-te al nostre grup i col·labora amb una petita aportació mensual. Entre tots podem aconseguir grans coses.",
+          "cta": "Col·labora a Teaming"
+        },
+        "contribee": {
+          "title": "Contribee",
+          "highlight": "Des de {{amount}}",
+          "subtitle": "Al mes o aportació lliure",
+          "description": "Dona suport a la nostra tasca amb una aportació periòdica o fes una donació puntual quan vulguis.",
+          "cta": "Col·labora a Contribee"
+        },
+        "bankDetails": {
+          "title": "Dades bancàries",
+          "holderLabel": "Titular:",
+          "ibanLabel": "IBAN:",
+          "copyCta": "Copia l'IBAN",
+          "copiedFeedback": "IBAN copiat al porta-retalls",
+          "copyErrorFeedback": "No s'ha pogut copiar automàticament. Pots seleccionar i copiar l'IBAN manualment.",
+          "supportNote": "Les donacions voluntàries són independents de la quota anual de soci."
+        }
+      },
+      "materials": {
+        "title": "També pots ajudar amb materials",
+        "description": "Consulta les necessitats actuals abans de portar una donació.",
+        "consultCta": "Consulta les necessitats actuals",
+        "categories": {
+          "blankets": "Mantes",
+          "food": "Aliments",
+          "toys": "Joguines",
+          "other": "Altres materials"
+        },
+        "dropoffTitle": "Punts de recollida",
+        "directionsCta": "Com arribar-hi",
+        "dropoff": {
+          "caad": {
+            "name": "CAAD Penedès-Garraf",
+            "location": "Lliurament al centre"
+          },
+          "baixMar": {
+            "name": "Institut Baix Mar",
+            "location": "Vilanova i la Geltrú"
+          }
+        }
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "items": {
+          "volunteerRequired": {
+            "question": "He de ser voluntari per ser soci?",
+            "answer": "No. Pots donar suport econòmic a l'associació sense participar en activitats de voluntariat."
+          },
+          "annualFee": {
+            "question": "Quina és la quota anual?",
+            "answer": "La quota anual és de {{amount}}."
+          },
+          "renewalDate": {
+            "question": "Quan he de renovar la quota?",
+            "answer": "Si ja ets soci, has de renovar la quota abans de l'1 de febrer de cada any."
+          },
+          "donateWithoutMembership": {
+            "question": "Puc fer una donació sense ser soci?",
+            "answer": "Sí. Pots fer donacions econòmiques o materials sense necessitat de ser soci."
+          },
+          "becomeVolunteer": {
+            "question": "Com puc fer-me voluntari?",
+            "answer": "Has de ser soci i complir els requisits d'incorporació de l'activitat corresponent.",
+            "linkLabel": "Consulta la pàgina de voluntariat"
+          }
+        }
+      },
+      "contactBand": {
+        "title": "Tens algun dubte?",
+        "description": "Som aquí per ajudar-te.",
+        "cta": "Contacta amb nosaltres"
+      }
     },
     "adoptions": {
-      "description": "Secció provisional sobre el procés d’adopció.",
-      "body": "Espai reservat per a informació general sobre adopcions responsables."
+      "hero": {
+        "eyebrow": "Adopció responsable",
+        "titleStart": "La seva pròxima etapa,",
+        "titleAccent": "en família",
+        "description": "Dona una nova oportunitat als gossos i gats del CAAD Penedès-Garraf que esperen una llar definitiva.",
+        "primaryCta": "Coneix els animals",
+        "secondaryCta": "Com funciona l'adopció",
+        "imageAlt": "Una família adoptant acaronant un gos del CAAD Penedès-Garraf."
+      },
+      "responsibility": {
+        "title": "Adoptar és un compromís per a tota la vida",
+        "cards": {
+          "time": {
+            "title": "Temps i dedicació",
+            "description": "Passejos, cures i companyia cada dia."
+          },
+          "family": {
+            "title": "Tota la família",
+            "description": "Una decisió compartida per tots."
+          },
+          "health": {
+            "title": "Salut i benestar",
+            "description": "Alimentació i despeses veterinàries."
+          }
+        }
+      },
+      "adaptation": {
+        "title": "Cada animal necessita el seu temps",
+        "subtitle": "La regla orientativa del 3-3-3",
+        "stages": {
+          "days": {
+            "unit": "dies",
+            "description": "Per relaxar-se"
+          },
+          "weeks": {
+            "unit": "setmanes",
+            "description": "Per conèixer la rutina"
+          },
+          "months": {
+            "unit": "mesos",
+            "description": "Per sentir-se a casa"
+          }
+        },
+        "note": {
+          "title": "Paciència, espai i afecte.",
+          "description": "Cada animal té el seu propi ritme."
+        }
+      },
+      "process": {
+        "title": "Com adoptar",
+        "steps": {
+          "form": {
+            "title": "Omple el formulari",
+            "description": "Explica al CAAD la teva situació i quin animal busques."
+          },
+          "visit": {
+            "title": "Coneix els animals",
+            "description": "L'equip del CAAD organitzarà una visita i valorarà la compatibilitat."
+          },
+          "adoption": {
+            "title": "Formalitza l'adopció",
+            "description": "Signa el contracte, abona la taxa i prepara la seva arribada."
+          }
+        },
+        "note": "Cal ser major d'edat. Les adopcions es tramiten directament amb el CAAD.",
+        "cta": "Qüestionari de preadopció"
+      },
+      "faq": {
+        "title": "Preguntes freqüents",
+        "subtitle": "Resolem els teus dubtes abans d'adoptar.",
+        "items": {
+          "cost": {
+            "question": "Quant costa adoptar?",
+            "answer": "La taxa depèn dels preus públics vigents. Consulta les condicions oficials del CAAD."
+          },
+          "feeIncludes": {
+            "question": "Què inclou la taxa d'adopció?",
+            "answer": "Consulta els serveis veterinaris i d'identificació inclosos en les condicions oficials d'adopció."
+          },
+          "otherPets": {
+            "question": "I si tinc altres animals a casa?",
+            "answer": "El CAAD valorarà la compatibilitat abans de formalitzar l'adopció."
+          },
+          "youngChildren": {
+            "question": "Puc adoptar si tinc fills petits?",
+            "answer": "Sí. És important que tota la família participi en el procés i es valori la convivència."
+          },
+          "gppRequirements": {
+            "question": "Què necessito per adoptar un GPP?",
+            "answer": "Hauràs de disposar de la llicència corresponent i complir els requisits exigits."
+          },
+          "distance": {
+            "question": "Puc adoptar si visc lluny del CAAD?",
+            "answer": "Consulta amb el centre les possibilitats i condicions d'adopció i trasllat."
+          }
+        }
+      },
+      "ctaBand": {
+        "title": "Obre les portes de casa teva",
+        "description": "Una nova vida pot començar amb tu.",
+        "primaryCta": "Animals en adopció",
+        "secondaryLink": "Tens dubtes? Escriu-nos"
+      }
     },
     "documents": {
-      "description": "Secció provisional de documentació pública.",
-      "body": "Espai reservat per a formularis i documents públics descarregables."
+      "header": {
+        "title": "Documents de l'associació",
+        "subtitle": "Transparència, informació i documentació en un únic espai."
+      },
+      "list": {
+        "intro": "Els documents estaran disponibles a mesura que es publiquin.",
+        "comingSoon": "Properament",
+        "download": "Descarregar"
+      },
+      "items": {
+        "statutes": {
+          "title": "Estatuts de VoluntaCAAD",
+          "description": "Organització i normes estatutàries de l'associació."
+        },
+        "internalRegulations": {
+          "title": "Reglament de règim intern",
+          "description": "Normes i procediments de funcionament."
+        },
+        "volunteeringAgreement": {
+          "title": "Acord de voluntariat",
+          "description": "Documentació per a la incorporació al voluntariat."
+        },
+        "otherDocuments": {
+          "title": "Altres documents d'interès",
+          "description": "Protocols, instruccions i informació de l'associació."
+        }
+      },
+      "contactBand": {
+        "title": "Necessites més informació?",
+        "description": "Escriu-nos i resoldrem els teus dubtes sobre la documentació.",
+        "cta": "Contacta amb nosaltres"
+      }
     },
     "contact": {
-      "description": "Secció provisional de contacte públic.",
-      "body": "Espai reservat per a les vies de contacte de la plataforma."
+      "header": {
+        "title": "Parlem?",
+        "subtitle": "Som aquí per resoldre els teus dubtes i ajudar-te a trobar la teva manera de col·laborar."
+      },
+      "form": {
+        "title": "Envia'ns un missatge",
+        "pendingNoticeTitle": "Formulari pendent d'activació",
+        "pendingNoticeDescription": "L'enviament directe des d'aquest formulari s'activarà quan estiguin disponibles el servei de recepció i la informació definitiva de privacitat.",
+        "nameLabel": "Nom",
+        "namePlaceholder": "El teu nom",
+        "emailLabel": "Correu electrònic",
+        "emailPlaceholder": "nom@exemple.cat",
+        "reasonLabel": "Motiu de la consulta",
+        "reasonPlaceholder": "Selecciona un motiu",
+        "reasons": {
+          "volunteering": "Voluntariat",
+          "membership": "Socis i donacions",
+          "foster": "Acollides",
+          "adoptions": "Adopcions",
+          "other": "Altres consultes"
+        },
+        "messageLabel": "Missatge",
+        "messagePlaceholder": "Explica'ns en què et podem ajudar",
+        "messageCounter": "{{count}} / {{max}}",
+        "privacyNotice": "La política de privacitat definitiva s'incorporarà abans d'activar l'enviament del formulari.",
+        "privacyCheckbox": "He llegit i accepto la política de privacitat",
+        "submitCta": "Envia el missatge"
+      },
+      "channels": {
+        "title": "Contacta amb nosaltres",
+        "whatsapp": {
+          "title": "WhatsApp",
+          "cta": "Escriu-nos"
+        },
+        "email": {
+          "title": "Correu electrònic",
+          "cta": "Envia'ns un correu"
+        },
+        "followTitle": "Segueix-nos"
+      },
+      "social": {
+        "title": "Segueix-nos",
+        "subtitle": "Coneix els animals, les nostres activitats i les seves històries.",
+        "instagramName": "Instagram",
+        "facebookName": "Facebook"
+      },
+      "location": {
+        "title": "On col·laborem",
+        "centerName": "CAAD Penedès-Garraf",
+        "centerDescription": "Centre d'acollida d'animals de companyia.",
+        "directionsCta": "Com arribar-hi",
+        "note": "VoluntaCAAD és una associació de voluntariat independent que col·labora amb el CAAD."
+      }
     }
   },
   "auth": {
     "login": {
-      "description": "Accés provisional a l’àrea privada de VoluntaCAAD.",
-      "body": "Espai reservat per a la futura autenticació real amb Google OAuth en fases posteriors."
+      "title": "Àrea privada",
+      "badge": "Properament",
+      "lead": "Estem preparant un espai exclusiu per a les persones sòcies de VoluntaCAAD.",
+      "featuresTitle": "Futures funcionalitats:",
+      "features": {
+        "profile": "Gestionar el teu perfil.",
+        "animals": "Conèixer els animals del CAAD.",
+        "volunteering": "Organitzar les activitats de voluntariat."
+      },
+      "closing": "Estem treballant per oferir-te una experiència més senzilla i accessible.",
+      "backHomeCta": "Tornar a l'inici"
     }
   },
   "notFound": {

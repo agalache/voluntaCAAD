@@ -1,0 +1,14 @@
+# Cabeceras HTTP de seguridad, bloqueo de indexación (presentación a junta) y revalidación por defecto
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), clipboard-write=(self), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Caché inmutable exclusiva para recursos estáticos con hash de contenido generados por Vite
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

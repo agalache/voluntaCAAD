@@ -1,6 +1,17 @@
 import { Link } from 'react-router-dom'
 import { PRIVATE_AREA_LINK, PUBLIC_MAIN_NAV_ITEMS } from '../../../app/routePaths'
+import {
+  PUBLIC_SOCIAL_CHANNELS,
+  type PublicSocialChannelsConfig,
+  type PublicSocialPlatform,
+} from '../../../config/publicSocialConfig'
 import { type TranslationKey, useTranslation } from '../../../i18n'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  type PublicIconProps,
+  WhatsAppIcon,
+} from '../../public/icons/PublicIcons'
 import { Logo } from '../../ui'
 import { Container } from '../Container/Container'
 import styles from './PublicFooter.module.css'
@@ -23,10 +34,35 @@ export interface PublicFooterProps {
   infoHeading?: string
   donationsLabel?: string
   socialHeading?: string
+  socialChannels?: PublicSocialChannelsConfig
   socialLinks?: ExternalChannelLink[]
   legalLinks?: LegalLink[]
   year?: number
 }
+
+interface SocialPlatformSpec {
+  id: PublicSocialPlatform
+  labelKey: TranslationKey
+  icon: (props: PublicIconProps) => React.JSX.Element
+}
+
+const SOCIAL_PLATFORMS: readonly SocialPlatformSpec[] = [
+  {
+    id: 'instagram',
+    labelKey: 'footer.social.instagram',
+    icon: InstagramIcon,
+  },
+  {
+    id: 'facebook',
+    labelKey: 'footer.social.facebook',
+    icon: FacebookIcon,
+  },
+  {
+    id: 'whatsapp',
+    labelKey: 'footer.social.whatsapp',
+    icon: WhatsAppIcon,
+  },
+]
 
 const ROUTE_LABEL_KEY_BY_PATH = new Map<string, TranslationKey>(
   PUBLIC_MAIN_NAV_ITEMS.map((item) => [item.to, item.labelKey]),
@@ -40,6 +76,7 @@ export function PublicFooter({
   infoHeading,
   donationsLabel,
   socialHeading,
+  socialChannels = PUBLIC_SOCIAL_CHANNELS,
   socialLinks = [],
   legalLinks = [],
   year = new Date().getFullYear(),
@@ -47,11 +84,17 @@ export function PublicFooter({
   const { t } = useTranslation()
   const resolvedBrandSubtitle = brandSubtitle ?? t('header.brandSubtitle')
   const resolvedDescription =
-    provisionalDescription ?? t('footer.provisionalDescription')
+    provisionalDescription ?? t('footer.description')
   const resolvedCollaborateHeading = collaborateHeading ?? t('footer.collaborate')
   const resolvedInfoHeading = infoHeading ?? t('footer.information')
   const resolvedDonationsLabel = donationsLabel ?? t('footer.donations')
   const resolvedSocialHeading = socialHeading ?? t('footer.officialChannels')
+
+  const activeSocialPlatforms = SOCIAL_PLATFORMS.flatMap((platform) => {
+    const rawUrl = socialChannels[platform.id]
+    const trimmedUrl = typeof rawUrl === 'string' ? rawUrl.trim() : ''
+    return trimmedUrl.length > 0 ? [{ ...platform, href: trimmedUrl }] : []
+  })
 
   const collaborateLinks = [
     {
@@ -62,7 +105,7 @@ export function PublicFooter({
       to: '/socis',
       label: t(ROUTE_LABEL_KEY_BY_PATH.get('/socis') ?? 'navigation.membership'),
     },
-    { to: '/socis', label: resolvedDonationsLabel, key: 'donacions' },
+    { to: '/socis#donacions', label: resolvedDonationsLabel, key: 'donacions' },
     {
       to: '/acollides',
       label: t(ROUTE_LABEL_KEY_BY_PATH.get('/acollides') ?? 'navigation.foster'),
@@ -106,6 +149,32 @@ export function PublicFooter({
               </span>
             </Link>
             <p className={styles.description}>{resolvedDescription}</p>
+
+            {activeSocialPlatforms.length > 0 ? (
+              <ul
+                className={styles.socialIconsList}
+                aria-label={t('footer.social.groupLabel')}
+              >
+                {activeSocialPlatforms.map((platform) => {
+                  const Icon = platform.icon
+                  return (
+                    <li key={platform.id} className={styles.socialIconItem}>
+                      <a
+                        href={platform.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t(platform.labelKey)}
+                        className={styles.socialIconHit}
+                      >
+                        <span className={styles.socialIconCircle} aria-hidden="true">
+                          <Icon width={18} height={18} />
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
           </div>
 
           <div className={styles.linkColumns}>
@@ -136,7 +205,7 @@ export function PublicFooter({
 
               {socialLinks.length > 0 ? (
                 <div className={styles.socialBlock}>
-                  <h3 className={styles.socialTitle}>{resolvedSocialHeading}</h3>
+                  <h2 className={styles.socialTitle}>{resolvedSocialHeading}</h2>
                   <ul className={styles.linkList}>
                     {socialLinks.map((channel) => (
                       <li key={channel.href}>

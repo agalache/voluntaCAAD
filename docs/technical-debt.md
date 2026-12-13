@@ -7,24 +7,24 @@ Este documento registra la deuda técnica y las incidencias de seguridad pendien
 ### SEC-001 — Vulnerabilidad en dependencia transitiva `ws` (`GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`)
 
 - **Fecha de detección:** `03/12/2026`
-- **Estado:** Abierta (en seguimiento; sin impacto en el código compilado de producción)
-- **Severidad:** Alta
+- **Fecha de resolución:** `13/12/2026` (Fase `5.10.4.B`)
+- **Estado:** Resuelta (`0` vulnerabilidades en `npm audit`)
+- **Severidad original:** Alta
 - **Dependencia afectada:** `ws` (versiones `8.0.0` – `8.22.2`)
 - **Cadena de dependencias:** `wrangler` → `miniflare` → `ws`
-- **Versión corregida:** `ws >= 8.23.0`
 - **Identificadores:**
   - GitHub Advisory: `GHSA-37g9-w4hg-h9qr`
   - CVE: `CVE-2026-140009`
 - **Descripción:** Posible denegación de servicio (DoS) por agotamiento de memoria mediante respuestas `pong` automáticas no acotadas en `ws`.
-- **Impacto actual:** Afecta únicamente a `devDependencies` del backend (`wrangler`/`miniflare`) utilizadas en el entorno de desarrollo local. No se incluye en el bundle del frontend ni en el código del Worker desplegado en Cloudflare.
-- **Comprobación realizada (`03/12/2026` y revalidada en auditoría `06/12/2026`):** `npm audit` mantiene únicamente esta cadena (`3` entradas `high` en `ws` → `miniflare` → `wrangler`, `0` vulnerabilidades en frontend ni en dependencias de producción). No se ha ejecutado `npm audit fix --force` ni actualizaciones automáticas de dependencias durante la Fase `5.5` (`npm audit` informa ahora de actualización no forzada disponible para evaluar de forma controlada en una tarea específica de mantenimiento).
-- **Acción requerida:** Revisar y resolver esta incidencia antes del primer despliegue, actualizando `wrangler`/`miniflare` con `ws >= 8.23.0` y validando regresiones de D1/Workers.
+- **Solución aplicada:** Actualización oficial mínima de `wrangler` en `backend/package.json` (`^4.170.0` → `^4.171.0`, sin `overrides` ni `npm audit fix --force`), pasando de `wrangler@4.170.0` / `miniflare@5.20261129.0-beta` / `ws@8.21.0` a `wrangler@4.171.0` / `miniflare@5.20261201.0-beta` / `ws@8.23.1` (`workerd@1.20261201.1` y `@cloudflare/workers-utils@0.61.0`), compatible con Node.js 24 (`>=22.12.0`).
+- **Validación realizada (`13/12/2026`):** `npm audit` (`0` vulnerabilidades en las `348` dependencias), `npm run typecheck:backend` (`0` errores), `npm test` (`134/134` pruebas superadas en `29` suites) y arranque local del Worker (`wrangler dev`) respondiendo `200` en `GET /api/health` y `GET /api/health/db` contra la base D1 local existente.
 
 ---
 
 ## Deuda técnica y elementos pendientes de fases posteriores
 
-- **DEPLOY — Fallback SPA en Cloudflare (`PRE`/`PRO`):** Pendiente de configurar y verificar en infraestructura remota (`not_found_handling: "single-page-application"` en `wrangler.jsonc` o equivalente en Cloudflare Pages) antes del primer despliegue público.
-- **ACCESSIBILITY — Zoom integral `200%` y `prefers-reduced-motion: reduce`:** Pendiente de verificación manual en navegador estándar (no disponible en el sandbox automatizado) sobre la Home completa (`5.5`), cabecera persistente adaptativa (`HEADER-001`), menú móvil, footer (`FOOT-010`) y `NotFoundPage`, además de una auditoría integral futura antes de declarar conformidad WCAG 2.2 AA completa.
-- **ASSETS — Fotografías definitivas del Hero y conversión opcional del logotipo:** Revisión final antes del despliegue de las versiones retocadas de fotografías autorizadas por los voluntarios (mantenidas fuera de Git en `local-data/` y `frontend/src/assets/images/home/*.webp` durante `DEV`), y optimización diferida PNG → WebP para `logo-full.png`, `logo-compact.png` y `logo-icon.png`.
-- **CONTENT — Páginas públicas restantes (`5.6`–`5.9`) y textos legales/contacto:** Cerrados el sistema de internacionalización `ca`/`es` (`5.4`) y la página de inicio `/` (`5.5`); quedan pendientes los contenidos definitivos de `/voluntariat` (`5.6`), `/socis` (`5.7`), `/acollides`, `/adopcions` y `/documents` (`5.8`), `/contacte` y `/login` (`5.9`), así como datos de contacto oficiales, redes sociales (`socialLinks`) y enlaces legales (`legalLinks`) del footer.
+- **Validación base vigente (`13/12/2026`, Fase `5.10.4`):** `134` tests superados (`29` suites), `0` errores de `typecheck`/`lint`/`lint:css`, builds `PRE` y `PRO` correctos y `0` vulnerabilidades en `npm audit`.
+- **DEPLOY — Verificación post-despliegue en Cloudflare Pages (`PRE`/`PRO`):** Fallback SPA nativo, `frontend/public/_headers` y `frontend/public/robots.txt` preparados en local. Pendiente tras el despliegue: configurar **Cloudflare Access** en `PRE` y `PRO` (dominio principal y `*.pages.dev`), mantener desactivados Web Analytics automático y Rocket Loader, y verificar cabeceras HTTP reales, CSP y caché en el borde.
+- **ACCESSIBILITY — `prefers-reduced-motion: reduce` y auditoría integral:** Zoom al `200%`, navegación por teclado, Teaming y Contribee validados manualmente; pendiente verificación en navegador estándar de `prefers-reduced-motion: reduce` y auditoría WCAG 2.2 AA completa.
+- **ASSETS — Optimización opcional de logotipos:** Las `10` fotografías (`25` WebP) están autorizadas, limpias de metadatos y habilitadas en `DEV`, `PRE` y `PRO`; queda diferida la conversión opcional PNG → WebP de `logo-full.png`, `logo-compact.png` y `logo-icon.png`.
+- **PENDIENTE JUNTA — Contenidos y apertura pública:** Implementadas las `8` páginas públicas (`403` claves CA/ES); quedan pendientes de confirmación por la junta los textos legales (`Aviso legal` / `Política de privacidad` y `legalLinks` del footer), las URLs oficiales de los `4` documentos de `/documents`, la fecha de próxima formación en `/voluntariat`, la URL de alta de socios en `/socis`, los requisitos del formulario de contacto (aplazado) y la retirada de `noindex`/`robots.txt` al abrir `PRO` al público.

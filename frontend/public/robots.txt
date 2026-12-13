@@ -1,0 +1,4 @@
+# Desaconseja el rastreo durante la presentación previa a la junta.
+# Nota: robots.txt no es un mecanismo de control de acceso; la restricción real se aplica mediante Cloudflare Access.
+User-agent: *
+Disallow: /

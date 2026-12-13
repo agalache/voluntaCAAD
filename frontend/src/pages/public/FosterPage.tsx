@@ -1,6 +1,17 @@
-import { PUBLIC_PAGES_CONTENT } from './publicPagesContent'
-import { ProvisionalPageView } from './ProvisionalPageView'
+import { FosterContactSection } from './acogidas/FosterContactSection'
+import { FosterFaqSection } from './acogidas/FosterFaqSection'
+import { FosterHeroSection } from './acogidas/FosterHeroSection'
+import { FosterMeaningSection } from './acogidas/FosterMeaningSection'
+import { FosterProcessSection } from './acogidas/FosterProcessSection'
 
 export function FosterPage() {
-  return <ProvisionalPageView content={PUBLIC_PAGES_CONTENT.foster} />
+  return (
+    <>
+      <FosterHeroSection />
+      <FosterMeaningSection />
+      <FosterProcessSection />
+      <FosterFaqSection />
+      <FosterContactSection />
+    </>
+  )
 }

@@ -7,9 +7,7 @@ import buttonStyles from '../../../components/ui/Button/Button.module.css'
 import { useTranslation } from '../../../i18n'
 import styles from './HomeHeroSection.module.css'
 
-const DevHeroPhoto = import.meta.env?.DEV
-  ? lazy(() => import('./HomeHeroPhoto'))
-  : null
+const HomeHeroPhotoLazy = lazy(() => import('./HomeHeroPhoto'))
 
 export interface HomeHeroSectionProps {
   photoSlot?: ReactNode
@@ -30,17 +28,13 @@ export function HomeHeroSection({ photoSlot }: HomeHeroSectionProps) {
   )
 
   const mediaContent = photoSlot ?? (
-    DevHeroPhoto ? (
-      <Suspense fallback={institutionalFallback}>
-        <DevHeroPhoto
-          alt={imageAlt}
-          className={styles.image}
-          fallback={institutionalFallback}
-        />
-      </Suspense>
-    ) : (
-      institutionalFallback
-    )
+    <Suspense fallback={institutionalFallback}>
+      <HomeHeroPhotoLazy
+        alt={imageAlt}
+        className={styles.image}
+        fallback={institutionalFallback}
+      />
+    </Suspense>
   )
 
   return (

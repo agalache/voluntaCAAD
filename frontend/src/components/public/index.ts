@@ -1,12 +1,39 @@
 export {
   ArrowRightIcon,
+  BankTransferIcon,
+  BlanketIcon,
+  BoxIcon,
+  CalendarIcon,
+  CalendarOffIcon,
+  CatIcon,
   ChatHeartIcon,
+  ClockIcon,
+  FamilyIcon,
+  CheckIcon,
+  ChevronDownIcon,
   CollaborationIcon,
+  CopyIcon,
+  DogIcon,
+  DocumentIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  FacebookIcon,
+  FolderIcon,
+  FoodBowlIcon,
   HeartIcon,
   HomeIcon,
+  InstagramIcon,
+  LockIcon,
   MailIcon,
+  MapPinIcon,
   PawIcon,
+  SunIcon,
+  SunriseIcon,
+  SunsetIcon,
+  ToyBallIcon,
   UserIcon,
+  VeterinaryIcon,
+  WhatsAppIcon,
   type PublicIconProps,
 } from './icons/PublicIcons'
 export {
@@ -15,6 +42,18 @@ export {
   type PublicCtaBandProps,
   type PublicCtaBandTone,
 } from './PublicCtaBand/PublicCtaBand'
+export {
+  PublicFaqSection,
+  type PublicFaqBackground,
+  type PublicFaqItem,
+  type PublicFaqSectionProps,
+} from './PublicFaqSection/PublicFaqSection'
+export {
+  PublicHero,
+  type PublicHeroAction,
+  type PublicHeroProps,
+  type PublicHeroTone,
+} from './PublicHero/PublicHero'
 export {
   PublicLinkCard,
   type PublicCardAccent,

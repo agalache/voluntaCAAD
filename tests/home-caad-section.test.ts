@@ -204,23 +204,32 @@ describe('Banda institucional CAAD (HomeCaadSection + PublicCtaBand)', () => {
     assert.ok(caadPos > helpPos, 'La banda CAAD debe ir debajo de las 4 tarjetas')
   })
 
-  it('mantiene paridad exacta CA/ES con 78 claves por idioma', () => {
+  it('mantiene paridad exacta CA/ES y traducciones requeridas de caadBand', () => {
     const ca = JSON.parse(
       readFileSync(join(process.cwd(), 'frontend', 'src', 'i18n', 'locales', 'ca.json'), 'utf8'),
-    ) as Record<string, unknown>
+    ) as {
+      pages?: { home?: { caadBand?: Record<string, string> } }
+    } & Record<string, unknown>
     const es = JSON.parse(
       readFileSync(join(process.cwd(), 'frontend', 'src', 'i18n', 'locales', 'es.json'), 'utf8'),
-    ) as Record<string, unknown>
+    ) as {
+      pages?: { home?: { caadBand?: Record<string, string> } }
+    } & Record<string, unknown>
 
     const caKeys = collectKeys(ca).sort()
     const esKeys = collectKeys(es).sort()
 
-    assert.equal(caKeys.length, 78)
     assert.deepEqual(caKeys, esKeys)
-    assert.ok(caKeys.includes('pages.home.caadBand.eyebrow'))
-    assert.ok(caKeys.includes('pages.home.caadBand.title'))
-    assert.ok(caKeys.includes('pages.home.caadBand.description'))
-    assert.ok(caKeys.includes('pages.home.caadBand.cta'))
+    for (const field of ['eyebrow', 'title', 'description', 'cta']) {
+      const fullKey = `pages.home.caadBand.${field}`
+      assert.ok(caKeys.includes(fullKey), `Falta ${fullKey} en ca.json`)
+      assert.ok(esKeys.includes(fullKey), `Falta ${fullKey} en es.json`)
+      const caVal = ca.pages?.home?.caadBand?.[field]?.trim() ?? ''
+      const esVal = es.pages?.home?.caadBand?.[field]?.trim() ?? ''
+      assert.ok(caVal.length > 0, `Valor vacío para ${fullKey} en ca.json`)
+      assert.ok(esVal.length > 0, `Valor vacío para ${fullKey} en es.json`)
+      assert.notEqual(caVal, esVal, `Traducción idéntica no esperada en ${fullKey}`)
+    }
   })
 
   it('expone Button accentSage y muestra PublicCtaBand en el catálogo DEV', () => {

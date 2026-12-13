@@ -6,7 +6,7 @@ import {
   type PublicNavItem,
 } from '../../../app/routePaths'
 import { useTranslation } from '../../../i18n'
-import { UserIcon } from '../../public'
+import { UserIcon } from '../../public/icons/PublicIcons'
 import buttonStyles from '../../ui/Button/Button.module.css'
 import { Container } from '../Container/Container'
 import styles from './MobileNavigation.module.css'
